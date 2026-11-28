@@ -311,11 +311,13 @@
 "name": "dad at the sink"
 },
 {
-"t": 22.87,
+"t": 22.93,
 "f": "x-buzzer.mp3",
-"vol": 0.75,
-"len": 0.9,
-"name": "X buzzer (no chores)"
+"vol": 0.8,
+"len": 0.92,
+"name": "X buzzer (no chores)",
+"fout": 0.06,
+"noduck": true
 },
 {
 "t": 23.3,
@@ -333,11 +335,13 @@
 "name": "minis scurry steps"
 },
 {
-"t": 23.87,
+"t": 23.93,
 "f": "x-buzzer.mp3",
-"vol": 0.75,
-"len": 0.9,
-"name": "X buzzer (no little brothers)"
+"vol": 0.8,
+"len": 1.1,
+"name": "X buzzer (no little brothers)",
+"fout": 0.15,
+"noduck": true
 },
 {
 "t": 24.35,

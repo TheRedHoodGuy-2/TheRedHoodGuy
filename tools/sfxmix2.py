@@ -47,12 +47,16 @@ parts = []
 for i, c in enumerate(cues):
     src = find(c['f']); raw = f'{tmp}/r{i:03d}.wav'; out = f'{tmp}/c{i:03d}.wav'
     ss, ln = c.get('ss', 0), c.get('len', 30)
-    pre = [f'atrim={ss}:{ss + ln}', 'asetpts=N/SR/TB']
-    if c.get('rev'): pre.append('areverse')
+    lead = not (c.get('keeplead') or c.get('rev') or c.get('fin') or c.get('ss') or c['f'].endswith('.wav'))
+    pre = (['silenceremove=start_periods=1:start_threshold=-40dB'] if lead else []) + [f'atrim={ss}:{ss + ln}', 'asetpts=N/SR/TB']   # strip dead air FIRST, then cut the length (the x-buzzer: .68 s of silence ate the whole trim, 2026-11-28)
+    if c.get('rev'): pre.append('areverse')   # every sound hits ON its mark (the x-buzzer had .68 s of dead air, 2026-11-28)
     pre += ['aresample=48000', 'aformat=channel_layouts=mono']
+    dur_of = lambda pth: subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pth]).decode().strip()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', ','.join(pre), raw], check=True)
+    if dur_of(raw) in ('', 'N/A', '0.000000'):   # a quiet-start bed (crowd, chatter): keep it whole instead
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', ','.join(q for q in pre if not q.startswith('silenceremove')), raw], check=True)
     g = TARGET - mean_db(raw)
-    real = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', raw]).decode())
+    real = float(dur_of(raw))
     f = [f'volume={g:.2f}dB', f'volume={c.get("vol", 1.0)}']
     if c.get('lp'): f.append(f'lowpass=f={c["lp"]}')
     if c.get('fin'): f.append(f'afade=t=in:d={c["fin"]}')
@@ -61,14 +65,18 @@ for i, c in enumerate(cues):
     p = c.get('pan', 0); a = (p + 1) * math.pi / 4
     f.append(f'pan=stereo|c0={math.cos(a) * math.sqrt(2):.3f}*c0|c1={math.sin(a) * math.sqrt(2):.3f}*c0')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', ','.join(f), out], check=True)
-    parts.append((c['t'], out))
+    parts.append((c['t'], out, bool(c.get('noduck'))))
 
 # SFX bus
-ins, fl = [], []
-for k, (t, p) in enumerate(parts):
-    ins += ['-i', p]; ms = int(round(t * 1000)); fl.append(f'[{k}:a]adelay={ms}|{ms}[s{k}]')
-fl.append(''.join(f'[s{k}]' for k in range(len(parts))) + f'amix=inputs={len(parts)}:normalize=0:duration=longest,apad,atrim=0:{dur}[o]')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[o]', f'{tmp}/sfx.wav'], check=True)
+def bus(sel, name):   # noduck cues (stings that must play in full) get their own bus that the voice never tucks
+    ps = [q for q in parts if q[2] == sel]; ins, fl = [], []
+    if not ps:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=stereo:d={dur}', f'{tmp}/{name}.wav'], check=True); return
+    for k, (t, p, _) in enumerate(ps):
+        ins += ['-i', p]; ms = int(round(t * 1000)); fl.append(f'[{k}:a]adelay={ms}|{ms}[s{k}]')
+    fl.append(''.join(f'[s{k}]' for k in range(len(ps))) + f'amix=inputs={len(ps)}:normalize=0:duration=longest,apad,atrim=0:{dur}[o]')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[o]', f'{tmp}/{name}.wav'], check=True)
+bus(False, 'sfx'); bus(True, 'sfxnd')
 
 # music: level, optional automation + lowpass windows, sidechain-ducked by the voice
 mv = mcfg.get('vol_db', -11)
@@ -81,9 +89,10 @@ graph = (f"[0:a]{','.join(mf)}[m];"
          f"[m][vk]sidechaincompress=threshold=0.04:ratio=3:attack=15:release=350:makeup=1[md];"
          f"[2:a]aresample=48000,aformat=channel_layouts=stereo[s0];"
          f"[s0][vk2]sidechaincompress=threshold=0.05:ratio=4:attack=8:release=220:makeup=1[s];"   # SFX tuck under a spoken word, full punch in the gaps
-         f"[v][md][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false[o]")
+         f"[3:a]aresample=48000,aformat=channel_layouts=stereo[nd];"
+         f"[v][md][s][nd]amix=inputs=4:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false[o]")
 os.makedirs('out', exist_ok=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-i', music, '-i', f'{T}/voice/voice.wav', '-i', f'{tmp}/sfx.wav',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-i', music, '-i', f'{T}/voice/voice.wav', '-i', f'{tmp}/sfx.wav', '-i', f'{tmp}/sfxnd.wav',
                 '-filter_complex', graph, '-map', '[o]', '-ar', '48000', f'out/{topic}_final_mix.wav'], check=True)
-subprocess.run(['cp', f'{tmp}/sfx.wav', f'out/{topic}_sfxbus.wav'])
+subprocess.run(['cp', f'{tmp}/sfx.wav', f'out/{topic}_sfxbus.wav']); subprocess.run(['cp', f'{tmp}/sfxnd.wav', f'out/{topic}_sfxbus_noduck.wav'])
 print('wrote', f'out/{topic}_final_mix.wav', len(parts), 'cues; music', mv, 'dB')
