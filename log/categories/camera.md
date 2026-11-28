@@ -238,3 +238,5 @@ hip side as butt EXAMPLE: myPose: { armL: { r: [-0.783, 0, 0.112] }, armR: { r: 
 10:50 hand is invisible, don't fuck up the last part; subscribe part = Dana's complete model, Trig's model for the crying.
 
 - **2026-11-28 20:04** (2026-11-28_new-body.md): 20:04 full SFX direction + 20 sound files (GTA notif on town, bus swap uh-anime/huh/ahhh staggered from each kid, woah on kiss, party yay cut by error+huh, choir single gasp + rising notes + bruh on facepalm, twins laugh/hmm, hi + laugh on Dana, huh + roulette on thinks, giggle, kids laughing + X buzzer + sparkle, bruh on buddy, mwehehe + hmm, comic whoosh/riser/sparkle, POV oh-no/no-no + whoosh + riser + heartbeat + ear losing focus + very slight vignette/fisheye, tada+hmm reveal, crier dimmed till focus; balance music/voice/sfx)
+
+- **2026-11-28 20:20** (2026-11-28_new-body.md): 20:20 X buzzers not lined up with the X and keep cutting; play full

@@ -194,3 +194,5 @@ llet me see the script
 - **2026-11-27 23:59** (2026-11-27_lucky-me.md): (23:55) [revised Dana swap script, now school kids: bus students, class party, school choir, twins in class, bestie Dana, "stated innocent want, loud on purpose" note, speaker, 3-2-1, swap, "I had twenty-four hours" smirk loop] strip the scenes, just gimme the script and how to start the new chat
 
 - **2026-11-28 01:20** (2026-11-27_lucky-me.md): (01:14) Sent voice take (Dana / time-for-a-watch script). Direction: Dana's female voice for "Time for you to get a watch, buddy"; comic split screen (Dana top, him bottom, black line, comic dots) on the second ask; mid-swap on "No. What the fuck did you do?"; POV from her body looking at his hands on "I had 24 hours and a list of things to do with my new body", camera pulls out on "my new body"; subscribe = Dana's body "Be a good boy and subscribe for mommy", him crying on the floor behind; choir poofs one by one. lets plan some shots
+
+- **2026-11-28 20:20** (2026-11-28_new-body.md): 20:20 X buzzers not lined up with the X and keep cutting; play full
