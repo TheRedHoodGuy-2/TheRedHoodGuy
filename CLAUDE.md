@@ -65,6 +65,9 @@ every message of his and every reply -> session log.
   sent: never printed, logged, committed or put in memory. Never use the main-account password he once pasted. Never share his email.
 - His meme SFX pack + where each goes: library/sfx_xavier/README.md.
 - SFX: real recordings only (library/sfx_catalog.json Mixkit, Freesound CC0), never synthesized, mixed by tools/sfxmix.py from topics/<t>/sfx/cues.json. ONLY sounds something on screen makes (steps, slaps, falls, skids, the swap poof); no gasps/voices nobody on screen makes, no record scratches / drones / stings stacked on the ending. Liked (2026-11-25 01:30): giggles from on-screen laughers, a few whooshes, ticking for a countdown, heartbeat for tension, swap sparkles in moderation, a meme 'bruh' on a deadpan joke. Moderate, never spammed.
+- SOUND v2 (Xavier 2026-11-28 20:04, supersedes the diegetic-only line above for reactions): meme reaction SFX from library/sfx_xavier
+  per docs/DIRECTOR_NOTES.md 20:04, panned to the character, levelled per cue, tucked under words; mixed by tools/sfxmix2.py from
+  topics/<t>/sfx/cues2.json + music.json. Music at -10 dB pre-duck (was too quiet at -17). One allowed vignette: VERY slight, POV shots only.
 - Music: library/music/regular_bg_temporex_numbers.mp3 (the regular track, never switch unless he says; Xavier 2026-11-27 21:00) or the track Xavier sends, ~10 dB under the voice with sidechain ducking; whole mix loudnorm -14 LUFS. Captions + title are a separate layer (tools/captions.py, burnt after render).
 - No vignette, no cloth folds / crease maps, no impact freezes / hit-stops, no bloom wash, no speckle noise.
 - Clipping: near zero. Mild clipping is not acceptable.

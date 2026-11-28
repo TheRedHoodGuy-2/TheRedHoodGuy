@@ -537,3 +537,16 @@ defend every pixel of it, it does not get sent.
 - Subscribe ending: follow his myPose + screenshot EXACTLY: she is HOLDING the phone (arm runs down screen-left), never a hand in front of the lens. Use Dana's complete original model for the selfie and Trig's complete original model as the crier, out in the corridor (not pressed into lockers), animated sobbing.
 - 2D animations can carry a video; camera work is what people see. Bus stills get approved before the full render; SFX after the full render.
 - 10:47: the world (OSM town, furnished houses, classroom v1) still exists; the school sets for New Body sat OUTSIDE the town so windows showed bare lawn. Rule: school sets go inside the town so every window sees it.
+
+## 2026-11-28 20:04 (New Body sound pass, Xavier's full SFX direction + 20 new sounds in library/sfx_xavier)
+- Meme reaction SFX ARE wanted (his direction overrides the old "only diegetic" rule): character vocal reactions (uh-anime, huh, ahhh,
+  woah, hi, giggle, mwehehe, roblox hmm/laugh), bruh on deadpan beats, X buzzer on red X, ta-da on reveals, sparkle on pancakes/swaps,
+  GTA notification on the hook word, error + huh when a moment gets cut by a swap, slot roulette under the thought bubble.
+- Reactions come FROM the character: panned to where they sit on screen, staggered between characters.
+- Background crowds (yay, laughing, gasp) sit low + muffled; cut them dead when a swap interrupts.
+- Choir/counter: one background gasp + a note per swap that rises in tone.
+- POV = heartbeat, the world goes out of focus (others dim + muffle, music lowpassed), whoosh on the look-down, riser into the reveal,
+  and a VERY slight vignette + fisheye on the POV shot only (the one allowed vignette).
+- Off-focus sounds (the crier) stay dimmed/muffled until the camera brings them into focus.
+- BALANCE: voice, music, SFX must never clash. Music was too quiet at -17 dB: now -10 dB pre-duck (~12 dB under speech),
+  SFX levelled per cue and sidechain-tucked under spoken words, whole mix -14 LUFS, true peak <= -1.5 dB. Tool: tools/sfxmix2.py.

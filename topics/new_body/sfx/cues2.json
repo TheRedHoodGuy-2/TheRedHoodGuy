@@ -1,0 +1,569 @@
+[
+{
+"t": 0.15,
+"f": "mk_3005.mp3",
+"vol": 0.35,
+"len": 0.4,
+"name": "duet starts (light pop)"
+},
+{
+"t": 0.46,
+"f": "gta-v-notification-better-version.mp3",
+"vol": 0.9,
+"name": "\"town\": GTA notification"
+},
+{
+"t": 1.0,
+"f": "mk_3082.mp3",
+"vol": 0.75,
+"len": 1.2,
+"name": "bus swap poof"
+},
+{
+"t": 1.12,
+"f": "uhh-anime.mp3",
+"vol": 0.8,
+"pan": 0.45,
+"len": 1.6,
+"name": "she: \"uh\" anime gasp (right seat)"
+},
+{
+"t": 1.32,
+"f": "huh-cat-meme.mp3",
+"vol": 0.9,
+"pan": -0.45,
+"name": "he: \"huh\" (left seat)"
+},
+{
+"t": 3.3,
+"f": "roblox-ahh.mp3",
+"vol": 0.8,
+"pan": -0.2,
+"len": 1.3,
+"name": "he: \"ahhh\" on his close-up"
+},
+{
+"t": 6.0,
+"f": "mk_2194.mp3",
+"vol": 0.35,
+"len": 0.8,
+"name": "kiss smack"
+},
+{
+"t": 6.02,
+"f": "roblox-woah.mp3",
+"vol": 0.85,
+"pan": 0.15,
+"name": "grandma kiss: roblox woah"
+},
+{
+"t": 7.8,
+"f": "kids-saying-yay-sound-effect.mp3",
+"vol": 0.42,
+"len": 1.25,
+"lp": 6000,
+"fout": 0.02,
+"fin": 0.08,
+"name": "party kids yay (bg), cut abrupt at the swap"
+},
+{
+"t": 9.05,
+"f": "mk_3082.mp3",
+"vol": 0.7,
+"len": 1.0,
+"name": "party swap poof"
+},
+{
+"t": 9.05,
+"f": "erro.mp3",
+"vol": 0.8,
+"name": "error on the swap"
+},
+{
+"t": 9.22,
+"f": "huh-cat-meme.mp3",
+"vol": 0.85,
+"pan": 0.2,
+"name": "swapped singer: huh"
+},
+{
+"t": 10.12,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.4,
+"name": "choir poof"
+},
+{
+"t": 10.12,
+"f": "count_boom_01.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 1 (rising)"
+},
+{
+"t": 10.19,
+"f": "count_boom_02.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 2 (rising)"
+},
+{
+"t": 10.4,
+"f": "gasp.mp3",
+"vol": 0.45,
+"lp": 7000,
+"name": "choir: single background gasp"
+},
+{
+"t": 10.4,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.4,
+"name": "choir poof"
+},
+{
+"t": 10.4,
+"f": "count_boom_03.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 3 (rising)"
+},
+{
+"t": 10.47,
+"f": "count_boom_04.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 4 (rising)"
+},
+{
+"t": 10.66,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.4,
+"name": "choir poof"
+},
+{
+"t": 10.66,
+"f": "count_boom_05.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 5 (rising)"
+},
+{
+"t": 10.73,
+"f": "count_boom_06.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 6 (rising)"
+},
+{
+"t": 10.9,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.4,
+"name": "choir poof"
+},
+{
+"t": 10.9,
+"f": "count_boom_07.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 7 (rising)"
+},
+{
+"t": 10.97,
+"f": "count_boom_08.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 8 (rising)"
+},
+{
+"t": 11.12,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.4,
+"name": "choir poof"
+},
+{
+"t": 11.12,
+"f": "count_boom_09.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 9 (rising)"
+},
+{
+"t": 11.19,
+"f": "count_boom_10.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 10 (rising)"
+},
+{
+"t": 11.34,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.4,
+"name": "choir poof"
+},
+{
+"t": 11.34,
+"f": "count_boom_11.wav",
+"vol": 0.55,
+"len": 0.55,
+"name": "swap note 11 (rising)"
+},
+{
+"t": 11.41,
+"f": "count_boom_12.wav",
+"vol": 0.7,
+"len": 0.55,
+"name": "swap note 12 (rising)"
+},
+{
+"t": 11.58,
+"f": "movie.mp3",
+"vol": 0.7,
+"name": "principal hand on face: bruh"
+},
+{
+"t": 13.0,
+"f": "mk_3082.mp3",
+"vol": 0.6,
+"len": 1.0,
+"name": "twins poof"
+},
+{
+"t": 13.25,
+"f": "hmm-roblox-pizza-place-se.mp3",
+"vol": 0.85,
+"pan": 0.15,
+"name": "smug twin in front of the teacher: roblox hmm"
+},
+{
+"t": 13.35,
+"f": "cute-roblox-laugh.mp3",
+"vol": 0.6,
+"pan": -0.4,
+"lp": 5000,
+"name": "laughing twin in the bg: roblox laugh"
+},
+{
+"t": 15.62,
+"f": "mk_364.mp3",
+"vol": 0.25,
+"len": 3.4,
+"lp": 4000,
+"name": "hallway chatter"
+},
+{
+"t": 15.95,
+"f": "roblox-hi-sound.mp3",
+"vol": 0.9,
+"name": "Dana appears: roblox hi"
+},
+{
+"t": 16.95,
+"f": "cute-roblox-laugh.mp3",
+"vol": 0.6,
+"name": "\"never swapped\": roblox laugh"
+},
+{
+"t": 17.08,
+"f": "mk_3005.mp3",
+"vol": 0.25,
+"len": 0.5,
+"pan": 0.3,
+"name": "bg kids swap at the lockers"
+},
+{
+"t": 19.06,
+"f": "mk_2264.mp3",
+"vol": 0.3,
+"len": 1.9,
+"lp": 5000,
+"name": "class shouting answers"
+},
+{
+"t": 19.2,
+"f": "huh-cat-meme.mp3",
+"vol": 0.65,
+"name": "\"thinks\": huh"
+},
+{
+"t": 19.25,
+"f": "mk_1995.mp3",
+"vol": 0.5,
+"len": 1.71,
+"fout": 0.15,
+"name": "thought roulette rolling (slot machine) till the cut"
+},
+{
+"t": 21.12,
+"f": "giggle-cute-anime-girl-sound-effect.mp3",
+"vol": 0.8,
+"name": "\"Dana's life is\": giggle"
+},
+{
+"t": 22.45,
+"f": "mk_1819.mp3",
+"vol": 0.3,
+"len": 1.3,
+"name": "dad at the sink"
+},
+{
+"t": 22.87,
+"f": "x-buzzer.mp3",
+"vol": 0.75,
+"len": 0.9,
+"name": "X buzzer (no chores)"
+},
+{
+"t": 23.3,
+"f": "kids-laughing.mp3",
+"vol": 0.55,
+"len": 0.55,
+"fout": 0.05,
+"name": "little brothers laughing, cut by the freeze"
+},
+{
+"t": 23.3,
+"f": "mk_531.mp3",
+"vol": 0.25,
+"len": 0.55,
+"name": "minis scurry steps"
+},
+{
+"t": 23.87,
+"f": "x-buzzer.mp3",
+"vol": 0.75,
+"len": 0.9,
+"name": "X buzzer (no little brothers)"
+},
+{
+"t": 24.35,
+"f": "mk_3083.mp3",
+"vol": 0.75,
+"len": 1.4,
+"name": "pancakes sparkle"
+},
+{
+"t": 27.54,
+"f": "mk_364.mp3",
+"vol": 0.2,
+"len": 1.0,
+"lp": 4000,
+"name": "hallway chatter"
+},
+{
+"t": 28.52,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.35,
+"name": "TIME? bubble pop (Mr. Bacon)"
+},
+{
+"t": 32.05,
+"f": "movie.mp3",
+"vol": 0.95,
+"name": "\"buddy\": bruh"
+},
+{
+"t": 32.8,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.3,
+"name": "TIME? bubble (ask 2)"
+},
+{
+"t": 33.72,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.3,
+"name": "TIME? bubble (ask 3)"
+},
+{
+"t": 34.6,
+"f": "mk_2369.mp3",
+"vol": 0.35,
+"len": 1.3,
+"name": "pencil on the list"
+},
+{
+"t": 34.95,
+"f": "mwehehe-roblox.mp3",
+"vol": 0.85,
+"name": "to-do list: mwehehe"
+},
+{
+"t": 36.92,
+"f": "mk_364.mp3",
+"vol": 0.2,
+"len": 2.2,
+"lp": 4000,
+"name": "hallway chatter"
+},
+{
+"t": 37.5,
+"f": "hmm-roblox-pizza-place-se.mp3",
+"vol": 0.85,
+"name": "walking to her: roblox hmm"
+},
+{
+"t": 38.37,
+"f": "mk_3005.mp3",
+"vol": 0.3,
+"len": 0.35,
+"name": "TIME? bubble (him)"
+},
+{
+"t": 39.1,
+"f": "mk_1490.mp3",
+"vol": 0.6,
+"len": 0.6,
+"name": "comic panels: action whoosh"
+},
+{
+"t": 39.2,
+"f": "mk_788.mp3",
+"vol": 0.5,
+"rev": true,
+"len": 1.15,
+"fin": 0.3,
+"fout": 0.05,
+"name": "riser into the crack (reversed impact)"
+},
+{
+"t": 40.3,
+"f": "mk_677.mp3",
+"vol": 0.5,
+"len": 1.0,
+"name": "gutter cracks"
+},
+{
+"t": 40.36,
+"f": "mk_3082.mp3",
+"vol": 0.7,
+"len": 1.2,
+"name": "the swap poof"
+},
+{
+"t": 40.84,
+"f": "mk_869.mp3",
+"vol": 0.6,
+"len": 1.2,
+"name": "swap sparkle"
+},
+{
+"t": 43.3,
+"f": "no-no-wait-wait.mp3",
+"vol": 0.85,
+"pan": -0.25,
+"len": 2.75,
+"fout": 0.25,
+"env": [
+[
+43.3,
+1
+],
+[
+43.85,
+1
+],
+[
+44.35,
+0.5
+],
+[
+45.4,
+0.12
+],
+[
+46.05,
+0.05
+]
+],
+"name": "the yeller: oh no / no no no, dims as we stop looking at him"
+},
+{
+"t": 43.3,
+"f": "heart-beat-speeds-up.mp3",
+"vol": 0.85,
+"ss": 4,
+"len": 2.75,
+"fin": 0.35,
+"fout": 0.2,
+"env": [
+[
+43.3,
+0.5
+],
+[
+45.9,
+1.1
+]
+],
+"name": "POV heartbeat (ear loses the world)"
+},
+{
+"t": 43.85,
+"f": "mk_1492.mp3",
+"vol": 0.55,
+"len": 0.7,
+"name": "POV: whoosh down to the new body"
+},
+{
+"t": 44.6,
+"f": "mk_788.mp3",
+"vol": 0.55,
+"rev": true,
+"len": 1.45,
+"fin": 0.4,
+"fout": 0.04,
+"name": "riser into \"new body\""
+},
+{
+"t": 46.02,
+"f": "ta-da.mp3",
+"vol": 0.8,
+"len": 1.3,
+"name": "new body reveal: ta-da"
+},
+{
+"t": 46.55,
+"f": "hmm-roblox-pizza-place-se.mp3",
+"vol": 0.85,
+"name": "new body reveal: roblox hmm"
+},
+{
+"t": 47.12,
+"f": "crying-meme.mp3",
+"vol": 0.75,
+"len": 3.78,
+"pan": 0.45,
+"fin": 0.25,
+"fout": 0.3,
+"lp": 2600,
+"env": [
+[
+47.12,
+0.32
+],
+[
+49.25,
+0.32
+],
+[
+49.9,
+0.85
+]
+],
+"name": "crier in the bg: dimmed, then into focus with the camera"
+},
+{
+"t": 48.98,
+"f": "mk_2194.mp3",
+"vol": 0.4,
+"len": 0.8,
+"name": "her air kiss"
+}
+]
