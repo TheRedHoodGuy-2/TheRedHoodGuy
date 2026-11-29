@@ -196,3 +196,5 @@ llet me see the script
 - **2026-11-28 01:20** (2026-11-27_lucky-me.md): (01:14) Sent voice take (Dana / time-for-a-watch script). Direction: Dana's female voice for "Time for you to get a watch, buddy"; comic split screen (Dana top, him bottom, black line, comic dots) on the second ask; mid-swap on "No. What the fuck did you do?"; POV from her body looking at his hands on "I had 24 hours and a list of things to do with my new body", camera pulls out on "my new body"; subscribe = Dana's body "Be a good boy and subscribe for mommy", him crying on the floor behind; choir poofs one by one. lets plan some shots
 
 - **2026-11-28 20:20** (2026-11-28_new-body.md): 20:20 X buzzers not lined up with the X and keep cutting; play full
+
+- **2026-11-30 00:55** (2026-11-28_new-body.md): 00:55 five script concepts (narrator lore intro, money-grows Grow-a-Garden parody, conveyor-creatures Steal-a-Brainrot parody, subscribe-or-search-history v1 + v2) - which is sure to get A LOT of views
