@@ -37,11 +37,12 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
 
   const S = stage(scene, { POSES: P, ground });
   const A = {}, mk = async (n, key, o) => (A[n] = await S.actor(key, o));
-  await mk('boy', 'boy', { emo: 'neutral' }); await mk('tasha', 'tasha', { emo: 'smug' }); await mk('ray', 'uncle', { emo: 'happy' });
+  await mk('boy', 'boy', { emo: 'neutral' }); await mk('tasha', 'tasha', { emo: 'smug' }); await mk('ray', 'uncle', { emo: 'happy' }); await mk('cop', 'clapcop', { emo: 'neutral' });
   const sc = opts.scout || {};
   A.boy.key(0, { pose: 'relaxed', at: sc.boy || [HA.door[0] + .3, HA.door[1] + 2.2], ry: N });
   A.tasha.key(0, { pose: 'relaxed', at: sc.tasha || [HA.door[0], HA.walkZ + .2], ry: 0 });
   A.ray.key(0, { pose: 'relaxed', at: sc.ray || [HB.x - 1, HB.front - 1.2], ry: 0 });
+  A.cop.key(0, { pose: 'relaxed', at: sc.cop || [STORE.x - 1, STORE.z + 3.2], ry: 0 });
 
 
   const cam = new THREE.PerspectiveCamera(36, w / h, .15, 400);
