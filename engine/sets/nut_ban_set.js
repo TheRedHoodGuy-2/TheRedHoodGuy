@@ -97,3 +97,26 @@ export function hammer(s = 1.5) {
   const head = new THREE.Mesh(new THREE.BoxGeometry(.13 * s, .028 * s, .028 * s), std({ color: '#3b3d42', metalness: .85, roughness: .35 })); head.position.y = .33 * s; g.add(head);
   return shadow(g);
 }
+
+// LED wall clock (black glass, red 7-segment digits, amber day label). The luckprops digitalClock rendered as two thin
+// edge bars in House A (its front faces never showed), so this one is a plain box + a double-sided face plane.
+export function ledClock() {
+  const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+  const digit = (n, ox, oy, w, h, t, on, off) => { const s = SEG[n] || ''; const P = { a: [ox + t, oy, w - 2 * t, t], d: [ox + t, oy + h - t, w - 2 * t, t], g: [ox + t, oy + h / 2 - t / 2, w - 2 * t, t], f: [ox, oy + t, t, h / 2 - t], b: [ox + w - t, oy + t, t, h / 2 - t], e: [ox, oy + h / 2, t, h / 2 - t], c: [ox + w - t, oy + h / 2, t, h / 2 - t] };
+    for (const k of 'abcdefg') { x.fillStyle = s.includes(k) ? on : off; const [a, b, cc, d] = P[k]; x.fillRect(a + 3, b + 3, cc - 6, d - 6); } };
+  let last = '';
+  const draw = (h, m, s, lab, ap) => { const key = `${h}:${m}:${Math.floor(s) % 2}:${lab}:${ap}`; if (key === last) return; last = key;
+    x.fillStyle = '#0b0b0d'; x.fillRect(0, 0, W, H); const on = '#ff2a1a', off = 'rgba(255,40,20,.08)'; x.shadowColor = on; x.shadowBlur = 22;
+    const hs = String(h), DW = 150, DH = 270, T = 30, y0 = 50; let ox = 120;
+    if (hs.length > 1) digit(+hs[0], ox, y0, DW, DH, T, on, off); ox += DW + 28; digit(+hs[hs.length - 1], ox, y0, DW, DH, T, on, off); ox += DW + 34;
+    x.fillStyle = Math.floor(s) % 2 ? off : on; x.beginPath(); x.arc(ox + 18, y0 + 80, 17, 0, 7); x.arc(ox + 18, y0 + 190, 17, 0, 7); x.fill(); ox += 70;
+    digit(Math.floor(m / 10), ox, y0, DW, DH, T, on, off); ox += DW + 28; digit(m % 10, ox, y0, DW, DH, T, on, off);
+    x.shadowColor = '#ffb020'; x.shadowBlur = 14; x.fillStyle = '#ffb020'; x.font = '900 110px Arial Black, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, 380, 420); x.font = '700 64px Arial'; x.fillText(ap, 820, 420);
+    x.shadowBlur = 0; tex.needsUpdate = true; };
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.48, .26, .035), std({ color: '#b9bcc2', metalness: .7, roughness: .35 })); g.add(body);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(.44, .22), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: THREE.DoubleSide })); face.position.z = .019; g.add(face);
+  g.userData.setTime = draw; draw(11, 58, 0, 'NOV 30', 'PM'); body.castShadow = true; g.name = 'led clock';
+  return g;
+}

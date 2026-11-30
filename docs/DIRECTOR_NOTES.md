@@ -575,3 +575,4 @@ defend every pixel of it, it does not get sent.
 - 04:09 vine boom = library/sfx_xavier/movie.mp3 ('movie one'), renamed to vine_boom.mp3 and pushed.
 - 04:16 TASHA must be PRETTY and APPEALING (Xavier). Pretty face set (ai:16 / ai:13 girl faces), flattering hair + outfit that fits, checked at full size before use.
 - 04:30 clapcop uniform (1879540681 + 4944607821) was never committed: fetched with his cookie + committed 04:35. Audit: every cast asset now in assets/roblox; bank shirt 134676844684876 is off-sale (403). Cookie lives ONLY at ~/.rbx_cookie (never in git / logs / memory).
+- 04:58 'the 2 cops look the exact same': never two identical faces/bodies in one frame (cop2 = clapcop uniform on m052).

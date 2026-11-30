@@ -105,8 +105,8 @@ export const STOPS = [
   // ENTRY: the kick
   { place: 'kick', id: 'kick',  t0: 33.95, t1: 36.35, p: [3220.6, 1.9, -226.9], l: [3220.8, 1.7, -231.2], fov: 46, who: 'cop' },
   // LIVING: the clock check + the shrug
-  { place: 'cops', id: 'check', t0: 36.6, t1: 37.8, p: [3225.0, 1.6, -230.1], l: [3225.0, 2.3, -226.3], fov: 50, who: 'cop' },
-  { place: 'cops', id: 'shrug', t0: 38.0, t1: 41.15, p: [3224.2, 1.95, -230.25], l: [3226.3, 1.85, -228.5], fov: 40, who: 'cop' },
+  { place: 'cops', id: 'check', t0: 36.6, t1: 37.8, p: [3224.2, 1.6, -230.8], l: [3224.05, 2.35, -226.0], fov: 50, who: 'cop' },
+  { place: 'cops', id: 'shrug', t0: 38.0, t1: 41.15, p: [3223.5, 1.95, -231.05], l: [3225.1, 1.8, -228.95], fov: 52, who: 'cop' },
   // UNCLE RAY again: cries, runs in, slams the door
   { place: 'ray2', id: 'cry',  t0: 41.4, t1: 45.6, p: [3271.2, 1.5, -239.2], l: [3273.2, 1.35, -233.6], fov: 38, who: 'ray' },
 ];
@@ -116,7 +116,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const T = await buildTown(scene, { interiors: true, furnish: ['entry', 'living'] });
   T.root.position.x += 3000; T.root.position.y += .45; scene.updateMatrixWorld(true);
   const rcg = new THREE.Raycaster(), gmem = new Map(), DOWN = new THREE.Vector3(0, -1, 0);
-  const ground = (x, z) => { if (x > 5000) return 0; const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
+  const ground = (x, z) => { if (x > 5000) return 0; if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45;   /* inside House A: the floor (the entry's stair void let the ray hit the lawn) */ const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
     rcg.set(new THREE.Vector3(x, 2.4, z), DOWN); rcg.far = 3.4; const hh = rcg.intersectObject(T.root, true).find(q => q.object.isMesh && q.object.visible && !q.object.isInstancedMesh && q.face && q.face.normal.y > .7 && q.point.y < .62);
     const y = hh ? hh.point.y : 0; gmem.set(k, y); return y; };
   // the entry showed the lawn under the stairs (the town is lifted .45, the stair void had no floor): a floor under the entry
@@ -135,7 +135,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const certs = []; for (let i = 0; i < 12; i++) { const c = NB.certificate(2014 + i); scene.add(c); certs.push(c); }
   const plate = NB.cookiePlate(); scene.add(plate);
   const bite = NB.cookie(); scene.add(bite);
-  const clock = LP.digitalClock(); clock.scale.setScalar(1.3); scene.add(clock);
+  const clock = NB.ledClock(); clock.scale.setScalar(1.3); scene.add(clock);
   const homeCal = NB.wallCalendar(); scene.add(homeCal);
   const rdoor = hingeDoor(scene, [HB.x - 1.55, ground(HB.x - 1.55, HB.front - .3) + 1.32, HB.front - .02], { along: 'x', hinge: -1 });   // Ray's front door
 
@@ -148,7 +148,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const S = stage(scene, { POSES: P, ground, flap });
   const A = {}, mk = async (n, key, o) => (A[n] = await S.actor(key, o));
   await mk('boy', 'boy', { emo: 'neutral' }); await mk('tasha', 'tasha', { emo: 'happy' }); await mk('ray', 'uncle', { emo: 'proud' });
-  await mk('cop', 'clapcop', { emo: 'neutral' }); await mk('cop2', 'm022', { emo: 'neutral' });
+  await mk('cop', 'clapcop', { emo: 'neutral' }); await mk('cop2', 'cop2', { emo: 'neutral' });
   await mk('jarman', 'm030', { emo: 'happy' }); await mk('keeper', 'm041', { emo: 'sad' }); await mk('dizzy1', 'm027', { emo: 'dizzy' }); await mk('dizzy2', 'm046', { emo: 'dizzy' });
   await mk('neigh', 'm033', { emo: 'nervous' });
 
@@ -178,8 +178,8 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   A.cop2.show(33.75, 36.5).key(33.75, { pose: 'relaxed', at: [3221.4, -233.2], ry: -.2 }).face(33.75, 'determined');
   // COPS (36.5 - 41.3): in the living room, the clock above the couch, the shrug
   A.boy.show(36.5, 41.3).key(36.5, { pose: 'couchCaught', at: COUCH, ry: N, y: .22 }).face(36.5, 'nervous').face(39.6, 'surprised');
-  A.cop.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3226.9, -228.0], ry: -.9 }).key(38.1, { pose: 'shrug', ry: -2.0, dur: .3 }).key(39.0, { pose: 'relaxed', ry: -2.0, dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
-  A.cop2.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3226.65, -229.3], ry: -.75 }).key(38.2, { pose: 'shrug', ry: -2.1, dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
+  A.cop.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3224.5, -228.7], ry: -.3 }).key(38.1, { pose: 'shrug', ry: -2.77, dur: .3 }).key(39.0, { pose: 'relaxed', ry: -2.77, dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
+  A.cop2.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3225.65, -229.45], ry: -.5 }).key(38.2, { pose: 'shrug', ry: -2.3, dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
   // RAY (41.3 - end): crying on his walk, runs inside, the door slams
   A.ray.show(41.3, DUR + 1).key(41.3, { pose: P.cry, at: [HB.x - .9, HB.front - 2.2], ry: N - .15 }).face(41.3, 'crying');
   A.ray.run(42.75, [[HB.x - .9, HB.front - 2.2], [HB.x - 1.4, HB.front - 1.0], [HB.x - 1.55, HB.front + .6]], { step: .9, T: .28, arm: .9 });
@@ -210,8 +210,9 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     else if (t > 29.3) { plate.position.set(3224.3, 1.01, -227.15); plate.visible = true; } else plate.visible = false;   // on the coffee table (top 1.00)
     bite.visible = t > 32.55 && t < 41.4; if (bite.visible) { const H = handOf(A.boy, 'R'); bite.position.copy(H.p).add(new THREE.Vector3(0, .04, 0)); bite.rotation.set(N / 2, 0, 0); }
     // the clock + calendar above the couch: 29 -> 30, 11:58 -> 11:59 (31.4) -> 12:00 DEC 1 (36.3)
-    clock.position.set(3223.4, .45 + 2.33, -225.12); homeCal.position.set(3222.55, .45 + 1.55, -225.07);   // wall face at z -225.045 (raycast) homeCal.scale.setScalar(.9);
-    const late = t > 36.3; clock.userData.setTime(late ? 12 : 11, late ? 0 : t < 31.4 ? 58 : 59, t * 1.3, late ? 'DEC 1' : 'NOV 30', late ? 'AM' : 'PM');
+    clock.position.set(3223.4, .45 + 2.33, -225.15); homeCal.position.set(3222.55, .45 + 1.55, -225.13); homeCal.scale.setScalar(.9);
+    clock.rotation.y = homeCal.rotation.y = N;   // faces into the room (-z); the wall face is at z -225.115 (bbox)
+    const late = t > 36.3; if (t < 29.3) clock.userData.setTime(2, 14, t * 1.3, 'NOV 29', 'PM'); else clock.userData.setTime(late ? 12 : 11, late ? 0 : t < 31.4 ? 58 : 59, t * 1.3, late ? 'DEC 1' : 'NOV 30', late ? 'AM' : 'PM');
     homeCal.userData.setDay(t < 29 ? 29 : 30, 'NOVEMBER');
     // the front door: Xavier opens it at 21.75; shut again later; kicked in at 35.35
     door.set(t < 21.75 ? 0 : t < 29.4 ? -1.6 * sm((t - 21.75) / .6) : t < 35.35 ? 0 : -1.85 * (1 - (1 - cl((t - 35.35) / .22)) ** 2));
