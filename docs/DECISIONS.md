@@ -102,3 +102,6 @@ Quality guard in BRAIN.md is binding (DIRECTOR_NOTES always, grep before decisio
 - 2026-11-27: post.js reads the live post object each frame (was a copy, so per-shot exposure / DOF never applied).
 - 2026-11-27: town.js sits at GRADE -0.45; scenes lift T.root +.45 and raycast the ground (ground()) for every actor / prop.
 - 2026-11-27 23:16: the Lucky Me sunny grade is the channel look -> engine/look.js SUNNY, default for every new video.
+
+- 2026-11-30: THE CHANNEL CAMERA GRAMMAR = docs/CAMERA_BIBLE.md (Ricks grammar, proven by nut_ban_x). Binding for
+  every video and every chat. Gneef cut-every-1.5s numbers are history. Gates: grammarcheck + motionstudy.

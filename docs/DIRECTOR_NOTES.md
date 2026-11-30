@@ -590,3 +590,16 @@ defend every pixel of it, it does not get sent.
 - Lot B porch: the middle porch post stood dead in front of Ray's door and cut every front shot of it in half. Shifted one bay right in the scene build. LESSON: check what stands between camera and subject on the FULL camera path, not just the start frame.
 - STUDY ORDER (big priority): download the top 10 videos of youtube.com/@RicksClips3000 with yt-dlp on Xavier's machine. Study EVERY frame at the video's own fps (30 at 30, 60 at 60), no skipped frames: lighting, color, sets/props/models, script-to-shot mapping (note how we would have shot it vs how they did), camera motion + transitions (build measuring tools, exact values), 2D animations, SFX/VFX. Write notes, then apply to Nut Ban as an EXPERIMENT (a separate pass, not a rebuild): positive = new direction, fixable-negative = he says what to fix, bad = keep ours.
 - Analytics via connector when convenient (not important right now).
+
+
+## 2026-11-30 09:41 (THE VERDICT on the Ricks-grammar experiment)
+- Xavier on out/nut_ban_x_review.mp4: "i LOVE it... This is so perfect... literally exactly what I wanted. We can
+  only go up from here. I don't want us to ever go below." The Ricks grammar is now THE channel grammar.
+- His order: make it permanent so EVERY new chat produces this quality with no way to flop: plan shots against the
+  script the Ricks way, smooth connected camera, the camera always captures and focuses on the right thing, every
+  shot contains a real ACTION, camera moves categorized by type. Done as: docs/CAMERA_BIBLE.md (binding law, move
+  taxonomy, planning procedure, measured targets), CLAUDE.md section 9 rewritten to point there, BRAIN ALWAYS list,
+  the redhood-new-video skill updated, and a numeric gate (tools/grammarcheck.py + motionstudy) in the pipeline.
+- Measured note: optical flow under-reads our interiors (flat-color walls); motionstudy stays the binding stillness
+  gate; grammarcheck fails on overall speed/structure.
+- Next topic he raised: SOUND EFFECTS (notes to come).

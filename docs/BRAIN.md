@@ -21,6 +21,7 @@ where they apply. Links are [[wikilinks]] so the repo opens as an Obsidian vault
 - [[docs/OVERNIGHT_PLAN|OVERNIGHT_PLAN]]: only if it has unticked boxes (`grep -c "\[ \]" docs/OVERNIGHT_PLAN.md`).
 - Tail (~150 lines) of the newest log/sessions/ file. Start the new session file (CLAUDE.md section 2, step 000).
 - Video chats: [[docs/DIRECTOR_NOTES|DIRECTOR_NOTES]] in full, [[docs/DECISIONS|DECISIONS]], the topic's own folder (SCRIPT.md, RULES_CHECK.md).
+- Video chats: [[docs/CAMERA_BIBLE|CAMERA_BIBLE]] in full (THE channel grammar since 2026-11-30, Xavier: 'exactly what I wanted'; binding for every shot plan).
 
 ## TASK PACKS (open the one the task needs)
 

@@ -175,8 +175,15 @@ every message of his and every reply -> session log.
 - POV recipe: research/pov_shots.md (orient first, eye height, tilt down the body, LARGE hands near a wide lens, breath bob).
 - BANNED on the boy: the giant open-oval mouth cell ('shocked'/'scared' A-cells). His yells use angry/furious gritted cells.
 
-## 9. Camera (engine/camera.js cameraRig + engine/shots.js grammar; research/gneef_camera.md)
-- Gneef measured: ~45% push-ins at speeds from 3 to 19 %/s, ~40% holds where the CHARACTER does the moving, fast
+## 9. Camera (engine/camera.js cameraRig + engine/shots.js grammar)
+- THE GRAMMAR = docs/CAMERA_BIBLE.md, BINDING since 2026-11-30 (the Ricks-grammar Nut Ban cut; Xavier: "this is so
+  perfect... make it so it can never flop again"). In one line: the camera is a guided tour: always moving, ARRIVES
+  on each subject as the voice names it, SETTLES slow (never 0) while the subject ACTS, leaves fast; dissolves ONLY
+  at place/time jumps; the biggest beat gets the longest TOUR shot (ps/ls keyframed paths, see scenes/nut_ban_x.js);
+  the frame always contains what the line is about. EVERY video's shot plan follows CAMERA_BIBLE section 3
+  (script-map table + in-frame/focused/acting questions per row) BEFORE scene code. Gate: tools/grammarcheck.py on a
+  >=432w render + tools/motionstudy.py (binding stillness: still < 2%, run < 0.3 s).
+- Gneef measured (HISTORY, superseded as the editing default by CAMERA_BIBLE; still right about world density): ~45% push-ins at speeds from 3 to 19 %/s, ~40% holds where the CHARACTER does the moving, fast
   pull-outs, quick pans (0.13-0.2 frame widths / s), tilts / cranes. Cuts every ~1.5 s (first shot ~1.9 s, 7 cuts in
   the first 10 s, longest ~6 s for the big beat). Hard cuts inside a place; 0.25 s dissolve between places.
 - CONSTANT MOTION (Xavier 2026-10-23 + 2026-11-25, research/motion_reference_2026-11-25.md): consecutive frames are never
@@ -184,7 +191,7 @@ every message of his and every reply -> session log.
   default) + an always-on handheld layer (camera.js) + the character doing the work most of the time. The ref: 0.5%
   still frames, camera ~2.5x our speed, foreground sliding past for parallax. Gate: `python3 tools/motionstudy.py
   <check video> --crop .6` -> still frames < 2%, longest still run < 0.3 s; slow shots (speed < 1) need the character moving.
-- EVERY cut changes move, size AND speed (shots.js validate() must return nothing). EXCEPTION nut_ban (Xavier 2026-11-30 03:45): one continuous camera move with a speed graph (slow on focus, fast between), direction kept through transitions (DIRECTOR_NOTES). Never the slow-push slideshow
+- EVERY cut changes move, size AND speed (shots.js validate() must return nothing) WITHIN the Bible's ARRIVE/SETTLE pulse (no longer an exception: the speed-graph camera IS the default). Never the slow-push slideshow
   (Shadow Steps, 2026-11-19). Motion carries across cuts. Camera never parks; drift on holds.
 - One clear subject per shot; faces visible (never only a back); look room toward who they face; foreground /
   subject / background layers; the speaker's face reads. Long lens (fov 25-45 vertical), DOF focus on the eyes.
@@ -237,7 +244,8 @@ Re-renders after notes touch only the changed shots.
 3. Shot list written with engine/shots.js; `validate()` empty; stills at start / middle / end of EVERY shot looked at
    (subject readable, nothing blocking, face lit, no void behind).
 4. Gates: walk check (if anyone walks), CLIPSCAN (`node tools/clipscan.mjs <scene> 24`: every frame, bodies / props / grips,
-   must print CLIPSCAN PASS; Xavier 2026-11-25 "never let anything clip"), lookmeter, shot validate.
+   must print CLIPSCAN PASS; Xavier 2026-11-25 "never let anything clip"), lookmeter, shot validate, grammarcheck +
+   motionstudy per CAMERA_BIBLE section 5 (on a >=432w sample or the final; 180x320 reviews are too small to measure).
 5. REVIEW GATE (Xavier 2026-11-25): after the frame-checked 10 fps check pass, SEND him that cheap low-res, low-fps review video
    (with voice) to rate, and wait for his OK. Only then the final. A 'final straight' request is a one-off, not the default.
 6. Render (tools/render.mjs, --t0 for per-location segments; 30 fps finals; segments concatenated with -c copy, voice
