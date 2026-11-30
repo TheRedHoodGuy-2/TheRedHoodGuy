@@ -311,3 +311,5 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-11-30 12:07** (2026-11-30_nut-ban.md): (12:07) Before the final render: between "12 years" and "nobody shakes Uncle Ray's hand" the silence is too much. Extract the audio, shorten that gap (not remove), I'll say when it's perfect, then cut exactly the same amount out of the video between those two parts, show me the video to review, then I approve the final render.
 
 - **2026-11-30 13:40** (2026-11-30_nut-ban.md): (12:13) The squirrel looks like something white that someone poured brown paint on and failed to paint well. Fix it: proper full fur/hair particles, not scanty, or a better texture plus the fur. Show me a picture when done, I approve, then the final render with the fur included. (13:40) continue.
+
+- **2026-11-30 14:15** (2026-11-30_nut-ban.md): VERY GOOD, alr final render rn (render the vid without captions, then with the captions) then we start talking abou the sounds so you can mux it
