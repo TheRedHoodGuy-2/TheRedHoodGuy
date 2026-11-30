@@ -44,6 +44,8 @@ P.slapWind = { legL: { r: [-.15, 0, .08] }, legR: { r: [.2, 0, -.1] }, armR: { r
 P.slapHit = { legL: { r: [-.25, 0, .08], o: [0, 0, .06] }, legR: { r: [.28, 0, -.1] }, armR: { r: [-1.45, .5, .55], o: [.04, .08, .1] }, armL: { r: [.2, 0, .3] }, head: { r: [.05, .2, 0] }, root: { ry: .3, rx: .1, rz: -.04 } };
 P.scold = t => ({ ...legsEasy, armR: fa('armR', [-.25 + .06 * Math.sin(t * 16), 1.32, .55], [-.36, 1.25, .18]), armL: { r: [-.1, 0, .12] }, head: { r: [.08, .18 * Math.sin(t * 7), 0] }, root: { rx: .08 } });   // finger wagging at him, head shaking
 P.stomp = t => { const k = Math.max(0, Math.sin(t * 9)); return { legR: { r: [-.9 * k, 0, -.05], o: [0, .06 * k, .06 * k] }, legL: { r: [.08, 0, .05] }, armL: { r: [.25, 0, .35] }, armR: { r: [.2, 0, -.35] }, head: { r: [.45, 0, 0] }, root: { rx: .12 } }; };   // stamping out the peanuts
+P.hopDip = { legL: { r: [.35, 0, .06] }, legR: { r: [.3, 0, -.06] }, armL: { r: [-.4, -.2, .35] }, armR: { r: [-.45, .2, -.35] }, head: { r: [.3, 0, 0] }, root: { rx: .22 } };   // X: crouch before the panic hop up the steps
+P.hopAir = { legL: { r: [-.95, 0, .06], o: [0, .1, .08] }, legR: { r: [-1.15, 0, -.08], o: [0, .12, .1] }, armL: { r: [-1.1, 0, .4] }, armR: { r: [-1.2, 0, -.4] }, head: { r: [.25, 0, 0] }, root: { rx: .12 } };   // X: legs tucked mid-hop (clears the risers)
 P.grieve = { legL: { r: [.3, 0, .1] }, legR: { r: [-.2, 0, -.08] }, armL: { r: [-.7, 0, .3] }, armR: { r: [-.75, 0, -.3] }, head: { r: [.5, 0, 0] }, root: { rx: .32 } };   // bent over his spilled nuts
 P.copPoint = { ...legsEasy, armR: fa('armR', [-.3, 1.2, .62], [-.36, 1.25, .2]), armL: { r: [-.1, 0, .12] }, head: { r: [.1, 0, 0] }, root: { rx: .06 } };
 // shopkeeper nailing boards: left hand holds the board, right swings the hammer
@@ -159,7 +161,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const ground = (x, z) => { if (x > 5000) return 0;
     if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45;          /* House A ground floor */
     if (x > 3219.5 && x < 3222.2 && z > -232.3 && z <= -231.45) return z > -231.6 ? .45 : z > -231.85 ? .30 : .15; if (x > 3220.2 && x < 3221.8 && z > -239.7 && z <= -232.3) return .08;   /* House A porch steps + walk */
-    if (x > 3277.3 && x < 3282.2 && z > -229.35 && z < -228.5) return .45; if (x > 3277.3 && x < 3280 && z > -230.15 && z <= -229.35) return z > -229.75 ? .30 : .15; if (x > 3277.9 && x < 3279.7 && z > -237.6 && z <= -230.15) return .08;   /* house B porch + walk */
+    if (x > 3277.3 && x < 3282.2 && z > -229.43 && z < -228.5) return .45;  if (x > 3277.9 && x < 3279.7 && z > -237.6 && z <= -230.15) return .08;   /* house B porch + walk */
     const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
     rcg.set(new THREE.Vector3(x, 2.4, z), DOWN); rcg.far = 3.4; const hh = rcg.intersectObject(T.root, true).find(q => q.object.isMesh && q.object.visible && !q.object.isInstancedMesh && q.face && Math.abs(q.face.normal.y) > .7 && q.point.y < .62);
     const y = hh ? hh.point.y : 0; gmem.set(k, y); return y; };
@@ -236,18 +238,19 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const XA = [3219.3, -230.15], TA = [3220.4, -230.5];
   A.boy.show(C.ent, C.bed).key(C.ent, { pose: 'relaxed', at: [3219.85, -230.65], ry: N }).key(22.0, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .5 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, at: [3219.42, -229.9], ry: -.64, glide: .15, dur: .12 })
     .face(C.ent, 'happy').face(24.2, 'suspicious').face(26.4, 'confused').face(28.5, 'nervous').talk(24.86, 25.9);
-  A.tasha.run(22.05, [[3220.84, -232.05], [3220.7, -231.25], TA], { step: .55, T: .5, arm: .5 });
+  A.tasha.run(22.05, [[3220.88, -232.15], [3220.62, -231.2], TA], { step: .62, T: .5, arm: .32, lift: .13 });
   A.tasha.show(C.ent, C.bed).key(C.ent, { pose: 'plateHold', at: [3220.84, -232.05], ry: 0 }).key(22.05, { pose: P.plateWalk, upper: true, hold: 1.9 }).key(23.85, { pose: 'plateHold', ry: -.5, turn: .5 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(C.ent, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
   // BEDROOM (C.bed - C.end): on the bed in boxers, phone in hand; the cops kick the bedroom door in
   const BED = [3230.35, -230.05];   // off the two pillows (x 3229.3..3230.1)
   A.bed.show(C.bed, C.end).key(C.bed, { pose: P.bedPhone, at: BED, ry: N / 2, y: UP + .93, dur: .01 }).key(30.5, { pose: P.bedSweat, dur: .3 }).key(32.55, { pose: 'bedBite', dur: .18 }).key(35.35, { pose: 'bedCaught', dur: .12 })
     .face(C.bed, 'nervous').face(32.7, 'bored').face(35.4, 'surprised').face(39.6, 'sad');
   A.cop.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3229.95, -225.75], ry: N, y: UP }).key(35.05, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 })
-    .key(C.room, { pose: 'lookUp', at: [3230.3, -228.5], ry: -2.56, y: UP, dur: .01 }).key(38.0, { pose: 'shrug', ry: 2.5, dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
+    .key(C.room, { pose: 'lookUp', at: [3230.05, -228.4], ry: -2.56, y: UP, dur: .01 }).key(38.0, { pose: 'shrug', ry: 2.5, dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
   A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.5, -225.3], ry: N - .3, y: UP }).key(C.room, { pose: 'lookUp', at: [3231.55, -228.8], ry: -2.3, y: UP, dur: .01 }).key(38.1, { pose: 'shrug', ry: 2.3, dur: .3 }).key(39.2, { pose: 'relaxed', ry: 2.3, dur: .4 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
   // RAY (C.end - DUR): crying on his walk, runs inside, slams the door
   A.ray.show(C.end, cutAt('slam')).key(C.end, { pose: P.cry, at: [HB.door[0] - .95, HB.door[1] - 3.2], ry: N - .15 }).face(C.end, 'crying');
-  A.ray.run(42.8, [[HB.door[0] - .95, HB.door[1] - 3.2], [HB.door[0] - .45, HB.door[1] - 1.9], [HB.door[0], HB.door[1] - .9], [HB.door[0], HB.door[1] - .45]], { step: .9, T: .28, arm: .3 });   /* ends on the threshold at the cut: the 0.95 m door is narrower than an R6 */   // threads past the porch post (x 3278.7, z -231) into the 0.95 m door
+  A.ray.run(42.8, [[HB.door[0] - .95, HB.door[1] - 3.2], [HB.door[0] - .45, HB.door[1] - 1.9], [HB.door[0], HB.door[1] - 1.25]], { step: .8, T: .34, arm: .3 });   // X: the run stops at the step base...
+  A.ray.key(43.78, { pose: P.hopDip, at: [HB.door[0], HB.door[1] - 1.25], dur: .14 }).key(43.98, { pose: P.hopAir, at: [HB.door[0], HB.door[1] - .78], y: .42, dur: .16 }).key(44.14, { pose: P.cry, at: [HB.door[0], HB.door[1] - .42], dur: .1 });   // X: ...and he HOPS the steps in panic (legs tucked, no riser clip), lands inside right at the slam
 
   // ---------- per-frame props ----------
   const handOf = (a, side) => { const p = a.a.rig.parts['arm' + side]; p.updateMatrixWorld(true); const q = p.getWorldQuaternion(new THREE.Quaternion()), pos = new THREE.Vector3(0, -.75, 0).applyMatrix4(p.matrixWorld); return { p: pos, q }; };
