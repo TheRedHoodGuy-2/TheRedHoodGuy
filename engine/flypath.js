@@ -27,7 +27,7 @@ export function flyShots(segs, o = {}) {
         k, u }; };
     const t0 = P[0].t, t1 = P[n - 1].t, keys = []; let prevF = null;
     for (let t = t0; t <= t1 + 1e-6; t += 1 / fps) {
-      const q = pos(t), q2 = pos(Math.min(t1, t + .08)), q0 = pos(Math.max(t0, t - .08)), vel = q2.p.clone().sub(q0.p);
+      const q = pos(t), q2 = pos(Math.min(t1, t + .08)), q0 = pos(Math.max(t0, t - .08)), vel = q2.p.clone().sub(q0.p); vel.y *= .3;   // ahead = mostly level
       let fwd = vel.lengthSq() > 1e-6 ? vel.normalize() : (prevF || new THREE.Vector3(0, 0, -1)); if (prevF) fwd = prevF.clone().lerp(fwd, .35).normalize(); prevF = fwd.clone();   // heading smoothed so slow drifts do not twitch
       const A = P[q.k], B = P[q.k + 1], wA = A.w ?? 0, wB = B.w ?? 0, w = wA + (wB - wA) * sm(q.u);
       const ahead = q.p.clone().addScaledVector(fwd, 4);

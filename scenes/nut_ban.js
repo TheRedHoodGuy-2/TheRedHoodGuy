@@ -292,7 +292,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
       { name: 'street', fov: 46, pts: [   // east along the road past the nut cops, the calendar, the squirrels, the shop, the dizzy men
         { t: 0.0, p: [3240.6, 1.7, -242.5], look: 'jarman', w: .85 }, { t: 1.2, p: [3241.9, 1.6, -242.8], look: 'cop', w: .8 },
         { t: 2.3, p: [3244.6, 1.8, -243.3], look: 'cal', w: .3 }, { t: 3.3, p: [3246.3, 1.7, -243.9], look: 'cal', w: .9, fov: 40 }, { t: 5.7, p: [3246.95, 1.62, -244.25], look: 'cal', w: .9, fov: 38 },
-        { t: 6.5, p: [3248.6, .75, -244.0], look: 'sq', w: .6 }, { t: 7.9, p: [3251.7, .62, -244.0], look: 'sq', w: .8 },
+        { t: 6.5, p: [3248.2, .85, -242.9], look: 'sq', w: .6 }, { t: 7.9, p: [3251.2, .8, -242.95], look: 'sq', w: .8 },
         { t: 8.7, p: [3252.7, 1.55, -244.0], look: 'keeper', w: .8 }, { t: 9.6, p: [3253.7, 1.6, -243.9], look: 'keeper', w: .8 },
         { t: 10.4, p: [3256.3, 1.55, -243.0], look: 'dizzy1', w: .85 }, { t: 11.75, p: [3259.0, 1.55, -242.3], look: 'dizzy2', w: .7 } ] },
       { name: 'ray', in: 'dissolve', fov: 42, pts: [   // carried east + left onto Ray's lawn
@@ -300,15 +300,16 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
         { t: 15.6, p: [3273.6, 1.55, -237.0], look: 'neigh', w: .9 }, { t: 16.5, p: [3272.4, 1.75, -236.8], look: 'boy', w: 1 }, { t: 17.6, p: [3271.2, 1.72, -236.2], look: 'boy', w: 1, fov: 36 } ] },
       { name: 'living', in: 'dissolve', fov: 44, pts: [   // in through the living-room window, at the couch, then on through the doorway to the front door
         { t: 17.6, p: [3226.9, 2.05, -232.9], look: 'boy', w: .5 }, { t: 18.6, p: [3226.1, 1.98, -229.9], look: 'boy', w: .95 }, { t: 20.4, p: [3225.0, 1.92, -228.7], look: 'boy', w: 1, fov: 38 },
-        { t: 21.3, p: [3222.9, 2.08, -228.4], look: 'tasha', w: .5 }, { t: 22.95, p: [3221.3, 2.15, -227.3], look: 'tasha', w: .95, fov: 44 },
-        { t: 24.2, p: [3221.0, 2.12, -227.9], look: 'tasha', w: .9 }, { t: 25.95, p: [3220.85, 2.05, -228.25], look: 'boy', w: 1, fov: 36 },
-        { t: 28.45, p: [3220.2, 2.05, -228.5], look: 'tasha', w: 1, fov: 36 }, { t: 29.25, p: [3219.85, 2.05, -228.75], look: 'boy', w: 1, fov: 32 }, { t: 29.45, p: [3219.7, 2.6, -228.0], look: null, w: 0 } ] },
+        { t: 21.3, p: [3222.6, 2.1, -227.6], look: 'tasha', w: .6 }, { t: 21.9, p: [3221.4, 2.15, -226.8], look: 'tasha', w: 1, fov: 44 }, { t: 22.95, p: [3221.3, 2.15, -227.2], look: 'tasha', w: 1 },
+        { t: 24.2, p: [3221.05, 2.2, -227.6], look: 'tasha', w: 1, fov: 40 }, { t: 25.1, p: [3220.82, 2.05, -228.15], look: 'boy', w: 1, fov: 36 }, { t: 25.95, p: [3220.75, 2.05, -228.35], look: 'boy', w: 1, fov: 36 },
+        { t: 27.2, p: [3220.15, 2.02, -228.45], look: 'tasha', w: 1, fov: 36 }, { t: 28.45, p: [3220.3, 2.05, -228.6], look: 'tasha', w: 1, fov: 36 },
+        { t: 28.9, p: [3219.85, 2.05, -228.3], look: 'boy', w: 1, fov: 38 }, { t: 29.25, p: [3219.8, 2.05, -228.6], look: 'boy', w: 1, fov: 38 }, { t: 29.45, p: [3219.7, 2.6, -228.0], look: null, w: 0 } ] },
       { name: 'bedroom', in: 'dissolve', fov: 46, pts: [   // up the stairs: through the open bedroom door into the room (night)
-        { t: 29.45, p: [3229.95, 6.35, -225.2], look: 'bed', w: .4 }, { t: 30.7, p: [3230.95, 6.6, -228.0], look: 'bed', w: .95 },
-        { t: 31.45, p: [3231.0, 6.45, -228.85], look: 'plate', w: .9, fov: 40 }, { t: 32.5, p: [3230.7, 7.2, -229.5], look: 'clock', w: 1, fov: 36 },
-        { t: 33.75, p: [3231.7, 6.3, -228.7], look: 'bed', w: 1, fov: 38 }, { t: 35.2, p: [3231.85, 6.3, -228.35], look: 'door', w: 1, fov: 46 },
-        { t: 36.45, p: [3231.9, 6.35, -228.1], look: 'cop', w: .9, fov: 44 }, { t: 37.95, p: [3231.95, 6.45, -228.0], look: 'clock', w: .9 },
-        { t: 39.25, p: [3232.15, 6.42, -229.4], look: 'cop2', w: .9 }, { t: 40.9, p: [3231.75, 6.4, -229.7], look: 'cop', w: 1, fov: 36 },
+        { t: 29.45, p: [3229.95, 6.35, -225.2], look: 'bed', w: .5 }, { t: 30.7, p: [3232.5, 6.8, -228.1], look: 'bed', w: 1, fov: 46 },
+        { t: 31.45, p: [3230.8, 6.4, -228.9], look: 'plate', w: 1, fov: 40 }, { t: 31.95, p: [3231.25, 7.45, -229.05], look: 'clock', w: 1, fov: 36 }, { t: 32.5, p: [3230.75, 7.3, -229.55], look: 'clock', w: 1, fov: 34 },
+        { t: 33.75, p: [3231.9, 6.3, -228.6], look: 'bed', w: 1, fov: 36 }, { t: 34.55, p: [3230.95, 6.05, -229.5], look: 'door', w: 1, fov: 48 }, { t: 35.3, p: [3230.8, 6.05, -229.4], look: 'door', w: 1, fov: 48 },
+        { t: 36.9, p: [3231.93, 6.4, -227.98], look: 'clock', w: .9, fov: 46 }, { t: 38.6, p: [3232.2, 6.43, -229.85], look: 'cop2', w: 1, fov: 48 },
+        { t: 40.5, p: [3231.7, 6.4, -229.6], look: 'cop', w: 1, fov: 36 },
         { t: 41.3, p: [3231.2, 6.4, -230.85], look: null, w: 0, fov: 50 } ] },
       { name: 'ray2', in: 'dissolve', fov: 44, pts: [   // out of the window, across to Ray's: he cries, runs in, the door slams on the lens
         { t: 41.3, p: [3276.9, 2.7, -240.4], look: 'ray', w: .7 }, { t: 42.7, p: [3277.2, 1.85, -235.8], look: 'ray', w: 1, fov: 38 },
