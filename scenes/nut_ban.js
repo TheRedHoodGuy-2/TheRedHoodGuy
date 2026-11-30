@@ -1,0 +1,291 @@
+// 10 NUT BAN ("In this town, nuts are banned in November"). Voice: topics/nut_ban/voice/take1.wav (45.28 s, built as recorded).
+// NORMAL VERSION (Xavier 2026-11-30 05:31): our usual camera grammar (engine/shots.js planShots, ~1.5 s cuts, every cut
+// changes move / size / speed, hard cuts inside a place, 0.25 s dissolves between places). The forward fly-through
+// version is a separate scene (nut_ban_fly). Flow v1 (sideways) was rejected: scenes/nut_ban_flow_v1.js.
+// World = the existing sets: town, House A (entry, living room, HIS BEDROOM upstairs), lot B (Uncle Ray, house B), the
+// Lucky Me corner store = the nut shop. 11:59 crack = his bedroom, on the bed, in boxers, phone in hand (Xavier 05:33).
+// All cast 18+. Insinuation only.
+import * as THREE from 'three';
+import { stage } from '../engine/act.js';
+import { buildTown } from '../engine/sets/town.js';
+import { dayLook, paintSky } from '../engine/look.js';
+import { hingeDoor } from '../engine/sets/clapset.js';
+import { cornerStoreFront } from '../engine/sets/lucky_me_set.js';
+import { handPhone } from '../engine/sets/town_board_set.js';
+import { loadRbx } from '../engine/rbxmodel.js';
+import { limbTo } from '../engine/r6pose.js';
+import { flapTrack } from '../engine/lipsync.js';
+import { cameraRig } from '../engine/camera.js';
+import { planShots, validate } from '../engine/shots.js';
+import * as NB from '../engine/sets/nut_ban_set.js';
+
+const J = async p => (await fetch(new URL(p, document.baseURI))).json();
+export const DUR = 45.6;   // subscribe outro added once Xavier records its line
+const N = Math.PI, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
+const fa = (part, hand, elbow, root = {}) => limbTo(part, root, hand, elbow);
+export const HA = { door: [3220.84, -231.39], walkZ: -233.1 };
+export const HB = { x: 3274, front: -232.4, door: [3278.6, -229.1] };   // house B front door (plans.js B: entry door at plan x 12.5)
+export const STORE = { x: 3443, z: -250 };
+const SW = -245.4, ROADZ = -241.6;
+const ROOM = { x0: 3228.94, x1: 3233.16, z0: -231.14, z1: -226.38, y: 4.83 };   // his bedroom (House A upstairs, measured)
+const BDOOR = [3229.94, 4.83 + 1.32, -226.55];                                   // his bedroom door leaf centre (corr -> his, plan x 12.6)
+
+// ---------------- poses (avatar frame: arm r.x < 0 = forward, armL r.z > 0 = out, head r.x > 0 = down) ----------------
+const legsEasy = { legL: { r: [0.04, 0, 0.03], o: [0.01, 0, 0.02] }, legR: { r: [-0.06, 0, -0.05], o: [-0.02, 0.01, -0.03] } };
+const P = {
+  relaxed: { ...legsEasy, armL: { r: [-0.14, 0, 0.0] }, armR: { r: [0.1, 0, 0.01] }, head: { r: [0.04, 0.12, 0.02] }, root: { x: 0.03, rz: 0.03 } },
+};
+// street: a man holding up a jar of nuts, the nut cop slaps it out of his hand (frame 0 is mid-swing)
+P.jarHold = { ...legsEasy, armR: fa('armR', [-.18, 1.18, .42], [-.38, 1.08, .12]), armL: { r: [-.1, 0, .08] }, head: { r: [-.05, .1, 0] }, root: { rz: -.02 } };
+P.jarLost = { legL: { r: [.18, 0, .1] }, legR: { r: [-.22, 0, -.12] }, armR: { r: [-.4, 0, -.55], o: [0, .03, 0] }, armL: { r: [-.25, 0, .4] }, head: { r: [-.18, -.25, .05] }, root: { rx: -.12, z: -.04 } };
+P.slapWind = { legL: { r: [-.15, 0, .08] }, legR: { r: [.2, 0, -.1] }, armR: { r: [-1.6, -.4, -1.1], o: [-.05, .12, -.05] }, armL: { r: [-.2, 0, .25] }, head: { r: [0, -.3, 0] }, root: { ry: -.35, rz: .05 } };
+P.slapHit = { legL: { r: [-.25, 0, .08], o: [0, 0, .06] }, legR: { r: [.28, 0, -.1] }, armR: { r: [-1.45, .5, .55], o: [.04, .08, .1] }, armL: { r: [.2, 0, .3] }, head: { r: [.05, .2, 0] }, root: { ry: .3, rx: .1, rz: -.04 } };
+P.copPoint = { ...legsEasy, armR: fa('armR', [-.3, 1.2, .62], [-.36, 1.25, .2]), armL: { r: [-.1, 0, .12] }, head: { r: [.1, 0, 0] }, root: { rx: .06 } };
+// shopkeeper nailing boards: left hand holds the board, right swings the hammer
+P.boardHold = { ...legsEasy, armL: fa('armL', [.16, 1.55, .5], [.36, 1.3, .18]), head: { r: [-.12, 0, 0] } };
+P.hammerUp = { ...P.boardHold, armR: { r: [-2.7, 0, -.25], o: [0, .15, .05] }, root: { rx: -.04 } };
+P.hammerDown = { ...P.boardHold, armR: fa('armR', [-.1, 1.5, .55], [-.36, 1.35, .15]), root: { rx: .05 } };
+P.dizzy = t => P.dizzyAt(0)(t);
+P.hammer = t => { const k = .5 + .5 * Math.sin(t * 12); return k > .5 ? P.hammerUp : P.hammerDown; };
+// dizzy grown men: knees soft, swaying, head lolling, arms loose / out for balance
+P.dizzyAt = (ph = 0) => t => { const s = Math.sin(t * 3.1 + ph), c = Math.cos(t * 2.3 + ph);
+  return { legL: { r: [.1 + .08 * s, 0, .12], o: [0, 0, .03] }, legR: { r: [-.12 - .08 * s, 0, -.14] }, armL: { r: [-.2, 0, .55 + .2 * s] }, armR: { r: [-.1, 0, -.6 - .2 * c] }, head: { r: [.15 + .1 * c, .2 * s, .25 * s] }, root: { rz: .1 * s, rx: .05 + .04 * c, x: .05 * s } }; };
+// Uncle Ray: proud (chest out, fists on hips, chin up), then offering a handshake
+P.proud = t => ({ legL: { r: [0.05, 0, 0.12] }, legR: { r: [-0.05, 0, -0.12] }, armL: { r: [-.25, -.4, .75], o: [0, .02, 0] }, armR: { r: [-.25, .4, -.75], o: [0, .02, 0] }, head: { r: [-.22, .15 * Math.sin(t * 1.3), 0] }, root: { rx: -.1 + .02 * Math.sin(t * 2) } });
+P.shake = { ...legsEasy, armR: fa('armR', [-.12, 1.0, .62], [-.36, 1.12, .15]), armL: { r: [-.05, 0, .1] }, head: { r: [.02, -.08, 0] }, root: { rx: .08 } };
+P.backOff = { legL: { r: [.25, 0, .08], o: [0, 0, -.04] }, legR: { r: [-.1, 0, -.08] }, armR: fa('armR', [-.2, 1.2, .38], [-.36, 1.1, .1]), armL: fa('armL', [.2, 1.1, .35], [.38, 1.05, .1]), head: { r: [-.15, .1, 0] }, root: { rx: -.16, z: -.06 } };
+// Xavier: throat slash AT the lens (the Sunset Tag P.slash: flat forearm swept across the neck twice, eyes on us)
+let SL0 = 16.25;   // the pose sheet shows the slash mid-sweep
+P.slash = t => { const u = t - SL0, sweep = u < .2 ? 0 : u < .55 ? sm((u - .2) / .35) : u < .72 ? 1 - sm((u - .55) / .17) : u < 1.07 ? sm((u - .72) / .35) : 1;
+  const lift = sm(u / .22), ex = lerp(-.16, -.6, sweep), el = [lerp(-.42, ex, lift), lerp(.98, 1.18, lift), lerp(.12, .34, lift)], hand = [el[0] + lerp(.05, .62, lift), lerp(.6, 1.21, lift), el[2] + .05];
+  return { ...legsEasy, armL: { r: [-.1, 0, .08] }, armR: fa('armR', hand, el), head: [-.06, -.12, .12], root: { rz: -.03, rx: .06 } }; };
+// Xavier on the couch: Xavier's sit code (lucky_me P.couchSit), hands on the knees
+P.couchSit = { armL: { r: [-0.62, 0, 0.14], o: [0, -0.02, 0.06] }, armR: { r: [-0.65, 0, -0.14], o: [0, -0.02, 0.06] }, legL: { r: [-0.093, 0.057, 0.063], o: [0.028, 0.061, 0.55] }, legR: { r: [-0.023, 0.092, -0.169], o: [-0.056, 0.044, 0.57] }, head: { r: [0.05, -0.1, 0] }, root: { x: 0.017, y: -0.06, z: -0.033 } };
+P.couchStrong = t => ({ ...P.couchSit, armR: { r: [-1.9, .1, -.35], o: [.02, .1, .1] }, head: { r: [-.1, 0, .04 * Math.sin(t * 2)] }, root: { ...P.couchSit.root, rx: -.06 } });   // flexing one arm: "I've been strong"
+P.couchHi = t => ({ ...P.couchSit, armR: { r: [-2.6 + .25 * Math.sin(t * 9), 0, -.35], o: [0, .15, .05] }, head: { r: [-.04, 0, .1] } });   // a little wave at us
+// sweating on the couch: elbows on the knees, gripping his own hands, eyes on the plate, a nervous knee bounce
+P.couchGrip = t => ({ ...P.couchSit, armL: fa('armL', [.05, .85, .5], [.22, .72, .42], { rx: .3, y: -.06 }), armR: fa('armR', [-.05, .85, .5], [-.22, .72, .42], { rx: .3, y: -.06 }), legR: { r: [-0.023, 0.092, -0.169], o: [-0.056, 0.044 + .025 * Math.abs(Math.sin(t * 14)), 0.57] }, head: { r: [.35, 0, 0] }, root: { ...P.couchSit.root, rx: .3 } });
+P.couchBite = { ...P.couchSit, armR: fa('armR', [-.02, 1.38, .2], [-.24, .98, .3], { rx: .12 }), armL: { r: [-0.62, 0, 0.14], o: [0, -0.02, 0.06] }, head: { r: [-.05, 0, 0] }, root: { ...P.couchSit.root, rx: .12 } };
+P.couchCaught = { ...P.couchBite, head: { r: [-.25, .35, 0] }, root: { ...P.couchSit.root, rx: -.05 } };   // cookie still at his mouth, eyes on the cops
+// at the door: Xavier points at the plate, squinting; then the strained "hold it together" (fists, shoulders up, chin down)
+P.pointPlate = { ...legsEasy, armR: fa('armR', [-.1, 1.12, .44], [-.34, 1.18, .14]), armL: { r: [-.05, 0, .15] }, head: { r: [.18, .15, -.08] }, root: { rx: .06, rz: .03 } };
+P.strain = t => ({ legL: { r: [0.06, 0, 0.06] }, legR: { r: [-0.06, 0, -0.06] }, armL: { r: [-.15, 0, .1], o: [0, .07, 0] }, armR: { r: [-.15, 0, -.1], o: [0, .07, 0] }, head: { r: [.12 + .02 * Math.sin(t * 40), 0, 0], o: [0, -.04, 0] }, root: { y: -.02, rx: -.03 + .01 * Math.sin(t * 37) } });
+// Tasha: plate held flat in both hands, then the smug lean as she offers it
+P.plateHold = { ...legsEasy, armL: fa('armL', [.07, .98, .44], [.25, 1.05, .14]), armR: fa('armR', [-.07, .98, .44], [-.25, 1.05, .14]), head: { r: [-.02, .1, .08] }, root: { rz: -.03 } };
+P.plateOffer = { legL: { r: [-.1, 0, .05] }, legR: { r: [.12, 0, -.08] }, armL: fa('armL', [.1, 1.0, .58], [.36, 1.08, .2]), armR: fa('armR', [-.1, 1.0, .58], [-.36, 1.08, .2]), head: { r: [-.06, .25, .18] }, root: { rx: .1, rz: -.06, x: -.03 } };
+// cops: the kick (leg straight out, arms back for balance), check the clock (head up), the shrug
+P.kick = { legR: { r: [-1.45, 0, -.05], o: [0, .12, .12] }, legL: { r: [.15, 0, .08] }, armL: { r: [.45, 0, .5] }, armR: { r: [.35, 0, -.55] }, head: { r: [.05, 0, 0] }, root: { rx: -.28 } };
+P.lookUp = { ...legsEasy, armL: { r: [-.2, 0, .12] }, armR: { r: [-.1, 0, -.1] }, head: { r: [-.45, 0, 0] } };
+P.shrug = { legL: { r: [.06, 0, .1] }, legR: { r: [-.08, 0, -.08] }, armL: { r: [-.5, -.6, .9], o: [0, .07, 0] }, armR: { r: [-.5, .6, -.9], o: [0, .07, 0] }, head: { r: [-.05, .1, .22] }, root: { y: .01 } };
+// Ray at the end: crying with both hands over his face, then he runs
+P.cry = t => ({ ...legsEasy, armL: { r: [-2.5, -.2, -.5], o: [-.08, -.05, .12] }, armR: { r: [-2.55, .2, .55], o: [.08, -.05, .12] }, head: { r: [.3, 0, .06 * Math.sin(t * 11)] }, root: { rx: .18 + .03 * Math.sin(t * 11), y: -.02 * Math.abs(Math.sin(t * 11)) } });
+
+// bedroom: sitting up against the headboard, legs straight out on the mattress, phone up in the right hand, head down at it
+P.bedPhone = t => ({ legL: { r: [-1.5708, 0, .04] }, legR: { r: [-1.5708, 0, -.06], o: [0, .01 * Math.sin(t * 9), 0] }, armR: fa('armR', [-.05, 1.25, .38], [-.3, 1.0, .25], { y: -.68, rx: -.18 }), armL: { r: [-.35, 0, .2] }, head: { r: [.32, 0, 0] }, root: { y: -.68, rx: -.18 } });
+P.bedSweat = t => ({ ...P.bedPhone(t), armL: fa('armL', [.08, 1.05, .45], [.3, .95, .3], { y: -.68, rx: -.18 }), head: { r: [.2, -.35 + .08 * Math.sin(t * 3), 0] } });   // eyes flick from the phone to the cookies
+P.bedBite = { legL: { r: [-1.5708, 0, .04] }, legR: { r: [-1.5708, 0, -.06] }, armR: fa('armR', [-.05, 1.2, .38], [-.3, 1.0, .25], { y: -.68, rx: -.1 }), armL: fa('armL', [.03, 1.42, .22], [.24, 1.0, .3], { y: -.68, rx: -.1 }), head: { r: [-.05, 0, 0] }, root: { y: -.68, rx: -.1 } };
+P.bedCaught = { ...P.bedBite, head: { r: [-.15, .45, 0] }, root: { y: -.68, rx: -.05 } };
+
+export { P };
+export const POSE_SHEET = [
+  ['01 Nut cop slaps the jar', 'clapcop', 'slapHit', 'angry', ''], ['02 Man loses his jar', 'm030', 'jarLost', 'shocked', ''],
+  ['03 Shopkeeper hammers boards', 'm041', 'hammerUp', 'sad', ''], ['04 Dizzy grown man', 'm027', 'dizzy', 'dizzy', ''],
+  ['05 Uncle Ray, proud', 'uncle', 'proud', 'proud', ''], ['06 Ray offers a handshake', 'uncle', 'shake', 'sad', ''],
+  ['07 Neighbor backs off', 'm033', 'backOff', 'disgusted', ''], ['08 Xavier: throat slash at us', 'boy', 'slash', 'suspicious', ''],
+  ['09 Xavier: hi (couch)', 'boy', 'couchHi', 'happy', 'seat'], ['10 Xavier: been strong (couch)', 'boy', 'couchStrong', 'determined', 'seat'],
+  ['11 Tasha holds the plate', 'tasha', 'plateHold', 'happy', ''], ['12 Xavier: peanut butter?', 'boy', 'pointPlate', 'suspicious', ''],
+  ['13 Tasha: thought you might need this', 'tasha', 'plateOffer', 'smug', ''], ['14 Xavier: holding it together', 'boy', 'strain', 'nervous', ''],
+  ['15 Bed: phone in boxers', 'boy_boxers', 'bedPhone', 'nervous', ''], ['16 Bed: eyes on the cookies', 'boy_boxers', 'bedSweat', 'nervous', ''],
+  ['17 Bed: the bite', 'boy_boxers', 'bedBite', 'happy', ''], ['18 Cop kicks the door', 'clapcop', 'kick', 'angry', ''],
+  ['19 Cop checks the clock', 'clapcop', 'lookUp', 'confused', ''], ['20 Cops shrug', 'cop2', 'shrug', 'bored', ''], ['21 Ray cries', 'uncle', 'cry', 'crying', ''],
+];
+
+// ---------------- shot list (engine/shots.js grammar: who, size, angle, az from their facing, move, speed) ----------------
+export const SHOTS = [
+  // STREET: the rule + the gags
+  { t: 0.00, dur: 1.15, id: 'slap',    who: 'jarman',  size: 'medium', angle: 'low',  az: -35, move: 'punch',     speed: 2.2 },
+  { t: 1.15, dur: 1.40, id: 'jarFly',  who: 'cop',     size: 'full',   angle: 'eye',  az: 20,  move: 'truckL',    speed: 1.2 },
+  { t: 2.55, dur: 1.45, id: 'cal',     who: 'cal',     size: 'medium', angle: 'high', az: 0,   move: 'push',      speed: 2.0 },
+  { t: 4.00, dur: 1.90, id: 'calX',    who: 'cal',     size: 'close',  angle: 'eye',  az: 12,  move: 'craneDown', speed: .9 },
+  { t: 5.90, dur: 0.85, id: 'jarDown', who: 'jarman',  size: 'feet',   angle: 'high', az: 25,  move: 'pull',      speed: 1.6 },
+  { t: 6.75, dur: 1.45, id: 'squir',   who: 'sq',      size: 'feet',   angle: 'eye',  az: 70,  move: 'track',     speed: 1.0 },
+  { t: 8.20, dur: 1.40, id: 'board',   who: 'keeper',  size: 'medium', angle: 'low',  az: 150, move: 'orbitL',    speed: .7 },
+  { t: 9.60, dur: 1.00, id: 'dizzy',   who: 'dizzy1',  size: 'full',   angle: 'eye',  az: 5,   move: 'truckR',    speed: 1.4 },
+  { t: 10.60, dur: 1.15, id: 'dizzy2', who: 'dizzy2',  size: 'close',  angle: 'high', az: -10, move: 'push',      speed: .8 },
+  // UNCLE RAY
+  { t: 11.75, dur: 1.60, id: 'proud',  who: 'ray',     size: 'full',   angle: 'low',  az: 0,   move: 'craneUp',   speed: 1.2, in: 'dissolve' },
+  { t: 13.35, dur: 1.60, id: 'certs',  who: 'ray',     size: 'medium', angle: 'eye',  az: -30, move: 'truckL',    speed: 2.0 },
+  { t: 14.95, dur: 1.15, id: 'refuse', who: 'neigh',   size: 'medium', angle: 'high', az: 25,  move: 'orbitR',    speed: .8 },
+  { t: 16.10, dur: 1.50, id: 'slash',  who: 'boy',     size: 'close',  angle: 'eye',  az: 0,   move: 'push',      speed: .4 },
+  // LIVING ROOM (afternoon, Nov 29)
+  { t: 17.60, dur: 1.45, id: 'hi',     who: 'boy',     size: 'medium', angle: 'eye',  az: 5,   move: 'pull',      speed: 1.2, in: 'dissolve' },
+  { t: 19.05, dur: 1.10, id: 'day29',  who: 'homecal', size: 'close',  angle: 'eye',  az: 0,   move: 'punch',     speed: 2.0 },
+  { t: 20.15, dur: 1.50, id: 'strong', who: 'boy',     size: 'close',  angle: 'low',  az: 20,  move: 'orbitL',    speed: 1.0 },
+  // ENTRY: Tasha + the cookies
+  { t: 21.65, dur: 1.30, id: 'door',   who: 'tasha',   size: 'full',   angle: 'eye',  az: 0,   move: 'push',      speed: 1.5, in: 'dissolve' },
+  { t: 22.95, dur: 1.25, id: 'walkin', who: 'tasha',   size: 'medium', angle: 'high', az: 30,  move: 'truckR',    speed: .5 },
+  { t: 24.20, dur: 1.75, id: 'point',  who: 'boy',     size: 'close',  angle: 'eye',  az: 25,  move: 'push',      speed: 1.5 },
+  { t: 25.95, dur: 2.50, id: 'line',   who: 'tasha',   size: 'close',  angle: 'low',  az: -25, move: 'orbitR',    speed: .5 },
+  { t: 28.45, dur: 0.95, id: 'whip',   who: 'boy',     size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 2.6 },
+  // BEDROOM, 11:58 PM Nov 30: on the bed in boxers, phone in hand
+  { t: 29.40, dur: 1.30, id: 'bed',    who: 'boy',     size: 'full',   angle: 'high', az: 20,  move: 'craneDown', speed: .9, in: 'dissolve' },
+  { t: 30.70, dur: 0.75, id: 'plate',  who: 'plate',   size: 'close',  angle: 'eye',  az: 0,   move: 'push',      speed: 1.8 },
+  { t: 31.45, dur: 1.05, id: 'clock',  who: 'clock',   size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 1.2 },
+  { t: 32.50, dur: 1.25, id: 'bite',   who: 'boy',     size: 'close',  angle: 'low',  az: -20, move: 'orbitR',    speed: .8 },
+  // THE NUT COPS
+  { t: 33.75, dur: 1.45, id: 'sirens', who: 'cop',     size: 'medium', angle: 'low',  az: 160, move: 'push',      speed: 1.4 },
+  { t: 35.20, dur: 1.25, id: 'kick',   who: 'door',    size: 'full',   angle: 'eye',  az: 0,   move: 'punch',     speed: 2.4 },
+  { t: 36.45, dur: 1.50, id: 'check',  who: 'cop',     size: 'medium', angle: 'low',  az: 180, move: 'craneUp',   speed: .9 },
+  { t: 37.95, dur: 1.30, id: 'shrug',  who: 'cop2',    size: 'medium', angle: 'eye',  az: 15,  move: 'pull',      speed: 1.6 },
+  { t: 39.25, dur: 2.05, id: 'dec',    who: 'cop',     size: 'close',  angle: 'eye',  az: 10,  move: 'push',      speed: .6 },
+  // UNCLE RAY: cries, runs inside, slams the door
+  { t: 41.30, dur: 1.45, id: 'cry',    who: 'ray',     size: 'close',  angle: 'high', az: 0,   move: 'craneDown', speed: 1.1, in: 'dissolve' },
+  { t: 42.75, dur: 1.45, id: 'run',    who: 'ray',     size: 'full',   angle: 'low',  az: 150, move: 'track',     speed: 1.6 },
+  { t: 44.20, dur: 1.40, id: 'slam',   who: 'rdoor',   size: 'wide',   angle: 'eye',  az: 0,   move: 'pull',      speed: .6 },
+];
+const SH = SHOTS, cutAt = id => SH.find(s => s.id === id).t;
+
+export async function build({ scene, W: w, H: h, opts = {} }) {
+  // ---------- sets (existing: town + House A + house B + corner store) ----------
+  const T = await buildTown(scene, { interiors: true, furnish: ['entry', 'living', 'his'] });
+  T.root.position.x += 3000; T.root.position.y += .45; scene.updateMatrixWorld(true);
+  const rcg = new THREE.Raycaster(), gmem = new Map(), DOWN = new THREE.Vector3(0, -1, 0);
+  const ground = (x, z) => { if (x > 5000) return 0;
+    if (x > 3221.6 && x < 3233.2 && z > -231.2 && z < -224.8) return ROOM.y;   /* House A upstairs: his bedroom + the corridor */
+    if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45;          /* House A ground floor */
+    if (x > 3219.5 && x < 3222.2 && z > -232.3 && z <= -231.45) return z > -231.6 ? .45 : z > -231.85 ? .30 : .15; if (x > 3220.2 && x < 3221.8 && z > -239.7 && z <= -232.3) return .08;   /* House A porch steps + walk */
+    const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
+    rcg.set(new THREE.Vector3(x, 2.4, z), DOWN); rcg.far = 3.4; const hh = rcg.intersectObject(T.root, true).find(q => q.object.isMesh && q.object.visible && !q.object.isInstancedMesh && q.face && Math.abs(q.face.normal.y) > .7 && q.point.y < .62);
+    const y = hh ? hh.point.y : 0; gmem.set(k, y); return y; };
+  { const fl = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 6.6).rotateX(-N / 2), new THREE.MeshStandardMaterial({ color: '#7a5a3c', roughness: .8 })); fl.position.set(3219.4, .44, -228.3); fl.receiveShadow = true; scene.add(fl); }   // the entry stair void showed the lawn
+  const store = await cornerStoreFront({ x: 0, z: 0 }); store.position.set(STORE.x, 0, STORE.z); scene.add(store);
+  const door = hingeDoor(scene, [HA.door[0], 1.77, HA.door[1]], { along: 'x', hinge: 1 });
+  const bdoor = hingeDoor(scene, BDOOR, { along: 'x', hinge: 1 });
+  const rdoor = hingeDoor(scene, [HB.door[0], ground(HB.door[0], HB.door[1] - .4) + 1.32, HB.door[1]], { along: 'x', hinge: -1 });
+  const pink = await loadRbx(133877355439325, { scale: .76, paint: { f8f8f8: { color: '#e889b4', kind: 'SmoothPlastic' } } }); scene.add(pink);   // Mrs. Pam's pink car (lore cameo)
+  // props
+  const jar = NB.peanutJar(); scene.add(jar);
+  const cal = NB.wallCalendar(); cal.scale.setScalar(2.3); scene.add(cal);
+  const easel = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.62, .05), new THREE.MeshStandardMaterial({ color: '#2c2c30', roughness: .6 })); scene.add(easel);
+  const leg1 = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.4, .05), new THREE.MeshStandardMaterial({ color: '#2c2c30' })), leg2 = leg1.clone(); scene.add(leg1, leg2);
+  const sqs = []; for (const [id, s] of [[91632675030649, 1.1], [128520843793441, 2.2], [91632675030649, .95]]) { const m = await loadRbx(id, { scale: s }); scene.add(m); sqs.push(m); }
+  const boards = [0, 1, 2].map(() => { const b = NB.board(1.7); scene.add(b); return b; });
+  const ham = NB.hammer(); scene.add(ham);
+  const certs = []; for (let i = 0; i < 12; i++) { const c = NB.certificate(2014 + i); scene.add(c); certs.push(c); }
+  const plate = NB.cookiePlate(); scene.add(plate);
+  const bite = NB.cookie(); scene.add(bite);
+  const lclock = NB.ledClock(); lclock.scale.setScalar(1.3); lclock.position.set(3223.4, .45 + 2.33, -225.15); lclock.rotation.y = N; scene.add(lclock);   // living room (wall face z -225.115)
+  const homeCal = NB.wallCalendar(); homeCal.scale.setScalar(.9); homeCal.position.set(3222.55, .45 + 1.55, -225.13); homeCal.rotation.y = N; scene.add(homeCal);
+  const clock = NB.ledClock(); clock.scale.setScalar(1.3); clock.position.set(ROOM.x0 + .1, ROOM.y + 2.05, -230.05); clock.rotation.y = N / 2; scene.add(clock);   // bedroom: above the headboard, facing the room (+x)
+  const phone = handPhone(); scene.add(phone.root);
+  const lamp = new THREE.PointLight('#ffb36b', 0, 6, 1.8); lamp.position.set(3229.7, ROOM.y + 1.7, -228.9); scene.add(lamp);   // his bedside lamp (on at night)
+  const siren = new THREE.PointLight('#ff2030', 0, 7, 1.6); siren.position.set(3230.5, ROOM.y + 1.6, -225.6); scene.add(siren);
+
+  // ---------- light: SUNNY by day; night in the bedroom (lamp + phone glow) ----------
+  const LOOK = dayLook(scene, { sunAz: 150, sunEl: 52, sun: 4.0, fill: 1.25 }), post = LOOK.post;
+  Object.assign(post, { saturation: 1.34, contrast: 1.1, tintAmt: .12, gain: [1.06, 1.02, .96] });
+  let skyKey = '';
+  const light = (t, s) => {
+    const night = t >= cutAt('bed') && t < cutAt('cry'), indoor = night || (t >= cutAt('hi') && t < cutAt('bed'));
+    const k = night ? 'night' : 'day'; if (k !== skyKey) { skyKey = k; if (night) paintSky(LOOK.sky, '#070b1c', '#1b2748', null, new THREE.Vector3(.5, .3, .8).normalize()); else paintSky(LOOK.sky, '#2a7ae8', '#d8eeff', null, new THREE.Vector3(.5, .3, .8).normalize()); }
+    const sub = A[s.who]?.a.root, faceAz = sub ? sub.rotation.y * 180 / N + 35 : 150;
+    if (night) LOOK.setSun(faceAz + 40, 35, { color: '#8ea2ff', intensity: .45, fill: .45 });
+    else LOOK.setSun(indoor ? 120 : faceAz, 52, { color: '#fff4dc', intensity: 4.0, fill: 1.25 });
+    lamp.intensity = night ? 9 : 0;
+    const sir = t > 33.9 && t < 36.45 ? .5 + .5 * Math.sin(t * 14) : 0; siren.intensity = sir * 8; siren.color.set(Math.sin(t * 7) > 0 ? '#ff2030' : '#2a5bff');
+    post.exposure = night ? 1.12 : indoor ? 1.3 : 1.36;
+  };
+
+  // ---------- cast ----------
+  const F = await J('topics/nut_ban/voice/flap.json'), flap = flapTrack(F, 0);
+  const S = stage(scene, { POSES: P, ground, flap });
+  const A = {}, mk = async (n, key, o) => (A[n] = await S.actor(key, o));
+  await mk('boy', 'boy', { emo: 'neutral' }); await mk('bed', 'boy_boxers', { emo: 'nervous' }); await mk('tasha', 'tasha', { emo: 'happy' }); await mk('ray', 'uncle', { emo: 'proud' });
+  await mk('cop', 'clapcop', { emo: 'neutral' }); await mk('cop2', 'cop2', { emo: 'neutral' });
+  await mk('jarman', 'm030', { emo: 'happy' }); await mk('keeper', 'm041', { emo: 'sad' }); await mk('dizzy1', 'm027', { emo: 'dizzy' }); await mk('dizzy2', 'm046', { emo: 'dizzy' });
+  await mk('neigh', 'm033', { emo: 'nervous' });
+  const C = { ray: cutAt('proud'), liv: cutAt('hi'), ent: cutAt('door'), bed: cutAt('bed'), cops: cutAt('sirens'), room: cutAt('check'), end: cutAt('cry') };
+
+  // STREET (0 - C.ray)
+  A.cop.show(0, C.ray).key(0, { pose: 'slapWind', at: [3434.75, SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(.9, { pose: 'copPoint', dur: .3 }).key(2.6, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
+  A.jarman.show(0, C.ray).key(0, { pose: 'jarHold', at: [3433.25, SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.6, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.3, 'sad');
+  A.keeper.show(0, C.ray).key(0, { pose: 'boardHold', at: [3443.2, -247.05], ry: N }).key(8.2, { pose: P.hammer, dur: .1 }).key(9.65, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
+  A.dizzy1.show(0, C.ray).key(0, { pose: P.dizzyAt(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
+  A.dizzy2.show(0, C.ray).key(0, { pose: P.dizzyAt(1.7), at: [3450.3, SW - .25], ry: -.3 }).face(0, 'dizzy');
+  // UNCLE RAY (C.ray - C.liv)
+  A.ray.show(C.ray, C.liv).key(C.ray, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: N }).key(14.9, { pose: 'shake', ry: N / 2 + .6, dur: .35 }).face(C.ray, 'proud').face(15.7, 'sad');
+  A.neigh.show(C.ray, C.liv).key(C.ray, { pose: 'relaxed', at: [HB.x + .95, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(C.ray, 'neutral').face(15.3, 'disgusted');
+  A.boy.show(C.ray, C.liv).key(C.ray, { pose: 'relaxed', at: [3270.1, -235.1], ry: N + .25 }).key(15.95, { pose: 'relaxed', at: [3270.75, -235.25], ry: N + .1, glide: .25 }).key(SL0, { pose: P.slash, dur: .15 }).face(C.ray, 'suspicious');
+  // LIVING (C.liv - C.ent): on the couch, "Hi, I'm Xavier", "day 29", "been strong"
+  const COUCH = [3223.8, -225.95];
+  A.boy.show(C.liv, C.ent).key(C.liv, { pose: P.couchHi, at: COUCH, ry: N, y: .22, dur: .01 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(C.liv, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
+  // ENTRY (C.ent - C.bed): Xavier opens the door, Tasha walks in with the plate
+  const XA = [3219.4, -230.2], TA = [3220.6, -230.4];
+  A.boy.show(C.ent, C.bed).key(C.ent, { pose: 'relaxed', at: [3219.85, -230.65], ry: N }).key(22.0, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .5 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, at: [3219.3, -229.95], ry: -.64, glide: .15, dur: .12 })
+    .face(C.ent, 'happy').face(24.2, 'suspicious').face(26.4, 'confused').face(28.5, 'nervous').talk(24.86, 25.9);
+  A.tasha.show(C.ent, C.bed).key(C.ent, { pose: 'plateHold', at: [3220.84, -232.05], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: 0, glide: .8 }).key(23.85, { pose: 'plateHold', ry: -.75, turn: .5 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(C.ent, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
+  // BEDROOM (C.bed - C.end): on the bed in boxers, phone in hand; the cops kick the bedroom door in
+  const BED = [3229.65, -230.05];
+  A.bed.show(C.bed, C.end).key(C.bed, { pose: P.bedPhone, at: BED, ry: N / 2, y: .52, dur: .01 }).key(30.5, { pose: P.bedSweat, dur: .3 }).key(32.55, { pose: 'bedBite', dur: .18 }).key(35.35, { pose: 'bedCaught', dur: .12 })
+    .face(C.bed, 'nervous').face(32.7, 'happy').face(35.4, 'shocked').face(39.6, 'surprised');
+  A.cop.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3229.95, -225.75], ry: N }).key(35.05, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 })
+    .key(C.room, { pose: 'lookUp', at: [3232.3, -228.35], ry: -N / 2 - .15, dur: .01 }).key(38.0, { pose: 'shrug', dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
+  A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.15, -225.45], ry: N - .3 }).key(C.room, { pose: 'lookUp', at: [3231.0, -227.95], ry: -N / 2 - .45, dur: .01 }).key(38.1, { pose: 'shrug', dur: .3 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
+  // RAY (C.end - DUR): crying on his walk, runs inside, slams the door
+  A.ray.show(C.end, 44.15).key(C.end, { pose: P.cry, at: [HB.door[0] - .6, HB.door[1] - 2.6], ry: N - .15 }).face(C.end, 'crying');
+  A.ray.run(42.8, [[HB.door[0] - .6, HB.door[1] - 2.6], [HB.door[0] - .1, HB.door[1] - 1.2], [HB.door[0], HB.door[1] + .9]], { step: .9, T: .28, arm: .9 });
+
+  // ---------- per-frame props ----------
+  const handOf = (a, side) => { const p = a.a.rig.parts['arm' + side]; p.updateMatrixWorld(true); const q = p.getWorldQuaternion(new THREE.Quaternion()), pos = new THREE.Vector3(0, -.75, 0).applyMatrix4(p.matrixWorld); return { p: pos, q }; };
+  const gy = (x, z) => ground(x, z);
+  const props = t => {
+    if (t < .36) { const H = handOf(A.jarman, 'R'); jar.position.copy(H.p).add(new THREE.Vector3(0, -.02, 0)); jar.rotation.set(0, 0, 0); jar.visible = true; }
+    else if (t < C.ray) { const u = cl((t - .36) / .55), x0 = 3433.7, z0 = SW + .45, x1 = 3432.2, z1 = SW + 1.4; jar.visible = true; jar.position.set(lerp(x0, x1, u), u < 1 ? lerp(1.2, gy(x1, z1), u) + 1.2 * u * (1 - u) : gy(x1, z1) + .04, lerp(z0, z1, u)); jar.rotation.set(u * 2.4, 0, u * 1.6); }
+    else jar.visible = false;
+    const cx = 3437.4, cz = SW - 1.1, cg = gy(cx, cz); cal.position.set(cx, cg + 1.55, cz + .04); easel.position.set(cx, cg + 1.5, cz); leg1.position.set(cx - .42, cg + .7, cz - .25); leg2.position.set(cx + .42, cg + .7, cz - .25); leg1.rotation.x = leg2.rotation.x = -.25;
+    cal.userData.setDay(t < 4.0 ? 1 : t < 5.3 ? 1 + Math.floor((t - 4.0) / 1.3 * 29) : 31, 'NOVEMBER');
+    [cal, easel, leg1, leg2].forEach(o => o.visible = t < C.ray);
+    sqs.forEach((m, i) => { const u = (t - 6.55 - i * .25), x = 3439.6 + u * 2.6 - i * .6, z = SW + 1.55 - i * .22; m.visible = t > 6.3 && t < C.ray; m.position.set(x, gy(x, z) + Math.abs(Math.sin(u * 13)) * .06, z); m.rotation.y = N / 2; });
+    boards.forEach((b, i) => { b.visible = t > 8.3 + i * .5 && t < C.ray; b.position.set(3443.4 + (i - 1) * .1, 1.15 + i * .42, -247.55); b.rotation.z = (i - 1) * .12; });
+    { const H = handOf(A.keeper, 'R'); ham.visible = t < C.ray; ham.position.copy(H.p); ham.quaternion.copy(H.q); ham.rotateX(-N / 2); }
+    { const u = cl((t - 9.4) / 2.4), x = lerp(3441, 3460, u); pink.visible = t > 9.4 && t < C.ray; pink.position.set(x, .03, ROADZ - 1.3); pink.rotation.y = N / 2; }
+    certs.forEach((c, i) => { const r = Math.floor(i / 6), k = i % 6, x = HB.x + .35 + k * .4, y = ground(HB.x, HB.front - .4) + 1.65 + r * .32; c.position.set(x, y, HB.front - .02); c.rotation.y = N; c.visible = (t >= C.ray && t < C.liv) || t >= C.end; });
+    // the plate: Tasha's hands -> on the bed beside him (it came upstairs with him)
+    if (t >= C.ent && t < C.bed) { const L = handOf(A.tasha, 'L'), R = handOf(A.tasha, 'R'); plate.position.copy(L.p).add(R.p).multiplyScalar(.5).add(new THREE.Vector3(0, .02, 0)); plate.rotation.set(0, 0, 0); plate.visible = true; }
+    else if (t >= C.bed && t < C.end) { plate.position.set(3230.75, ROOM.y + .56, -229.45); plate.rotation.set(0, 0, 0); plate.visible = true; } else plate.visible = false;
+    bite.visible = t > 32.55 && t < C.end; if (bite.visible) { const H = handOf(A.bed, 'L'); bite.position.copy(H.p).add(new THREE.Vector3(0, .04, 0)); bite.rotation.set(N / 2, 0, 0); }
+    // the phone: in his right hand on the bed, screen glowing
+    phone.root.visible = t >= C.bed && t < C.end; if (phone.root.visible) { const H = handOf(A.bed, 'R'); phone.root.position.copy(H.p); phone.root.quaternion.copy(H.q); phone.root.rotateX(-N / 2); phone.setOn(true); }
+    // clocks: living 2:14 PM Nov 29; bedroom 11:58 -> 11:59 (31.5) -> 12:00 AM DEC 1 (36.3)
+    lclock.userData.setTime(2, 14, t * 1.3, 'NOV 29', 'PM'); homeCal.userData.setDay(29, 'NOVEMBER');
+    const late = t > 36.3; clock.userData.setTime(late ? 12 : 11, late ? 0 : t < 31.5 ? 58 : 59, t * 1.3, late ? 'DEC 1' : 'NOV 30', late ? 'AM' : 'PM');
+    // doors: front door opened for Tasha; the bedroom door kicked in at 35.35; Ray's door open as he runs in, slammed at 44.2
+    door.set(t < 21.75 ? 0 : t < C.bed ? 1.6 * sm((t - 21.75) / .6) : 0);
+    bdoor.set(t < 35.35 ? 0 : 1.85 * (1 - (1 - cl((t - 35.35) / .22)) ** 2));
+    rdoor.set(t < 43.0 ? 0 : t < 44.2 ? 1.4 * sm((t - 43.0) / .3) : 1.4 * (1 - cl((t - 44.2) / .14)));
+  };
+
+  // ---------- camera ----------
+  const OBJ = { cal: () => ({ p: cal.position, h: 0 }), sq: () => ({ p: sqs[1].position, h: N / 2 }), homecal: () => ({ p: homeCal.position, h: N }), plate: () => ({ p: plate.position, h: N / 2 }),
+    clock: () => ({ p: clock.position, h: N / 2 }), door: () => ({ p: new THREE.Vector3(BDOOR[0], ROOM.y, BDOOR[2]), h: N }), rdoor: () => ({ p: new THREE.Vector3(HB.door[0], ground(HB.door[0], HB.door[1] - .5), HB.door[1]), h: N }) };
+  const subjectAt = (t, s) => { if (OBJ[s.who]) { const o = OBJ[s.who](); const flat = ['cal', 'homecal', 'clock', 'plate'].includes(s.who); return { x: o.p.x, y: flat ? o.p.y - 1.35 : o.p.y, z: o.p.z, heading: o.h }; }
+    const a = A[s.who].a.root; return { x: a.position.x, y: ground(a.position.x, a.position.z), z: a.position.z, heading: a.rotation.y }; };
+  const bad = validate(SH); if (bad.length) console.error('SHOTS', bad.join('; '));
+  const samples = new Map(); for (let t = -.3; t <= DUR + .1; t += .05) { S.update(t); props(t); for (const s of SH) if (t >= s.t - .001 && t < s.t + s.dur - .02) { const k = s.t + '@' + Math.round(t * 20); if (!samples.has(k) && (OBJ[s.who] || A[s.who].a.root.visible)) samples.set(k, subjectAt(t, s)); } }
+  const subjAtCached = (t, s) => { for (let d = 0; d < 40; d++) for (const q of [t + d * .05, t - d * .05]) { const qq = Math.min(s.t + s.dur - .05, Math.max(s.t, q)), v = samples.get(s.t + '@' + Math.round(qq * 20)); if (v) return v; } return subjectAt(t, s); };
+  const planned = planShots(SH, subjAtCached); planned.forEach((p, i) => { if (SH[i].in) p.in = SH[i].in; });
+  const rig = cameraRig(planned, { drift: 1, shakes: [{ t: .34, amp: .7, dur: .35 }, { t: 35.35, amp: 1, dur: .45 }, { t: 44.2, amp: .5, dur: .3 }] });
+  const cam = new THREE.PerspectiveCamera(36, w / h, .15, 400);
+  const shotAt = t => SH.slice().reverse().find(q => t >= q.t) || SH[0];
+  let curT = 0;
+  const before = () => { const s = shotAt(curT), sp = OBJ[s.who] ? OBJ[s.who]().p : A[s.who].a.root.position; LOOK.follow(cam, { x: sp.x, y: OBJ[s.who] ? sp.y - 1.45 : sp.y, z: sp.z, focusY: s.size === 'feet' ? .5 : s.size === 'close' || s.size === 'xclose' ? 1.6 : 1.35 }); cam.updateMatrixWorld(true); };
+  const update = t => {
+    curT = t; const s = shotAt(t); light(t, s); S.update(t); props(t);
+    const o = globalThis.VIEW || opts;
+    if (o.camP) { cam.position.set(...o.camP); cam.lookAt(...o.camL); cam.fov = o.fov || 36; cam.updateProjectionMatrix(); }
+    else rig.apply(cam, t);
+    LOOK.sky.position.copy(cam.position); before(); return true;
+  };
+  update(opts.t ?? 0);
+  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, T, town: T.root, scene, clock, cam } };
+}
