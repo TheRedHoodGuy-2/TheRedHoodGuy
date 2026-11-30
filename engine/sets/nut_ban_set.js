@@ -82,11 +82,11 @@ export function certificate(year = 2014) {
 }
 
 // rough pine 2x8 board (nailed across a window), with nail heads
-const pineTex = cv(512, 64, (x, w, h) => { x.fillStyle = '#d6b07a'; x.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { x.strokeStyle = `rgba(140,90,40,${.15 + Math.random() * .2})`; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); const y = Math.random() * h; x.moveTo(0, y); x.bezierCurveTo(w * .3, y + 6, w * .6, y - 6, w, y + 2); x.stroke(); }
+let _pine = null; const pineTex = () => _pine ||= cv(512, 64, (x, w, h) => { x.fillStyle = '#d6b07a'; x.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { x.strokeStyle = `rgba(140,90,40,${.15 + Math.random() * .2})`; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); const y = Math.random() * h; x.moveTo(0, y); x.bezierCurveTo(w * .3, y + 6, w * .6, y - 6, w, y + 2); x.stroke(); }
   x.fillStyle = 'rgba(100,60,25,.5)'; x.beginPath(); x.ellipse(w * .62, h * .5, 10, 6, 0, 0, 7); x.fill(); });
 export function board(len = 1.6) {
   const g = new THREE.Group();
-  const b = new THREE.Mesh(new THREE.BoxGeometry(len, .19, .038), std({ map: pineTex, roughness: .85 })); g.add(b);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(len, .19, .038), std({ map: pineTex(), roughness: .85 })); g.add(b);
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const n = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .006, 10), std({ color: '#5d5d60', metalness: .9, roughness: .4 })); n.rotation.x = Math.PI / 2; n.position.set(sx * (len / 2 - .07), sy * .045, .021); g.add(n); }
   return shadow(g);
 }

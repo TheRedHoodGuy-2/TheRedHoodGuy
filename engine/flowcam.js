@@ -38,11 +38,12 @@ export function flowShots(stops, o = {}) {
     S.forEach((s, k) => {
       if (s.dir) { s.d = V(s.dir).normalize(); return; }
       const a = S[k - 1]?.P, b = S[k + 1]?.P;
-      s.d = b && a ? b.clone().sub(a) : b ? b.clone().sub(s.P) : a ? s.P.clone().sub(a) : null;
+      s.d = b ? b.clone().sub(s.P) : a ? s.P.clone().sub(a) : null;   // drift TOWARD the next stop: the camera is already leaving the way it will go
       if (!s.d || s.d.lengthSq() < 1e-6) s.d = camRight(s.P, s.L); s.d.normalize();
     });
     // entry: carry the previous place's SCREEN motion into this one
-    if (carry && !S[0].dir) { const [r, u, f] = camBasis(S[0].P, S[0].L); S[0].d = r.multiplyScalar(carry.screen[0]).add(u.multiplyScalar(carry.screen[1])).add(f.multiplyScalar(carry.screen[2])).normalize(); }
+    if (carry && !S[0].dir && S.length === 1) {   // a place with more stops drifts toward its next stop instead (a carried direction that fights the next move made the camera hook)
+      const [r, u, f] = camBasis(S[0].P, S[0].L); S[0].d = r.multiplyScalar(carry.screen[0]).add(u.multiplyScalar(carry.screen[1])).add(f.multiplyScalar(carry.screen[2])).normalize(); }
     // control points: E (enter), A_k / B_k (start / end of each stop's drift), X (exit)
     const segs = [];   // { a: Vector3, b: Vector3, la, lb, fa, fb, T0, T1, x(u) }
     const vIn = carry ? carry.speed : S[0].slow, vOut = Math.max(S.at(-1).slow * 6, 2.5);
@@ -62,12 +63,17 @@ export function flowShots(stops, o = {}) {
     });
     const sl = S.at(-1), dOut = tOut * (sl.slow + vOut) / 2;
     pts.push(pts.at(-1).clone().addScaledVector(sl.d, dOut)); lks.push(lks.at(-1).clone().addScaledVector(sl.d, dOut * ld(sl))); fovs.push(sl.fov); times.push(pl.T1);
-    const P = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), L = new THREE.CatmullRomCurve3(lks, false, 'centripetal');
-    // arc length of each control point on the curve
-    const N = pts.length, DIV = 400, lens = P.getLengths((N - 1) * DIV), tot = lens.at(-1);
-    P.arcLengthDivisions = (N - 1) * DIV; L.arcLengthDivisions = (N - 1) * DIV; P.updateArcLengths();
-    const sAt = k => lens[k * DIV];   // exact: control point k sits at uniform parameter k / (N - 1)
-    const sK = pts.map((_, k) => sAt(k));
+    // HERMITE path (not Catmull-Rom: short drift segments next to long travels kinked the camera): every node carries the
+    // travel direction of its stop as its tangent, so the camera never turns sharply where a drift meets a travel
+    const tans = [S[0].d]; S.forEach(s => tans.push(s.d, s.d)); tans.push(sl.d);
+    const N = pts.length, SUB = 64;
+    const herm = (a, b, ta, tb, u, out) => { const L = a.distanceTo(b), u2 = u * u, u3 = u2 * u, h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+      return out.copy(a).multiplyScalar(h00).addScaledVector(ta, h10 * L).addScaledVector(b, h01).addScaledVector(tb, h11 * L); };
+    const tab = [];   // per segment: cumulative arc length at SUB samples
+    const sK = [0]; const tmp = new THREE.Vector3(), prev = new THREE.Vector3();
+    for (let k = 0; k < N - 1; k++) { const c = [0]; herm(pts[k], pts[k + 1], tans[k], tans[k + 1], 0, prev); for (let i = 1; i <= SUB; i++) { herm(pts[k], pts[k + 1], tans[k], tans[k + 1], i / SUB, tmp); c.push(c[i - 1] + tmp.distanceTo(prev)); prev.copy(tmp); } tab.push(c); sK.push(sK[k] + c[SUB]); }
+    const posAt = (k, d) => { const c = tab[k]; let i = 1; while (i < SUB && c[i] < d) i++; const f = c[i] > c[i - 1] ? (d - c[i - 1]) / (c[i] - c[i - 1]) : 0, u = Math.min(1, Math.max(0, (i - 1 + f) / SUB)); return { u, p: herm(pts[k], pts[k + 1], tans[k], tans[k + 1], u, new THREE.Vector3()) }; };
+    const lkAt = (k, u) => herm(lks[k], lks[k + 1], tans[k].clone().multiplyScalar(.7), tans[k + 1].clone().multiplyScalar(.7), u, new THREE.Vector3());
     // time -> arc length, segment by segment, with continuous speed
     const segT = [];
     for (let k = 0; k < N - 1; k++) {
@@ -77,18 +83,17 @@ export function flowShots(stops, o = {}) {
       else if (k === N - 2) { v0 = sl.slow; v1 = vOut; }
       else if (k % 2 === 1) { const s = S[(k - 1) / 2]; v0 = v1 = s.slow; }        // drift through a stop
       else { v0 = S[k / 2 - 1].slow; v1 = S[k / 2].slow; }                        // travel between stops
-      // solve the middle bump so the covered distance matches the curve length exactly
+      // solve the middle bump so the covered distance matches the path length exactly
       const base = T * (v0 + v1) / 2, b = T > 1e-6 ? Math.max(0, (Ls - base) / T) : 0;
       const x = ramp(v0, v1, b, T), xs = x(1) || 1;
-      segT.push({ t0: times[k], T, s0: sK[k], Ls, x, xs, k });
+      segT.push({ t0: times[k], T, Ls, x, xs, k });
     }
     const evalAt = t => {
-      let g = segT.find(g => t <= g.t0 + g.T) || segT.at(-1);
+      const g = segT.find(g => t <= g.t0 + g.T) || segT.at(-1);
       const u = g.T > 1e-6 ? Math.min(1, Math.max(0, (t - g.t0) / g.T)) : 1;
-      const s = g.s0 + g.Ls * g.x(u) / g.xs, f = s / (tot || 1);
-      const kk = g.k + (g.Ls > 1e-9 ? (s - g.s0) / g.Ls : u);
-      const fv = fovs[g.k] + (fovs[g.k + 1] - fovs[g.k]) * hann(kk - g.k);
-      return { p: P.getPointAt(Math.min(1, f)), l: L.getPoint(Math.min(1, kk / (N - 1))), fov: fv };
+      const d = g.Ls * g.x(u) / g.xs, q = posAt(g.k, d);
+      const fv = fovs[g.k] + (fovs[g.k + 1] - fovs[g.k]) * hann(q.u);
+      return { p: q.p, l: lkAt(g.k, q.u), fov: fv };
     };
     const keys = [];
     for (let t = pl.T0; t <= pl.T1 + 1e-6; t += 1 / fps) { const e = evalAt(t); keys.push({ t, p: e.p.toArray(), l: e.l.toArray(), fov: e.fov }); }
