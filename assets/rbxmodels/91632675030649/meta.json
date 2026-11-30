@@ -1,0 +1,13 @@
+{
+ "id": 91632675030649,
+ "name": "Eastern Grey Squirrel",
+ "size_m": [
+  0.459,
+  0.71,
+  0.814
+ ],
+ "char": true,
+ "textured_parts": 1,
+ "plain_groups": 0,
+ "warnings": []
+}

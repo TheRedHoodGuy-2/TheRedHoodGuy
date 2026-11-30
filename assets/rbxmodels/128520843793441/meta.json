@@ -1,0 +1,13 @@
+{
+ "id": 128520843793441,
+ "name": "Red Squirrel",
+ "size_m": [
+  0.169,
+  0.373,
+  0.348
+ ],
+ "char": true,
+ "textured_parts": 1,
+ "plain_groups": 0,
+ "warnings": []
+}
