@@ -567,3 +567,9 @@ defend every pixel of it, it does not get sent.
 - 03:50 answers: the throat slash = Xavier warns US (the viewer, into the lens) about Uncle Ray, on "Nobody shakes Uncle
   Ray's hand". Camera travels ONE direction the whole video. Build take1 as recorded. Commits local only (no push) this chat.
 - Lip sync note: Rhubarb is not in this container (download blocked), flap.json made without M/B/P closures.
+- 04:09 CAMERA CORRECTED (supersedes 'one direction all video'): picture every shot laid out in one 3D world; the camera
+  travels ONE continuous path from shot to shot, heading wherever the next shot is (left, right, up, down), never
+  stopping, never reversing inside a move. Slows (eases) onto each focus, drifts slowly on it, speeds up to leave.
+  When the next place is too far to travel to, a normal transition (dissolve / cut) happens but the camera keeps the
+  same motion through it. Not a pan.
+- 04:09 vine boom = library/sfx_xavier/movie.mp3 ('movie one'), renamed to vine_boom.mp3 and pushed.

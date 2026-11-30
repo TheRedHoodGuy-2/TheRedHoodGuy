@@ -11,6 +11,6 @@
 | mario_coin.mp3 | paired with the luck sound when lightning strikes (Jaden + car), not on the neighbour |
 | bruh.mp3 | deadpan joke beat (jet crash, can't cash it) |
 | heh_heh_laugh_sunset_tag.mp3 | smug heh-heh (owns a mansion) |
-| vine boom | NOT RECEIVED yet |
+| vine_boom.mp3 | vine boom (was movie.mp3, renamed 2026-11-30): big deadpan reveal hit; nut_ban: on the silence after Tasha's line |
 Music: library/music/regular_bg_temporex_numbers.mp3 = the channel's regular background track. Do not switch. -17 dB + sidechain duck under voice, loudnorm -14.
 Subscribe card avatar: library/brand/channel_avatar.jpg.

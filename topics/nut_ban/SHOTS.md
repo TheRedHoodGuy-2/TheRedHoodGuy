@@ -1,7 +1,8 @@
 # Nut Ban: shot plan v1 (continuous camera, for Xavier's OK)
-Take1 45.3 s + subscribe ~2.3 s. Camera: ONE path, always travelling SCREEN-RIGHT (truck right, slight push-in on focus).
+Take1 45.3 s + subscribe ~2.3 s. Camera: ONE continuous path through a world where the shots are laid out; it heads toward wherever the next shot is
+(left / right / up / down), never stops, never reverses inside a move (Xavier 04:09, NOT 'always screen-right').
 Speed graph: ~0.3 m/s drift while it frames a beat, ramps (eased) to 3-6 m/s between beats, never 0.
-Place changes: whip-right with motion blur; the new place is entered already moving right at the same speed, or a
+Place changes too far to travel: our normal dissolve / cut,; the new place is entered already moving right at the same speed, or a
 foreground wipe (pole / wall edge sliding left) hides the join. Never a direction change.
 
 | t (s) | line | on screen |
@@ -27,5 +28,5 @@ foreground wipe (pole / wall edge sliding left) hides the join. Never a directio
 
 Cast: boy = Xavier, uncle (m034) = Uncle Ray, clapcop + 1 new cop, NEW Tasha (bank f), bank men, mrs_pam car. All 18+.
 New to build/fetch: camera path rig (new system), squirrels (Creator Store), nut shop + boards, peanut jar, cookies plate,
-wall clock, calendar, certificates. SFX: bruh (have), vine boom (MISSING, send it), sirens + door kick (catalog).
+wall clock, calendar, certificates. SFX: bruh + vine_boom (have), sirens + door kick (catalog).
 Comment bait: "peanuts are legumes", what's up with Uncle Ray, "technically December" loophole.
