@@ -111,6 +111,9 @@ export const STOPS = [
   { place: 'ray2', id: 'cry',  t0: 41.4, t1: 45.6, p: [3271.2, 1.5, -239.2], l: [3273.2, 1.35, -233.6], fov: 38, who: 'ray' },
 ];
 
+// cut times (place changes) for the gates (popcheck, clipscan)
+export const SHOTS = flowShots(STOPS, { start: 0, end: DUR }).map(s => ({ t: s.t, id: s.place }));
+
 export async function build({ scene, W: w, H: h, opts = {} }) {
   // ---------- sets (existing: town + House A + lot B + corner store) ----------
   const T = await buildTown(scene, { interiors: true, furnish: ['entry', 'living'] });
@@ -153,35 +156,35 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   await mk('neigh', 'm033', { emo: 'nervous' });
 
   // STREET (0 - 11.75)
-  A.cop.show(0, 11.75).key(0, { pose: 'slapWind', at: [3434.75, SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(.9, { pose: 'copPoint', dur: .3 }).key(1.9, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
-  A.jarman.show(0, 11.75).key(0, { pose: 'jarHold', at: [3433.25, SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.4, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.1, 'sad');
-  A.keeper.show(0, 11.75).key(0, { pose: 'boardHold', at: [3443.2, -247.05], ry: N }).key(8.3, { pose: P.hammer, dur: .1 }).key(9.85, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
-  A.dizzy1.show(0, 11.75).key(0, { pose: P.dizzy(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
-  A.dizzy2.show(0, 11.75).key(0, { pose: P.dizzy(1.7), at: [3449.95, SW - .25], ry: -.3 }).face(0, 'dizzy');
+  A.cop.show(0, 11.775).key(0, { pose: 'slapWind', at: [3434.75, SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(.9, { pose: 'copPoint', dur: .3 }).key(1.9, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
+  A.jarman.show(0, 11.775).key(0, { pose: 'jarHold', at: [3433.25, SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.4, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.1, 'sad');
+  A.keeper.show(0, 11.775).key(0, { pose: 'boardHold', at: [3443.2, -247.05], ry: N }).key(8.3, { pose: P.hammer, dur: .1 }).key(9.85, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
+  A.dizzy1.show(0, 11.775).key(0, { pose: P.dizzy(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
+  A.dizzy2.show(0, 11.775).key(0, { pose: P.dizzy(1.7), at: [3449.95, SW - .25], ry: -.3 }).face(0, 'dizzy');
   // UNCLE RAY (11.75 - 17.6)
-  A.ray.show(11.75, 17.6).key(11.75, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: N }).key(14.9, { pose: 'shake', ry: N / 2 + .6, dur: .35 }).face(11.75, 'proud').face(15.7, 'sad');
-  A.neigh.show(11.75, 17.6).key(11.75, { pose: 'relaxed', at: [HB.x + .65, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(11.75, 'neutral').face(15.3, 'disgusted');
+  A.ray.show(11.775, 17.625).key(11.75, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: N }).key(14.9, { pose: 'shake', ry: N / 2 + .6, dur: .35 }).face(11.75, 'proud').face(15.7, 'sad');
+  A.neigh.show(11.775, 17.625).key(11.75, { pose: 'relaxed', at: [HB.x + .65, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(11.75, 'neutral').face(15.3, 'disgusted');
   // Xavier warns US: leans in from screen right in front of the house, slashes at the lens
-  A.boy.show(15.9, 17.6).key(15.9, { pose: 'relaxed', at: [3270.1, -235.1], ry: N + .25 }).key(16.05, { pose: 'relaxed', at: [3270.75, -235.25], ry: N + .1, glide: .25 }).key(SL0, { pose: P.slash, dur: .15 }).face(15.9, 'suspicious');
+  A.boy.show(11.775, 17.625).key(15.9, { pose: 'relaxed', at: [3270.1, -235.1], ry: N + .25 }).key(16.05, { pose: 'relaxed', at: [3270.75, -235.25], ry: N + .1, glide: .25 }).key(SL0, { pose: P.slash, dur: .15 }).face(15.9, 'suspicious');
   // LIVING (17.6 - 21.65): on the couch, "Hi, I'm Xavier", "day 29", "been strong"
   const COUCH = [3223.8, -225.95];   // the sofa's left seat (sofa x 3223.2..3226.1; the arc lamp hangs over the right half)
-  A.boy.show(17.6, 21.65).key(17.6, { pose: P.couchHi, at: COUCH, ry: N, y: .22 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(17.6, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
+  A.boy.show(17.625, 21.65).key(17.625, { pose: P.couchHi, at: COUCH, ry: N, y: .22 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(17.625, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
   // ENTRY (21.65 - 29.35): Xavier opens the door, Tasha walks in with the plate
   const XA = [3219.85, -230.2], TA = [3220.95, -230.4];   // facing each other along x, both cheated toward the hall (north) camera   // facing each other along z (the plant stand sits at x 3221.4, z -230.3)
-  A.boy.show(21.65, 29.35).key(21.65, { pose: 'relaxed', at: [3220.45, -230.55], ry: N }).key(22.7, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .7 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, ry: -.64, dur: .12 })
+  A.boy.show(21.65, 29.425).key(21.65, { pose: 'relaxed', at: [3220.45, -230.55], ry: N }).key(22.7, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .7 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, ry: -.64, dur: .12 })
     .face(21.65, 'happy').face(24.2, 'suspicious').face(26.4, 'confused').face(28.5, 'nervous').talk(24.86, 25.9);
-  A.tasha.show(21.65, 29.35).key(21.65, { pose: 'plateHold', at: [3220.7, -232.25], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: -N / 2 + .5, glide: .8 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(21.65, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
+  A.tasha.show(21.65, 29.425).key(21.65, { pose: 'plateHold', at: [3220.7, -232.25], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: -N / 2 + .5, glide: .8 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(21.65, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
   // LIVING (29.35 - 33.75): couch struggle, the clock, the bite
-  A.boy.show(29.35, 33.75).key(29.35, { pose: P.couchGrip, at: COUCH, ry: N, y: .22 }).key(32.6, { pose: 'couchBite', dur: .18 }).face(29.35, 'nervous').face(32.7, 'happy');
+  A.boy.show(29.425, 33.775).key(29.425, { pose: P.couchGrip, at: COUCH, ry: N, y: .22 }).key(32.6, { pose: 'couchBite', dur: .18 }).face(29.425, 'nervous').face(32.7, 'happy');
   // KICK (33.75 - 36.5): the cop kicks the front door in from outside
-  A.cop.show(33.75, 36.5).key(33.75, { pose: 'relaxed', at: [3220.65, -232.55], ry: 0 }).key(35.1, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 }).key(35.85, { pose: 'relaxed', at: [3220.6, -230.4], ry: 0, glide: .5 }).face(33.75, 'angry');
-  A.cop2.show(33.75, 36.5).key(33.75, { pose: 'relaxed', at: [3221.4, -233.2], ry: -.2 }).face(33.75, 'determined');
+  A.cop.show(33.775, 36.475).key(33.775, { pose: 'relaxed', at: [3220.65, -232.55], ry: 0 }).key(35.1, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 }).key(35.85, { pose: 'relaxed', at: [3220.6, -230.4], ry: 0, glide: .5 }).face(33.75, 'angry');
+  A.cop2.show(33.775, 36.475).key(33.775, { pose: 'relaxed', at: [3221.4, -233.2], ry: -.2 }).face(33.75, 'determined');
   // COPS (36.5 - 41.3): in the living room, the clock above the couch, the shrug
-  A.boy.show(36.5, 41.3).key(36.5, { pose: 'couchCaught', at: COUCH, ry: N, y: .22 }).face(36.5, 'nervous').face(39.6, 'surprised');
-  A.cop.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3224.5, -228.7], ry: -.3 }).key(38.1, { pose: 'shrug', ry: -2.77, dur: .3 }).key(39.0, { pose: 'relaxed', ry: -2.77, dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
-  A.cop2.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3225.65, -229.45], ry: -.5 }).key(38.2, { pose: 'shrug', ry: -2.3, dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
+  A.boy.show(36.475, 41.275).key(36.475, { pose: 'couchCaught', at: COUCH, ry: N, y: .22 }).face(36.5, 'nervous').face(39.6, 'surprised');
+  A.cop.show(36.475, 41.275).key(36.475, { pose: 'lookUp', at: [3224.5, -228.7], ry: -.3 }).key(38.1, { pose: 'shrug', ry: -2.77, dur: .3 }).key(39.0, { pose: 'relaxed', ry: -2.77, dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
+  A.cop2.show(36.475, 41.275).key(36.475, { pose: 'lookUp', at: [3225.65, -229.45], ry: -.5 }).key(38.2, { pose: 'shrug', ry: -2.3, dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
   // RAY (41.3 - end): crying on his walk, runs inside, the door slams
-  A.ray.show(41.3, DUR + 1).key(41.3, { pose: P.cry, at: [HB.x - .9, HB.front - 2.2], ry: N - .15 }).face(41.3, 'crying');
+  A.ray.show(41.275, DUR + 1).key(41.275, { pose: P.cry, at: [HB.x - .9, HB.front - 2.2], ry: N - .15 }).face(41.3, 'crying');
   A.ray.run(42.75, [[HB.x - .9, HB.front - 2.2], [HB.x - 1.4, HB.front - 1.0], [HB.x - 1.55, HB.front + .6]], { step: .9, T: .28, arm: .9 });
 
   // ---------- per-frame props ----------
