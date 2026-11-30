@@ -319,3 +319,7 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-11-30 02:57** (2026-11-30_two-videos.md): (02:57) i forgot to give yyou the audio omfg!!!!
 
 - **2026-11-30 03:28** (2026-11-30_nut-ban.md): [voice take uploaded: 5a5dde3d-E-girl-...-I-thought-you-m.wav, 40.8 s, "In this town, nuts are banned in November..."] lets work on this new video
+
+- **2026-11-30 03:45** (2026-11-30_nut-ban.md): (03:44) [take1 wav 45.3 s] warn-the-crowd = same thing as last time, hand across the neck "don't do it". Tasha's line + the silence after: bro + vine boom SFX while the camera whips to his face, shocked, trying to hold himself.
+(03:45) camera never stops, one continuous motion; never changes direction inside a motion; transitions keep the same motion into the next place.
+(03:45) use graphs/eases: slow down as it focuses, keep moving slowly on the focus, speed up to leave for the next part.

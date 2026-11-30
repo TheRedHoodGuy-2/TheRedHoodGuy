@@ -213,3 +213,7 @@ next time dont make scripts that would be hard to animate, lms the new sscript n
 (01:26) Let me see the low qual renders for both bro, I believe in you
 
 - **2026-11-30 03:35** (2026-11-30_nut-ban.md): the boy is an adult, my character is 18, all characters are 18 btw, ok ill go change the cookies to peanut border
+
+- **2026-11-30 03:45** (2026-11-30_nut-ban.md): (03:44) [take1 wav 45.3 s] warn-the-crowd = same thing as last time, hand across the neck "don't do it". Tasha's line + the silence after: bro + vine boom SFX while the camera whips to his face, shocked, trying to hold himself.
+(03:45) camera never stops, one continuous motion; never changes direction inside a motion; transitions keep the same motion into the next place.
+(03:45) use graphs/eases: slow down as it focuses, keep moving slowly on the focus, speed up to leave for the next part.

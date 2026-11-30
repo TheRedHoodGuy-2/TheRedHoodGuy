@@ -324,3 +324,7 @@ next time dont make scripts that would be hard to animate, lms the new sscript n
 10:50 hand is invisible, don't fuck up the last part; subscribe part = Dana's complete model, Trig's model for the crying.
 
 - **2026-11-28 20:04** (2026-11-28_new-body.md): 20:04 full SFX direction + 20 sound files (GTA notif on town, bus swap uh-anime/huh/ahhh staggered from each kid, woah on kiss, party yay cut by error+huh, choir single gasp + rising notes + bruh on facepalm, twins laugh/hmm, hi + laugh on Dana, huh + roulette on thinks, giggle, kids laughing + X buzzer + sparkle, bruh on buddy, mwehehe + hmm, comic whoosh/riser/sparkle, POV oh-no/no-no + whoosh + riser + heartbeat + ear losing focus + very slight vignette/fisheye, tada+hmm reveal, crier dimmed till focus; balance music/voice/sfx)
+
+- **2026-11-30 03:45** (2026-11-30_nut-ban.md): (03:44) [take1 wav 45.3 s] warn-the-crowd = same thing as last time, hand across the neck "don't do it". Tasha's line + the silence after: bro + vine boom SFX while the camera whips to his face, shocked, trying to hold himself.
+(03:45) camera never stops, one continuous motion; never changes direction inside a motion; transitions keep the same motion into the next place.
+(03:45) use graphs/eases: slow down as it focuses, keep moving slowly on the focus, speed up to leave for the next part.

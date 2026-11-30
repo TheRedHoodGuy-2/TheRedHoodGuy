@@ -202,3 +202,7 @@ llet me see the script
 - **2026-11-30 01:26** (2026-11-30_two-videos.md): (00:55) [pasted five script concepts: narrator lore intro / money-grows-in-backyard / conveyor-creatures SAB parody / search-history v1 / search-history v2 cold open] which of these concepts is sure to give me A LOT of views
 (00:58, after /model to fable) lets work on 2 then, at the same time muhahaha... search history anddd steal a brainrot, for sab you MUST use elements from the game, liek the converyor the monster or sumn, something must tell what the game is and if you cant find models, get a pic of it and model it exactly. hope youve been logging our chat
 (01:26) Let me see the low qual renders for both bro, I believe in you
+
+- **2026-11-30 03:45** (2026-11-30_nut-ban.md): (03:44) [take1 wav 45.3 s] warn-the-crowd = same thing as last time, hand across the neck "don't do it". Tasha's line + the silence after: bro + vine boom SFX while the camera whips to his face, shocked, trying to hold himself.
+(03:45) camera never stops, one continuous motion; never changes direction inside a motion; transitions keep the same motion into the next place.
+(03:45) use graphs/eases: slow down as it focuses, keep moving slowly on the focus, speed up to leave for the next part.
