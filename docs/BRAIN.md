@@ -86,3 +86,4 @@ where they apply. Links are [[wikilinks]] so the repo opens as an Obsidian vault
 - New doc or research file -> add one line to the right pack here, same turn (and research/README.md).
 - New Xavier note -> DIRECTOR_NOTES + CLAUDE.md / template (unchanged rule). logturn.py still files every message.
 - A file grows past ~40 KB -> split it by topic, keep the pack lines pointing at the parts.
+- [[research/forward_flythrough_2026-11-30|forward_flythrough]]: forward fly-through / oner / flying-cam transition camera (Nut Ban fly version).
