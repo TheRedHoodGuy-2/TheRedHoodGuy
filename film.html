@@ -43,7 +43,10 @@ window.renderFrame = t => {
   const info = S.rig ? S.rig.apply(S.camera, t) : null;
   if (info?.mix) {
     const c = renderer.domElement; mixCv.width = c.width; mixCv.height = c.height;
+    // S.mixTime(t) (optional): the time the OUTGOING place is frozen at during a dissolve, so its people do not vanish and its light does not flip
+    if (S.mixTime) { S.update(S.mixTime(t)); renderer.shadowMap.needsUpdate = true; }
     S.rig.applyShot(S.camera, info.mix.from, t); S.before?.(); post.render(false); mixCx.globalAlpha = 1; mixCx.drawImage(c, 0, 0);
+    if (S.mixTime) { S.update(t); renderer.shadowMap.needsUpdate = true; }
     S.rig.apply(S.camera, t); S.before?.(); post.render(false); mixCx.globalAlpha = info.mix.k; mixCx.drawImage(c, 0, 0);
     return mixCv.toDataURL('image/jpeg', .93);
   }

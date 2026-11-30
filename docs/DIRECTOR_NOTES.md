@@ -582,3 +582,4 @@ defend every pixel of it, it does not get sent.
   lots of action per cut) to prove the pipeline still works; (2) research forward fly-through / oner camera; (3) a second
   version with it, sets re-arranged along a forward path. Send both.
 - 05:33 the 11:59 crack happens in his BEDROOM, on the bed, in boxers, holding a phone (not the parlor, not fully clothed). Insinuation only.
+- 07:21 UNCLE RAY = ugly old man in ugly clothes, same uncle every story (cast 'uncle' = m077 + striped polo/tie + plaid slacks).
