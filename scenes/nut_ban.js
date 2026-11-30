@@ -42,16 +42,17 @@ P.copPoint = { ...legsEasy, armR: fa('armR', [-.3, 1.2, .62], [-.36, 1.25, .2]),
 P.boardHold = { ...legsEasy, armL: fa('armL', [.16, 1.55, .5], [.36, 1.3, .18]), head: { r: [-.12, 0, 0] } };
 P.hammerUp = { ...P.boardHold, armR: { r: [-2.7, 0, -.25], o: [0, .15, .05] }, root: { rx: -.04 } };
 P.hammerDown = { ...P.boardHold, armR: fa('armR', [-.1, 1.5, .55], [-.36, 1.35, .15]), root: { rx: .05 } };
+P.dizzy = t => P.dizzyAt(0)(t);
 P.hammer = t => { const k = .5 + .5 * Math.sin(t * 12); return k > .5 ? P.hammerUp : P.hammerDown; };
 // dizzy grown men: knees soft, swaying, head lolling, arms loose / out for balance
-P.dizzy = (ph = 0) => t => { const s = Math.sin(t * 3.1 + ph), c = Math.cos(t * 2.3 + ph);
+P.dizzyAt = (ph = 0) => t => { const s = Math.sin(t * 3.1 + ph), c = Math.cos(t * 2.3 + ph);
   return { legL: { r: [.1 + .08 * s, 0, .12], o: [0, 0, .03] }, legR: { r: [-.12 - .08 * s, 0, -.14] }, armL: { r: [-.2, 0, .55 + .2 * s] }, armR: { r: [-.1, 0, -.6 - .2 * c] }, head: { r: [.15 + .1 * c, .2 * s, .25 * s] }, root: { rz: .1 * s, rx: .05 + .04 * c, x: .05 * s } }; };
 // Uncle Ray: proud (chest out, fists on hips, chin up), then offering a handshake
 P.proud = t => ({ legL: { r: [0.05, 0, 0.12] }, legR: { r: [-0.05, 0, -0.12] }, armL: { r: [-.25, -.4, .75], o: [0, .02, 0] }, armR: { r: [-.25, .4, -.75], o: [0, .02, 0] }, head: { r: [-.22, .15 * Math.sin(t * 1.3), 0] }, root: { rx: -.1 + .02 * Math.sin(t * 2) } });
 P.shake = { ...legsEasy, armR: fa('armR', [-.12, 1.0, .62], [-.36, 1.12, .15]), armL: { r: [-.05, 0, .1] }, head: { r: [.02, -.08, 0] }, root: { rx: .08 } };
 P.backOff = { legL: { r: [.25, 0, .08], o: [0, 0, -.04] }, legR: { r: [-.1, 0, -.08] }, armR: fa('armR', [-.2, 1.2, .38], [-.36, 1.1, .1]), armL: fa('armL', [.2, 1.1, .35], [.38, 1.05, .1]), head: { r: [-.15, .1, 0] }, root: { rx: -.16, z: -.06 } };
 // Xavier: throat slash AT the lens (the Sunset Tag P.slash: flat forearm swept across the neck twice, eyes on us)
-const SL0 = 16.25;
+let SL0 = 16.25;   // the pose sheet shows the slash mid-sweep
 P.slash = t => { const u = t - SL0, sweep = u < .2 ? 0 : u < .55 ? sm((u - .2) / .35) : u < .72 ? 1 - sm((u - .55) / .17) : u < 1.07 ? sm((u - .72) / .35) : 1;
   const lift = sm(u / .22), ex = lerp(-.16, -.6, sweep), el = [lerp(-.42, ex, lift), lerp(.98, 1.18, lift), lerp(.12, .34, lift)], hand = [el[0] + lerp(.05, .62, lift), lerp(.6, 1.21, lift), el[2] + .05];
   return { ...legsEasy, armL: { r: [-.1, 0, .08] }, armR: fa('armR', hand, el), head: [-.06, -.12, .12], root: { rz: -.03, rx: .06 } }; };
@@ -76,7 +77,19 @@ P.shrug = { legL: { r: [.06, 0, .1] }, legR: { r: [-.08, 0, -.08] }, armL: { r: 
 // Ray at the end: crying with both hands over his face, then he runs
 P.cry = t => ({ ...legsEasy, armL: { r: [-2.5, -.2, -.5], o: [-.08, -.05, .12] }, armR: { r: [-2.55, .2, .55], o: [.08, -.05, .12] }, head: { r: [.3, 0, .06 * Math.sin(t * 11)] }, root: { rx: .18 + .03 * Math.sin(t * 11), y: -.02 * Math.abs(Math.sin(t * 11)) } });
 
-export const POSE_SHEET = ['slapHit', 'jarLost', 'hammerUp', 'proud', 'shake', 'backOff', 'couchStrong', 'plateHold', 'pointPlate', 'plateOffer', 'strain', 'couchGrip', 'couchBite', 'kick', 'lookUp', 'shrug', 'cry'];
+export { P };
+export const POSE_SHEET = [
+  ['01 Nut cop slaps the jar', 'clapcop', 'slapHit', 'angry', ''], ['02 Man loses his jar', 'm030', 'jarLost', 'shocked', ''],
+  ['03 Shopkeeper hammers boards', 'm041', 'hammerUp', 'sad', ''], ['04 Dizzy grown man', 'm027', 'dizzy', 'dizzy', ''],
+  ['05 Uncle Ray, proud', 'uncle', 'proud', 'proud', ''], ['06 Ray offers a handshake', 'uncle', 'shake', 'sad', ''],
+  ['07 Neighbor backs off', 'm033', 'backOff', 'disgusted', ''], ['08 Xavier: throat slash at us', 'boy', 'slash', 'suspicious', ''],
+  ['09 Xavier: hi (couch)', 'boy', 'couchHi', 'happy', 'seat'], ['10 Xavier: been strong (couch)', 'boy', 'couchStrong', 'determined', 'seat'],
+  ['11 Tasha holds the plate', 'tasha', 'plateHold', 'happy', ''], ['12 Xavier: peanut butter?', 'boy', 'pointPlate', 'suspicious', ''],
+  ['13 Tasha: thought you might need this', 'tasha', 'plateOffer', 'smug', ''], ['14 Xavier: holding it together', 'boy', 'strain', 'nervous', ''],
+  ['15 Xavier sweating (couch)', 'boy', 'couchGrip', 'nervous', 'seat'], ['16 Xavier bites (couch)', 'boy', 'couchBite', 'happy', 'seat'],
+  ['17 Cop kicks the door', 'clapcop', 'kick', 'angry', ''], ['18 Cop checks the clock', 'clapcop', 'lookUp', 'confused', ''],
+  ['19 Cops shrug', 'cop2', 'shrug', 'bored', ''], ['20 Ray cries', 'uncle', 'cry', 'crying', ''],
+];
 
 // ---------------- the camera stops (flowcam): each shot laid out in the world ----------------
 // times from topics/nut_ban/voice/words.json
@@ -159,8 +172,8 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   A.cop.show(0, 11.775).key(0, { pose: 'slapWind', at: [3434.75, SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(.9, { pose: 'copPoint', dur: .3 }).key(1.9, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
   A.jarman.show(0, 11.775).key(0, { pose: 'jarHold', at: [3433.25, SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.4, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.1, 'sad');
   A.keeper.show(0, 11.775).key(0, { pose: 'boardHold', at: [3443.2, -247.05], ry: N }).key(8.3, { pose: P.hammer, dur: .1 }).key(9.85, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
-  A.dizzy1.show(0, 11.775).key(0, { pose: P.dizzy(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
-  A.dizzy2.show(0, 11.775).key(0, { pose: P.dizzy(1.7), at: [3450.3, SW - .25], ry: -.3 }).face(0, 'dizzy');
+  A.dizzy1.show(0, 11.775).key(0, { pose: P.dizzyAt(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
+  A.dizzy2.show(0, 11.775).key(0, { pose: P.dizzyAt(1.7), at: [3450.3, SW - .25], ry: -.3 }).face(0, 'dizzy');
   // UNCLE RAY (11.75 - 17.6)
   A.ray.show(11.775, 17.625).key(11.75, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: N }).key(14.9, { pose: 'shake', ry: N / 2 + .6, dur: .35 }).face(11.75, 'proud').face(15.7, 'sad');
   A.neigh.show(11.775, 17.625).key(11.75, { pose: 'relaxed', at: [HB.x + .95, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(11.75, 'neutral').face(15.3, 'disgusted');
