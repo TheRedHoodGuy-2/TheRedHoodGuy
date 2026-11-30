@@ -17,6 +17,7 @@ import { limbTo } from '../engine/r6pose.js';
 import { flapTrack } from '../engine/lipsync.js';
 import { cameraRig } from '../engine/camera.js';
 import { planShots, validate } from '../engine/shots.js';
+import { flyShots } from '../engine/flypath.js';
 import * as NB from '../engine/sets/nut_ban_set.js';
 
 const J = async p => (await fetch(new URL(p, document.baseURI))).json();
@@ -147,6 +148,7 @@ export const SHOTS = [
 const SH = SHOTS, cutAt = id => SH.find(s => s.id === id).t;
 
 export async function build({ scene, W: w, H: h, opts = {} }) {
+  const FX = opts.fly ? -190 : 0;   // FLY version: the street gags sit on the same road, between House A and Ray's lot B
   // ---------- sets (existing: town + House A + house B + corner store) ----------
   const T = await buildTown(scene, { interiors: true, furnish: ['entry', 'living', 'his'] });
   T.root.position.x += 3000; T.root.position.y += .45; scene.updateMatrixWorld(true);
@@ -159,7 +161,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     rcg.set(new THREE.Vector3(x, 2.4, z), DOWN); rcg.far = 3.4; const hh = rcg.intersectObject(T.root, true).find(q => q.object.isMesh && q.object.visible && !q.object.isInstancedMesh && q.face && Math.abs(q.face.normal.y) > .7 && q.point.y < .62);
     const y = hh ? hh.point.y : 0; gmem.set(k, y); return y; };
   { const fl = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 6.6).rotateX(-N / 2), new THREE.MeshStandardMaterial({ color: '#7a5a3c', roughness: .8 })); fl.position.set(3219.4, .44, -228.3); fl.receiveShadow = true; scene.add(fl); }   // the entry stair void showed the lawn
-  const store = await cornerStoreFront({ x: 0, z: 0 }); store.position.set(STORE.x, 0, STORE.z); scene.add(store);
+  const store = await cornerStoreFront({ x: 0, z: 0 }); store.position.set(STORE.x + FX, 0, STORE.z); scene.add(store);
   const door = hingeDoor(scene, [HA.door[0], 1.77, HA.door[1]], { along: 'x', hinge: 1 });
   const bdoor = hingeDoor(scene, BDOOR, { along: 'x', hinge: 1 });
   const rdoor = hingeDoor(scene, [HB.door[0], ground(HB.door[0], HB.door[1] - .4) + 1.32, HB.door[1]], { along: 'x', hinge: -1 });
@@ -208,11 +210,11 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const C = { ray: cutAt('proud'), liv: cutAt('hi'), ent: cutAt('door'), bed: cutAt('bed'), cops: cutAt('sirens'), room: cutAt('check'), end: cutAt('cry') };
 
   // STREET (0 - C.ray)
-  A.cop.show(0, C.ray).key(0, { pose: 'slapWind', at: [3434.75, SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(.9, { pose: 'copPoint', dur: .3 }).key(2.6, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
-  A.jarman.show(0, C.ray).key(0, { pose: 'jarHold', at: [3433.25, SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.6, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.3, 'sad');
-  A.keeper.show(0, C.ray).key(0, { pose: 'boardHold', at: [3443.2, -247.05], ry: N }).key(8.2, { pose: P.hammer, dur: .1 }).key(9.65, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
-  A.dizzy1.show(0, C.ray).key(0, { pose: P.dizzyAt(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
-  A.dizzy2.show(0, C.ray).key(0, { pose: P.dizzyAt(1.7), at: [3450.3, SW - .25], ry: -.3 }).face(0, 'dizzy');
+  A.cop.show(0, C.ray).key(0, { pose: 'slapWind', at: [(3434.75 + FX), SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(.9, { pose: 'copPoint', dur: .3 }).key(2.6, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
+  A.jarman.show(0, C.ray).key(0, { pose: 'jarHold', at: [(3433.25 + FX), SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.6, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.3, 'sad');
+  A.keeper.show(0, C.ray).key(0, { pose: 'boardHold', at: [(3443.2 + FX), -247.05], ry: N }).key(8.2, { pose: P.hammer, dur: .1 }).key(9.65, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
+  A.dizzy1.show(0, C.ray).key(0, { pose: P.dizzyAt(0), at: [(3448.5 + FX), SW + .1], ry: .35 }).face(0, 'dizzy');
+  A.dizzy2.show(0, C.ray).key(0, { pose: P.dizzyAt(1.7), at: [(3450.3 + FX), SW - .25], ry: -.3 }).face(0, 'dizzy');
   // UNCLE RAY (C.ray - C.liv)
   A.ray.show(C.ray, C.liv).key(C.ray, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: N }).key(14.9, { pose: 'shake', ry: N / 2 + .6, dur: .35 }).face(C.ray, 'proud').face(15.7, 'sad');
   A.neigh.show(C.ray, C.liv).key(C.ray, { pose: 'relaxed', at: [HB.x + .95, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(C.ray, 'neutral').face(15.3, 'disgusted');
@@ -241,13 +243,13 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const gy = (x, z) => ground(x, z);
   const props = t => {
     if (t < .36) { const H = handOf(A.jarman, 'R'); jar.position.copy(H.p).add(new THREE.Vector3(0, -.02, 0)); jar.rotation.set(0, 0, 0); jar.visible = true; }
-    else if (t < C.ray) { const u = cl((t - .36) / .55), x0 = 3433.7, z0 = SW + .45, x1 = 3432.2, z1 = SW + 1.4; jar.visible = true; jar.position.set(lerp(x0, x1, u), u < 1 ? lerp(1.2, gy(x1, z1), u) + 1.2 * u * (1 - u) : gy(x1, z1) + .04, lerp(z0, z1, u)); jar.rotation.set(u * 2.4, 0, u * 1.6); }
+    else if (t < C.ray) { const u = cl((t - .36) / .55), x0 = (3433.7 + FX), z0 = SW + .45, x1 = (3432.2 + FX), z1 = SW + 1.4; jar.visible = true; jar.position.set(lerp(x0, x1, u), u < 1 ? lerp(1.2, gy(x1, z1), u) + 1.2 * u * (1 - u) : gy(x1, z1) + .04, lerp(z0, z1, u)); jar.rotation.set(u * 2.4, 0, u * 1.6); }
     else jar.visible = false;
-    const cx = 3437.4, cz = SW - 1.1, cg = gy(cx, cz); cal.position.set(cx, cg + 1.55, cz + .04); easel.position.set(cx, cg + 1.5, cz); leg1.position.set(cx - .42, cg + .7, cz - .25); leg2.position.set(cx + .42, cg + .7, cz - .25); leg1.rotation.x = leg2.rotation.x = -.25;
+    const cx = (3437.4 + FX), cz = SW - 1.1, cg = gy(cx, cz); cal.position.set(cx, cg + 1.55, cz + .04); easel.position.set(cx, cg + 1.5, cz); leg1.position.set(cx - .42, cg + .7, cz - .25); leg2.position.set(cx + .42, cg + .7, cz - .25); leg1.rotation.x = leg2.rotation.x = -.25;
     cal.userData.setDay(t < 4.0 ? 1 : t < 5.3 ? 1 + Math.floor((t - 4.0) / 1.3 * 29) : 31, 'NOVEMBER');
     [cal, easel, leg1, leg2].forEach(o => o.visible = t < C.ray);
-    sqs.forEach((m, i) => { const u = (t - 6.55 - i * .25), x = 3439.6 + u * 2.6 - i * .6, z = SW + 1.55 - i * .22; m.visible = t > 6.3 && t < C.ray; m.position.set(x, gy(x, z) + Math.abs(Math.sin(u * 13)) * .06, z); m.rotation.y = N / 2; });
-    boards.forEach((b, i) => { b.visible = t > 8.3 + i * .5 && t < C.ray; b.position.set(3443.4 + (i - 1) * .1, 1.15 + i * .42, -247.55); b.rotation.z = (i - 1) * .12; });
+    sqs.forEach((m, i) => { const u = (t - 6.55 - i * .25), x = (3439.6 + FX) + u * 2.6 - i * .6, z = SW + 1.55 - i * .22; m.visible = t > 6.3 && t < C.ray; m.position.set(x, gy(x, z) + Math.abs(Math.sin(u * 13)) * .06, z); m.rotation.y = N / 2; });
+    boards.forEach((b, i) => { b.visible = t > 8.3 + i * .5 && t < C.ray; b.position.set((3443.4 + FX) + (i - 1) * .1, 1.15 + i * .42, -247.55); b.rotation.z = (i - 1) * .12; });
     { const H = handOf(A.keeper, 'R'); ham.visible = t < C.ray; ham.position.copy(H.p); ham.quaternion.copy(H.q); ham.rotateX(-N / 2); }
     pink.visible = t >= C.ray && t < C.liv || t >= C.end; pink.position.set(3277.4, ground(3277.4, -237.2) + .03, -237.2); pink.rotation.y = -N / 2;   // LORE: Mrs. Pam's pink car parked at Uncle Ray's (never explained)
     certs.forEach((c, i) => { const r = Math.floor(i / 6), k = i % 6, x = HB.x + .35 + k * .4, y = ground(HB.x, HB.front - .4) + 1.65 + r * .32; c.position.set(x, y, HB.front - .02); c.rotation.y = N; c.visible = (t >= C.ray && t < C.liv) || t >= C.end; });
@@ -280,6 +282,40 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     if (s.cam) { const c = s.cam, keys = []; for (let k = 0; k <= 6; k++) { const u = k / 6, tt = s.t + u * s.dur; S.update(Math.min(tt, s.t + s.dur - .02)); props(Math.min(tt, s.t + s.dur - .02)); scene.updateMatrixWorld(true);
         const L = c.l ? LOOKAT[c.l]() : headOf(A[s.who]).add(new THREE.Vector3(0, -.12, 0)); keys.push({ t: tt, p: c.p0.map((v, n) => v + (c.p1[n] - v) * u), l: L.toArray(), fov: c.fov }); }
       p.keys = keys; p.ease = s.move === 'punch' ? 'out' : 'linear'; } });
+  // ---------- FLY version: one forward flight (research/forward_flythrough_2026-11-30.md, route OK'd by Xavier 06:45) ----------
+  let flyRig = null;
+  if (opts.fly) {
+    const tgt = { cal: () => cal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]),
+      rdoor: () => new THREE.Vector3(HB.door[0], 1.6, HB.door[1]), sq: () => sqs[1].position.clone().add(new THREE.Vector3(0, .25, 0)), certs: () => new THREE.Vector3(HB.x + 1.35, 1.95, HB.front) };
+    const lookAt = (key, t) => { S.update(t); props(t); scene.updateMatrixWorld(true); return tgt[key] ? tgt[key]() : headOf(A[key]).add(new THREE.Vector3(0, -.1, 0)); };
+    const segs = [
+      { name: 'street', fov: 46, pts: [   // east along the road past the nut cops, the calendar, the squirrels, the shop, the dizzy men
+        { t: 0.0, p: [3240.6, 1.7, -242.5], look: 'jarman', w: .85 }, { t: 1.2, p: [3241.9, 1.6, -242.8], look: 'cop', w: .8 },
+        { t: 2.3, p: [3244.6, 1.8, -243.3], look: 'cal', w: .3 }, { t: 3.3, p: [3246.3, 1.7, -243.9], look: 'cal', w: .9, fov: 40 }, { t: 5.7, p: [3246.95, 1.62, -244.25], look: 'cal', w: .9, fov: 38 },
+        { t: 6.5, p: [3248.6, .75, -244.0], look: 'sq', w: .6 }, { t: 7.9, p: [3251.7, .62, -244.0], look: 'sq', w: .8 },
+        { t: 8.7, p: [3252.7, 1.55, -244.0], look: 'keeper', w: .8 }, { t: 9.6, p: [3253.7, 1.6, -243.9], look: 'keeper', w: .8 },
+        { t: 10.4, p: [3256.3, 1.55, -243.0], look: 'dizzy1', w: .85 }, { t: 11.75, p: [3259.0, 1.55, -242.3], look: 'dizzy2', w: .7 } ] },
+      { name: 'ray', in: 'dissolve', fov: 42, pts: [   // carried east + left onto Ray's lawn
+        { t: 11.75, p: [3266.8, 1.9, -240.2], look: 'ray', w: .5 }, { t: 13.2, p: [3271.7, 1.65, -238.3], look: 'ray', w: .95 }, { t: 14.7, p: [3272.7, 1.65, -237.6], look: 'certs', w: .6 },
+        { t: 15.6, p: [3273.6, 1.55, -237.0], look: 'neigh', w: .9 }, { t: 16.5, p: [3272.4, 1.75, -236.8], look: 'boy', w: 1 }, { t: 17.6, p: [3271.2, 1.72, -236.2], look: 'boy', w: 1, fov: 36 } ] },
+      { name: 'living', in: 'dissolve', fov: 44, pts: [   // in through the living-room window, at the couch, then on through the doorway to the front door
+        { t: 17.6, p: [3226.9, 2.05, -232.9], look: 'boy', w: .5 }, { t: 18.6, p: [3226.1, 1.98, -229.9], look: 'boy', w: .95 }, { t: 20.4, p: [3225.0, 1.92, -228.7], look: 'boy', w: 1, fov: 38 },
+        { t: 21.3, p: [3222.9, 2.08, -228.4], look: 'tasha', w: .5 }, { t: 22.95, p: [3221.3, 2.15, -227.3], look: 'tasha', w: .95, fov: 44 },
+        { t: 24.2, p: [3221.0, 2.12, -227.9], look: 'tasha', w: .9 }, { t: 25.95, p: [3220.85, 2.05, -228.25], look: 'boy', w: 1, fov: 36 },
+        { t: 28.45, p: [3220.2, 2.05, -228.5], look: 'tasha', w: 1, fov: 36 }, { t: 29.25, p: [3219.85, 2.05, -228.75], look: 'boy', w: 1, fov: 32 }, { t: 29.45, p: [3219.7, 2.6, -228.0], look: null, w: 0 } ] },
+      { name: 'bedroom', in: 'dissolve', fov: 46, pts: [   // up the stairs: through the open bedroom door into the room (night)
+        { t: 29.45, p: [3229.95, 6.35, -225.2], look: 'bed', w: .4 }, { t: 30.7, p: [3230.95, 6.6, -228.0], look: 'bed', w: .95 },
+        { t: 31.45, p: [3231.0, 6.45, -228.85], look: 'plate', w: .9, fov: 40 }, { t: 32.5, p: [3230.7, 7.2, -229.5], look: 'clock', w: 1, fov: 36 },
+        { t: 33.75, p: [3231.7, 6.3, -228.7], look: 'bed', w: 1, fov: 38 }, { t: 35.2, p: [3231.85, 6.3, -228.35], look: 'door', w: 1, fov: 46 },
+        { t: 36.45, p: [3231.9, 6.35, -228.1], look: 'cop', w: .9, fov: 44 }, { t: 37.95, p: [3231.95, 6.45, -228.0], look: 'clock', w: .9 },
+        { t: 39.25, p: [3232.15, 6.42, -229.4], look: 'cop2', w: .9 }, { t: 40.9, p: [3231.75, 6.4, -229.7], look: 'cop', w: 1, fov: 36 },
+        { t: 41.3, p: [3231.2, 6.4, -230.85], look: null, w: 0, fov: 50 } ] },
+      { name: 'ray2', in: 'dissolve', fov: 44, pts: [   // out of the window, across to Ray's: he cries, runs in, the door slams on the lens
+        { t: 41.3, p: [3276.9, 2.7, -240.4], look: 'ray', w: .7 }, { t: 42.7, p: [3277.2, 1.85, -235.8], look: 'ray', w: 1, fov: 38 },
+        { t: 44.2, p: [3278.2, 1.7, -232.4], look: 'rdoor', w: .8 }, { t: 45.6, p: [3278.3, 1.7, -230.9], look: 'rdoor', w: 1 } ] },
+    ];
+    flyRig = cameraRig(flyShots(segs, { lookAt }), { drift: .6, shakes: [{ t: .34, amp: .7, dur: .35 }, { t: 35.35, amp: 1, dur: .45 }, { t: 44.2, amp: .8, dur: .35 }] });
+  }
   const rig = cameraRig(planned, { drift: 1, shakes: [{ t: .34, amp: .7, dur: .35 }, { t: 35.35, amp: 1, dur: .45 }, { t: 44.2, amp: .5, dur: .3 }] });
   const cam = new THREE.PerspectiveCamera(36, w / h, .15, 400);
   const shotAt = t => SH.slice().reverse().find(q => t >= q.t) || SH[0];
@@ -289,9 +325,9 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     curT = t; const s = shotAt(t); light(t, s); S.update(t); props(t);
     const o = globalThis.VIEW || opts;
     if (o.camP) { cam.position.set(...o.camP); cam.lookAt(...o.camL); cam.fov = o.fov || 36; cam.updateProjectionMatrix(); }
-    else rig.apply(cam, t);
+    else (flyRig || rig).apply(cam, t);
     LOOK.sky.position.copy(cam.position); before(); return true;
   };
   update(opts.t ?? 0);
-  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, T, town: T.root, scene, clock, cam, rig } };
+  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : (flyRig || rig), dbg: { A, T, town: T.root, scene, clock, cam, rig } };
 }
