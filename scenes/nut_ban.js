@@ -27,6 +27,7 @@ export const HA = { door: [3220.84, -231.39], walkZ: -233.1 };
 export const HB = { x: 3274, front: -232.4, door: [3278.6, -229.1] };   // house B front door (plans.js B: entry door at plan x 12.5)
 export const STORE = { x: 3443, z: -250 };
 const SW = -245.4, ROADZ = -241.6;
+const UP = 4.83 - .45;   // upstairs actors: key y on top of the ground-floor height (ground() is 2D; the bedroom sits over the living room)
 const ROOM = { x0: 3228.94, x1: 3233.16, z0: -231.14, z1: -226.38, y: 4.83 };   // his bedroom (House A upstairs, measured)
 const BDOOR = [3229.94, 4.83 + 1.32, -226.55];                                   // his bedroom door leaf centre (corr -> his, plan x 12.6)
 
@@ -81,10 +82,10 @@ P.shrug = { legL: { r: [.06, 0, .1] }, legR: { r: [-.08, 0, -.08] }, armL: { r: 
 P.cry = t => ({ ...legsEasy, armL: { r: [-2.5, -.2, -.5], o: [-.08, -.05, .12] }, armR: { r: [-2.55, .2, .55], o: [.08, -.05, .12] }, head: { r: [.3, 0, .06 * Math.sin(t * 11)] }, root: { rx: .18 + .03 * Math.sin(t * 11), y: -.02 * Math.abs(Math.sin(t * 11)) } });
 
 // bedroom: sitting up against the headboard, legs straight out on the mattress, phone up in the right hand, head down at it
-P.bedPhone = t => ({ legL: { r: [-1.5708, 0, .04] }, legR: { r: [-1.5708, 0, -.06], o: [0, .01 * Math.sin(t * 9), 0] }, armR: fa('armR', [-.05, 1.25, .38], [-.3, 1.0, .25], { y: -.68, rx: -.18 }), armL: { r: [-.35, 0, .2] }, head: { r: [.32, 0, 0] }, root: { y: -.68, rx: -.18 } });
-P.bedSweat = t => ({ ...P.bedPhone(t), armL: fa('armL', [.08, 1.05, .45], [.3, .95, .3], { y: -.68, rx: -.18 }), head: { r: [.2, -.35 + .08 * Math.sin(t * 3), 0] } });   // eyes flick from the phone to the cookies
-P.bedBite = { legL: { r: [-1.5708, 0, .04] }, legR: { r: [-1.5708, 0, -.06] }, armR: fa('armR', [-.05, 1.2, .38], [-.3, 1.0, .25], { y: -.68, rx: -.1 }), armL: fa('armL', [.03, 1.42, .22], [.24, 1.0, .3], { y: -.68, rx: -.1 }), head: { r: [-.05, 0, 0] }, root: { y: -.68, rx: -.1 } };
-P.bedCaught = { ...P.bedBite, head: { r: [-.15, .45, 0] }, root: { y: -.68, rx: -.05 } };
+P.bedPhone = t => ({ legL: { r: [-1.5708, 0, .04] }, legR: { r: [-1.5708, 0, -.06], o: [0, .01 * Math.sin(t * 9), 0] }, armR: { r: [-1.25, .25, -.15], o: [-.04, .05, .06] }, armL: { r: [-.25, 0, .25] }, head: { r: [.3, 0, 0] }, root: { y: -.68, rx: -.18 } });   // phone up in front of his face
+P.bedSweat = t => ({ ...P.bedPhone(t), armL: { r: [-.55, 0, .45], o: [0, .03, 0] }, head: { r: [.15, -.4 + .1 * Math.sin(t * 3), 0] } });   // eyes flick from the phone to the cookies beside him
+P.bedBite = { legL: { r: [-1.5708, 0, .04] }, legR: { r: [-1.5708, 0, -.06] }, armR: { r: [-1.1, .25, -.15], o: [-.04, .05, .06] }, armL: { r: [-2.35, -.35, -.25], o: [.06, .05, .12] }, head: { r: [-.05, 0, 0] }, root: { y: -.68, rx: -.1 } };   // cookie at the mouth, phone still up
+P.bedCaught = { ...P.bedBite, head: { r: [-.1, .45, 0] }, root: { y: -.68, rx: -.05 } };
 
 export { P };
 export const POSE_SHEET = [
@@ -107,7 +108,7 @@ export const SHOTS = [
   { t: 1.15, dur: 1.40, id: 'jarFly',  who: 'cop',     size: 'full',   angle: 'eye',  az: 20,  move: 'truckL',    speed: 1.2 },
   { t: 2.55, dur: 1.45, id: 'cal',     who: 'cal',     size: 'medium', angle: 'high', az: 0,   move: 'push',      speed: 2.0 },
   { t: 4.00, dur: 1.90, id: 'calX',    who: 'cal',     size: 'close',  angle: 'eye',  az: 12,  move: 'craneDown', speed: .9 },
-  { t: 5.90, dur: 0.85, id: 'jarDown', who: 'jarman',  size: 'feet',   angle: 'high', az: 25,  move: 'pull',      speed: 1.6 },
+  { t: 5.90, dur: 0.85, id: 'jarDown', who: 'jarman',  size: 'feet',   angle: 'high', az: 25,  move: 'pull',      speed: 1.6, cam: { p0: [3431.3, 1.3, -242.4], p1: [3431.15, 1.55, -242.0], l: 'jar', fov: 40 } },
   { t: 6.75, dur: 1.45, id: 'squir',   who: 'sq',      size: 'feet',   angle: 'eye',  az: 70,  move: 'track',     speed: 1.0 },
   { t: 8.20, dur: 1.40, id: 'board',   who: 'keeper',  size: 'medium', angle: 'low',  az: 150, move: 'orbitL',    speed: .7 },
   { t: 9.60, dur: 1.00, id: 'dizzy',   who: 'dizzy1',  size: 'full',   angle: 'eye',  az: 5,   move: 'truckR',    speed: 1.4 },
@@ -118,26 +119,26 @@ export const SHOTS = [
   { t: 14.95, dur: 1.15, id: 'refuse', who: 'neigh',   size: 'medium', angle: 'high', az: 25,  move: 'orbitR',    speed: .8 },
   { t: 16.10, dur: 1.50, id: 'slash',  who: 'boy',     size: 'close',  angle: 'eye',  az: 0,   move: 'push',      speed: .4 },
   // LIVING ROOM (afternoon, Nov 29)
-  { t: 17.60, dur: 1.45, id: 'hi',     who: 'boy',     size: 'medium', angle: 'eye',  az: 5,   move: 'pull',      speed: 1.2, in: 'dissolve' },
-  { t: 19.05, dur: 1.10, id: 'day29',  who: 'homecal', size: 'close',  angle: 'eye',  az: 0,   move: 'punch',     speed: 2.0 },
-  { t: 20.15, dur: 1.50, id: 'strong', who: 'boy',     size: 'close',  angle: 'low',  az: 20,  move: 'orbitL',    speed: 1.0 },
+  { t: 17.60, dur: 1.45, id: 'hi',     who: 'boy',     size: 'medium', angle: 'eye',  az: 5,   move: 'pull',      speed: 1.2, in: 'dissolve', cam: { p0: [3224.25, 2.0, -229.6], p1: [3224.3, 2.0, -229.0], fov: 38 } },
+  { t: 19.05, dur: 1.10, id: 'day29',  who: 'homecal', size: 'close',  angle: 'eye',  az: 0,   move: 'punch',     speed: 2.0, cam: { p0: [3227.1, 1.95, -226.75], p1: [3227.12, 1.95, -226.3], l: 'homecal', fov: 32 } },
+  { t: 20.15, dur: 1.50, id: 'strong', who: 'boy',     size: 'close',  angle: 'low',  az: 20,  move: 'orbitL',    speed: 1.0, cam: { p0: [3225.1, 1.7, -228.4], p1: [3224.5, 1.72, -228.1], fov: 34 } },
   // ENTRY: Tasha + the cookies
-  { t: 21.65, dur: 1.30, id: 'door',   who: 'tasha',   size: 'full',   angle: 'eye',  az: 0,   move: 'push',      speed: 1.5, in: 'dissolve' },
-  { t: 22.95, dur: 1.25, id: 'walkin', who: 'tasha',   size: 'medium', angle: 'high', az: 30,  move: 'truckR',    speed: .5 },
-  { t: 24.20, dur: 1.75, id: 'point',  who: 'boy',     size: 'close',  angle: 'eye',  az: 25,  move: 'push',      speed: 1.5 },
-  { t: 25.95, dur: 2.50, id: 'line',   who: 'tasha',   size: 'close',  angle: 'low',  az: -25, move: 'orbitR',    speed: .5 },
-  { t: 28.45, dur: 0.95, id: 'whip',   who: 'boy',     size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 2.6 },
+  { t: 21.65, dur: 1.30, id: 'door',   who: 'tasha',   size: 'full',   angle: 'eye',  az: 0,   move: 'push',      speed: 1.5, in: 'dissolve', cam: { p0: [3221.4, 2.15, -226.6], p1: [3221.35, 2.12, -227.1], fov: 44 } },
+  { t: 22.95, dur: 1.25, id: 'walkin', who: 'tasha',   size: 'medium', angle: 'high', az: 30,  move: 'truckR',    speed: .5, cam: { p0: [3221.35, 2.2, -227.3], p1: [3221.05, 2.2, -227.6], fov: 40 } },
+  { t: 24.20, dur: 1.75, id: 'point',  who: 'boy',     size: 'close',  angle: 'eye',  az: 25,  move: 'push',      speed: 1.5, cam: { p0: [3220.85, 2.05, -228.0], p1: [3220.75, 2.05, -228.35], fov: 36 } },
+  { t: 25.95, dur: 2.50, id: 'line',   who: 'tasha',   size: 'close',  angle: 'low',  az: -25, move: 'orbitR',    speed: .5, cam: { p0: [3220.0, 2.0, -228.35], p1: [3220.3, 2.05, -228.6], fov: 36 } },
+  { t: 28.45, dur: 0.95, id: 'whip',   who: 'boy',     size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 2.6, cam: { p0: [3219.85, 2.05, -228.15], p1: [3219.8, 2.05, -228.6], fov: 38 } },
   // BEDROOM, 11:58 PM Nov 30: on the bed in boxers, phone in hand
-  { t: 29.40, dur: 1.30, id: 'bed',    who: 'boy',     size: 'full',   angle: 'high', az: 20,  move: 'craneDown', speed: .9, in: 'dissolve' },
-  { t: 30.70, dur: 0.75, id: 'plate',  who: 'plate',   size: 'close',  angle: 'eye',  az: 0,   move: 'push',      speed: 1.8 },
-  { t: 31.45, dur: 1.05, id: 'clock',  who: 'clock',   size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 1.2 },
-  { t: 32.50, dur: 1.25, id: 'bite',   who: 'boy',     size: 'close',  angle: 'low',  az: -20, move: 'orbitR',    speed: .8 },
+  { t: 29.40, dur: 1.30, id: 'bed',    who: 'bed',     size: 'full',   angle: 'high', az: 20,  move: 'craneDown', speed: .9, in: 'dissolve', cam: { p0: [3232.6, 7.0, -228.0], p1: [3232.45, 6.6, -228.25], fov: 46 } },
+  { t: 30.70, dur: 0.75, id: 'plate',  who: 'plate',   size: 'close',  angle: 'eye',  az: 0,   move: 'push',      speed: 1.8, cam: { p0: [3230.8, 6.45, -228.85], p1: [3230.78, 6.3, -229.0], l: 'plate', fov: 40 } },
+  { t: 31.45, dur: 1.05, id: 'clock',  who: 'clock',   size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 1.2, cam: { p0: [3230.6, 6.88, -230.02], p1: [3230.15, 6.88, -230.04], l: 'clock', fov: 34 } },
+  { t: 32.50, dur: 1.25, id: 'bite',   who: 'bed',     size: 'close',  angle: 'low',  az: -20, move: 'orbitR',    speed: .8, cam: { p0: [3231.4, 6.0, -228.6], p1: [3231.25, 6.0, -229.3], fov: 34 } },
   // THE NUT COPS
-  { t: 33.75, dur: 1.45, id: 'sirens', who: 'cop',     size: 'medium', angle: 'low',  az: 160, move: 'push',      speed: 1.4 },
-  { t: 35.20, dur: 1.25, id: 'kick',   who: 'door',    size: 'full',   angle: 'eye',  az: 0,   move: 'punch',     speed: 2.4 },
-  { t: 36.45, dur: 1.50, id: 'check',  who: 'cop',     size: 'medium', angle: 'low',  az: 180, move: 'craneUp',   speed: .9 },
-  { t: 37.95, dur: 1.30, id: 'shrug',  who: 'cop2',    size: 'medium', angle: 'eye',  az: 15,  move: 'pull',      speed: 1.6 },
-  { t: 39.25, dur: 2.05, id: 'dec',    who: 'cop',     size: 'close',  angle: 'eye',  az: 10,  move: 'push',      speed: .6 },
+  { t: 33.75, dur: 1.45, id: 'sirens', who: 'cop',     size: 'medium', angle: 'low',  az: 160, move: 'push',      speed: 1.4, cam: { p0: [3232.8, 6.3, -225.3], p1: [3232.4, 6.3, -225.45], fov: 44 } },
+  { t: 35.20, dur: 1.25, id: 'kick',   who: 'door',    size: 'full',   angle: 'eye',  az: 0,   move: 'punch',     speed: 2.4, cam: { p0: [3230.9, 6.0, -229.6], p1: [3230.6, 6.1, -229.1], l: 'door', fov: 48 } },
+  { t: 36.45, dur: 1.50, id: 'check',  who: 'cop',     size: 'medium', angle: 'low',  az: 180, move: 'craneUp',   speed: .9, cam: { p0: [3231.4, 6.2, -226.9], p1: [3231.3, 6.45, -227.0], l: 'clock', fov: 46 } },
+  { t: 37.95, dur: 1.30, id: 'shrug',  who: 'cop2',    size: 'medium', angle: 'eye',  az: 15,  move: 'pull',      speed: 1.6, cam: { p0: [3232.25, 6.45, -229.95], p1: [3232.1, 6.4, -229.75], fov: 48 } },
+  { t: 39.25, dur: 2.05, id: 'dec',    who: 'cop',     size: 'close',  angle: 'eye',  az: 10,  move: 'push',      speed: .6, cam: { p0: [3230.7, 6.4, -229.85], p1: [3230.6, 6.4, -229.6], fov: 36 } },
   // UNCLE RAY: cries, runs inside, slams the door
   { t: 41.30, dur: 1.45, id: 'cry',    who: 'ray',     size: 'close',  angle: 'high', az: 0,   move: 'craneDown', speed: 1.1, in: 'dissolve' },
   { t: 42.75, dur: 1.45, id: 'run',    who: 'ray',     size: 'full',   angle: 'low',  az: 150, move: 'track',     speed: 1.6 },
@@ -151,7 +152,6 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   T.root.position.x += 3000; T.root.position.y += .45; scene.updateMatrixWorld(true);
   const rcg = new THREE.Raycaster(), gmem = new Map(), DOWN = new THREE.Vector3(0, -1, 0);
   const ground = (x, z) => { if (x > 5000) return 0;
-    if (x > 3221.6 && x < 3233.2 && z > -231.2 && z < -224.8) return ROOM.y;   /* House A upstairs: his bedroom + the corridor */
     if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45;          /* House A ground floor */
     if (x > 3219.5 && x < 3222.2 && z > -232.3 && z <= -231.45) return z > -231.6 ? .45 : z > -231.85 ? .30 : .15; if (x > 3220.2 && x < 3221.8 && z > -239.7 && z <= -232.3) return .08;   /* House A porch steps + walk */
     const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
@@ -175,7 +175,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const plate = NB.cookiePlate(); scene.add(plate);
   const bite = NB.cookie(); scene.add(bite);
   const lclock = NB.ledClock(); lclock.scale.setScalar(1.3); lclock.position.set(3223.4, .45 + 2.33, -225.15); lclock.rotation.y = N; scene.add(lclock);   // living room (wall face z -225.115)
-  const homeCal = NB.wallCalendar(); homeCal.scale.setScalar(.9); homeCal.position.set(3222.55, .45 + 1.55, -225.13); homeCal.rotation.y = N; scene.add(homeCal);
+  const homeCal = NB.wallCalendar(); homeCal.scale.setScalar(.9); homeCal.position.set(3227.2, .45 + 1.5, -225.13); homeCal.rotation.y = N; scene.add(homeCal);
   const clock = NB.ledClock(); clock.scale.setScalar(1.3); clock.position.set(ROOM.x0 + .1, ROOM.y + 2.05, -230.05); clock.rotation.y = N / 2; scene.add(clock);   // bedroom: above the headboard, facing the room (+x)
   const phone = handPhone(); scene.add(phone.root);
   const lamp = new THREE.PointLight('#ffb36b', 0, 6, 1.8); lamp.position.set(3229.7, ROOM.y + 1.7, -228.9); scene.add(lamp);   // his bedside lamp (on at night)
@@ -226,11 +226,11 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   A.tasha.show(C.ent, C.bed).key(C.ent, { pose: 'plateHold', at: [3220.84, -232.05], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: 0, glide: .8 }).key(23.85, { pose: 'plateHold', ry: -.75, turn: .5 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(C.ent, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
   // BEDROOM (C.bed - C.end): on the bed in boxers, phone in hand; the cops kick the bedroom door in
   const BED = [3229.65, -230.05];
-  A.bed.show(C.bed, C.end).key(C.bed, { pose: P.bedPhone, at: BED, ry: N / 2, y: .52, dur: .01 }).key(30.5, { pose: P.bedSweat, dur: .3 }).key(32.55, { pose: 'bedBite', dur: .18 }).key(35.35, { pose: 'bedCaught', dur: .12 })
+  A.bed.show(C.bed, C.end).key(C.bed, { pose: P.bedPhone, at: BED, ry: N / 2, y: UP + .84, dur: .01 }).key(30.5, { pose: P.bedSweat, dur: .3 }).key(32.55, { pose: 'bedBite', dur: .18 }).key(35.35, { pose: 'bedCaught', dur: .12 })
     .face(C.bed, 'nervous').face(32.7, 'happy').face(35.4, 'shocked').face(39.6, 'surprised');
-  A.cop.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3229.95, -225.75], ry: N }).key(35.05, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 })
-    .key(C.room, { pose: 'lookUp', at: [3232.3, -228.35], ry: -N / 2 - .15, dur: .01 }).key(38.0, { pose: 'shrug', dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
-  A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.15, -225.45], ry: N - .3 }).key(C.room, { pose: 'lookUp', at: [3231.0, -227.95], ry: -N / 2 - .45, dur: .01 }).key(38.1, { pose: 'shrug', dur: .3 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
+  A.cop.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3229.95, -225.75], ry: N, y: UP }).key(35.05, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 })
+    .key(C.room, { pose: 'lookUp', at: [3230.4, -228.0], ry: -2.56, y: UP, dur: .01 }).key(38.0, { pose: 'shrug', ry: 2.5, dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
+  A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.15, -225.45], ry: N - .3, y: UP }).key(C.room, { pose: 'lookUp', at: [3231.3, -228.5], ry: -2.3, y: UP, dur: .01 }).key(38.1, { pose: 'shrug', ry: 2.3, dur: .3 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
   // RAY (C.end - DUR): crying on his walk, runs inside, slams the door
   A.ray.show(C.end, 44.15).key(C.end, { pose: P.cry, at: [HB.door[0] - .6, HB.door[1] - 2.6], ry: N - .15 }).face(C.end, 'crying');
   A.ray.run(42.8, [[HB.door[0] - .6, HB.door[1] - 2.6], [HB.door[0] - .1, HB.door[1] - 1.2], [HB.door[0], HB.door[1] + .9]], { step: .9, T: .28, arm: .9 });
@@ -252,7 +252,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     certs.forEach((c, i) => { const r = Math.floor(i / 6), k = i % 6, x = HB.x + .35 + k * .4, y = ground(HB.x, HB.front - .4) + 1.65 + r * .32; c.position.set(x, y, HB.front - .02); c.rotation.y = N; c.visible = (t >= C.ray && t < C.liv) || t >= C.end; });
     // the plate: Tasha's hands -> on the bed beside him (it came upstairs with him)
     if (t >= C.ent && t < C.bed) { const L = handOf(A.tasha, 'L'), R = handOf(A.tasha, 'R'); plate.position.copy(L.p).add(R.p).multiplyScalar(.5).add(new THREE.Vector3(0, .02, 0)); plate.rotation.set(0, 0, 0); plate.visible = true; }
-    else if (t >= C.bed && t < C.end) { plate.position.set(3230.75, ROOM.y + .56, -229.45); plate.rotation.set(0, 0, 0); plate.visible = true; } else plate.visible = false;
+    else if (t >= C.bed && t < C.end) { plate.position.set(3230.75, 5.72, -229.45);   /* the duvet top is 5.705 (raycast) */ plate.rotation.set(0, 0, 0); plate.visible = true; } else plate.visible = false;
     bite.visible = t > 32.55 && t < C.end; if (bite.visible) { const H = handOf(A.bed, 'L'); bite.position.copy(H.p).add(new THREE.Vector3(0, .04, 0)); bite.rotation.set(N / 2, 0, 0); }
     // the phone: in his right hand on the bed, screen glowing
     phone.root.visible = t >= C.bed && t < C.end; if (phone.root.visible) { const H = handOf(A.bed, 'R'); phone.root.position.copy(H.p); phone.root.quaternion.copy(H.q); phone.root.rotateX(-N / 2); phone.setOn(true); }
@@ -273,7 +273,12 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const bad = validate(SH); if (bad.length) console.error('SHOTS', bad.join('; '));
   const samples = new Map(); for (let t = -.3; t <= DUR + .1; t += .05) { S.update(t); props(t); for (const s of SH) if (t >= s.t - .001 && t < s.t + s.dur - .02) { const k = s.t + '@' + Math.round(t * 20); if (!samples.has(k) && (OBJ[s.who] || A[s.who].a.root.visible)) samples.set(k, subjectAt(t, s)); } }
   const subjAtCached = (t, s) => { for (let d = 0; d < 40; d++) for (const q of [t + d * .05, t - d * .05]) { const qq = Math.min(s.t + s.dur - .05, Math.max(s.t, q)), v = samples.get(s.t + '@' + Math.round(qq * 20)); if (v) return v; } return subjectAt(t, s); };
-  const planned = planShots(SH, subjAtCached); planned.forEach((p, i) => { if (SH[i].in) p.in = SH[i].in; });
+  const headOf = a => a.a.rig.parts.head.getWorldPosition(new THREE.Vector3());
+  const LOOKAT = { jar: () => jar.position.clone(), homecal: () => homeCal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]) };
+  const planned = planShots(SH, subjAtCached); planned.forEach((p, i) => { const s = SH[i]; if (s.in) p.in = s.in;
+    if (s.cam) { const c = s.cam, keys = []; for (let k = 0; k <= 6; k++) { const u = k / 6, tt = s.t + u * s.dur; S.update(Math.min(tt, s.t + s.dur - .02)); props(Math.min(tt, s.t + s.dur - .02)); scene.updateMatrixWorld(true);
+        const L = c.l ? LOOKAT[c.l]() : headOf(A[s.who]).add(new THREE.Vector3(0, -.12, 0)); keys.push({ t: tt, p: c.p0.map((v, n) => v + (c.p1[n] - v) * u), l: L.toArray(), fov: c.fov }); }
+      p.keys = keys; p.ease = s.move === 'punch' ? 'out' : 'linear'; } });
   const rig = cameraRig(planned, { drift: 1, shakes: [{ t: .34, amp: .7, dur: .35 }, { t: 35.35, amp: 1, dur: .45 }, { t: 44.2, amp: .5, dur: .3 }] });
   const cam = new THREE.PerspectiveCamera(36, w / h, .15, 400);
   const shotAt = t => SH.slice().reverse().find(q => t >= q.t) || SH[0];
@@ -287,5 +292,5 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     LOOK.sky.position.copy(cam.position); before(); return true;
   };
   update(opts.t ?? 0);
-  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, T, town: T.root, scene, clock, cam } };
+  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, T, town: T.root, scene, clock, cam, rig } };
 }
