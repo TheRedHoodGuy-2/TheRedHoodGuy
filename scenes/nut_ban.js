@@ -24,7 +24,7 @@ export const DUR = 45.6;   // subscribe outro added once Xavier records its line
 const N = Math.PI, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
 const fa = (part, hand, elbow, root = {}) => limbTo(part, root, hand, elbow);
 export const HA = { door: [3220.84, -231.39], walkZ: -233.1 };
-export const HB = { x: 3274, front: -232.4, door: [3278.6, -229.1] };   // house B front door (plans.js B: entry door at plan x 12.5)
+export const HB = { x: 3274, front: -232.4, door: [3278.33, -229.1] };   // leaf hinge measured at x 3277.8: opening 3277.85..3278.8   // house B front door (plans.js B: entry door at plan x 12.5)
 export const STORE = { x: 3443, z: -250 };
 const SW = -245.4, ROADZ = -241.6;
 const UP = 4.83 - .45;   // upstairs actors: key y on top of the ground-floor height (ground() is 2D; the bedroom sits over the living room)
@@ -154,6 +154,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const ground = (x, z) => { if (x > 5000) return 0;
     if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45;          /* House A ground floor */
     if (x > 3219.5 && x < 3222.2 && z > -232.3 && z <= -231.45) return z > -231.6 ? .45 : z > -231.85 ? .30 : .15; if (x > 3220.2 && x < 3221.8 && z > -239.7 && z <= -232.3) return .08;   /* House A porch steps + walk */
+    if (x > 3277.3 && x < 3282.2 && z > -229.35 && z < -228.5) return .45; if (x > 3277.3 && x < 3280 && z > -230.15 && z <= -229.35) return z > -229.75 ? .30 : .15; if (x > 3277.9 && x < 3279.7 && z > -237.6 && z <= -230.15) return .08;   /* house B porch + walk */
     const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
     rcg.set(new THREE.Vector3(x, 2.4, z), DOWN); rcg.far = 3.4; const hh = rcg.intersectObject(T.root, true).find(q => q.object.isMesh && q.object.visible && !q.object.isInstancedMesh && q.face && Math.abs(q.face.normal.y) > .7 && q.point.y < .62);
     const y = hh ? hh.point.y : 0; gmem.set(k, y); return y; };
@@ -221,19 +222,19 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   A.boy.show(C.liv, C.ent).key(C.liv, { pose: P.couchHi, at: COUCH, ry: N, y: .22, dur: .01 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(C.liv, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
   // ENTRY (C.ent - C.bed): Xavier opens the door, Tasha walks in with the plate
   const XA = [3219.4, -230.2], TA = [3220.6, -230.4];
-  A.boy.show(C.ent, C.bed).key(C.ent, { pose: 'relaxed', at: [3219.85, -230.65], ry: N }).key(22.0, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .5 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, at: [3219.3, -229.95], ry: -.64, glide: .15, dur: .12 })
+  A.boy.show(C.ent, C.bed).key(C.ent, { pose: 'relaxed', at: [3219.85, -230.65], ry: N }).key(22.0, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .5 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, at: [3219.42, -229.9], ry: -.64, glide: .15, dur: .12 })
     .face(C.ent, 'happy').face(24.2, 'suspicious').face(26.4, 'confused').face(28.5, 'nervous').talk(24.86, 25.9);
   A.tasha.show(C.ent, C.bed).key(C.ent, { pose: 'plateHold', at: [3220.84, -232.05], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: 0, glide: .8 }).key(23.85, { pose: 'plateHold', ry: -.75, turn: .5 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(C.ent, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
   // BEDROOM (C.bed - C.end): on the bed in boxers, phone in hand; the cops kick the bedroom door in
-  const BED = [3229.65, -230.05];
-  A.bed.show(C.bed, C.end).key(C.bed, { pose: P.bedPhone, at: BED, ry: N / 2, y: UP + .84, dur: .01 }).key(30.5, { pose: P.bedSweat, dur: .3 }).key(32.55, { pose: 'bedBite', dur: .18 }).key(35.35, { pose: 'bedCaught', dur: .12 })
+  const BED = [3230.35, -230.05];   // off the two pillows (x 3229.3..3230.1)
+  A.bed.show(C.bed, C.end).key(C.bed, { pose: P.bedPhone, at: BED, ry: N / 2, y: UP + .93, dur: .01 }).key(30.5, { pose: P.bedSweat, dur: .3 }).key(32.55, { pose: 'bedBite', dur: .18 }).key(35.35, { pose: 'bedCaught', dur: .12 })
     .face(C.bed, 'nervous').face(32.7, 'happy').face(35.4, 'shocked').face(39.6, 'surprised');
   A.cop.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3229.95, -225.75], ry: N, y: UP }).key(35.05, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 })
-    .key(C.room, { pose: 'lookUp', at: [3230.4, -228.0], ry: -2.56, y: UP, dur: .01 }).key(38.0, { pose: 'shrug', ry: 2.5, dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
-  A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.15, -225.45], ry: N - .3, y: UP }).key(C.room, { pose: 'lookUp', at: [3231.3, -228.5], ry: -2.3, y: UP, dur: .01 }).key(38.1, { pose: 'shrug', ry: 2.3, dur: .3 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
+    .key(C.room, { pose: 'lookUp', at: [3230.3, -228.5], ry: -2.56, y: UP, dur: .01 }).key(38.0, { pose: 'shrug', ry: 2.5, dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
+  A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.5, -225.3], ry: N - .3, y: UP }).key(C.room, { pose: 'lookUp', at: [3231.55, -228.8], ry: -2.3, y: UP, dur: .01 }).key(38.1, { pose: 'shrug', ry: 2.3, dur: .3 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
   // RAY (C.end - DUR): crying on his walk, runs inside, slams the door
-  A.ray.show(C.end, 44.15).key(C.end, { pose: P.cry, at: [HB.door[0] - .6, HB.door[1] - 2.6], ry: N - .15 }).face(C.end, 'crying');
-  A.ray.run(42.8, [[HB.door[0] - .6, HB.door[1] - 2.6], [HB.door[0] - .1, HB.door[1] - 1.2], [HB.door[0], HB.door[1] + .9]], { step: .9, T: .28, arm: .9 });
+  A.ray.show(C.end, cutAt('slam')).key(C.end, { pose: P.cry, at: [HB.door[0] - .95, HB.door[1] - 3.2], ry: N - .15 }).face(C.end, 'crying');
+  A.ray.run(42.8, [[HB.door[0] - .95, HB.door[1] - 3.2], [HB.door[0] - .45, HB.door[1] - 1.9], [HB.door[0], HB.door[1] - .9], [HB.door[0], HB.door[1] - .45]], { step: .9, T: .28, arm: .3 });   /* ends on the threshold at the cut: the 0.95 m door is narrower than an R6 */   // threads past the porch post (x 3278.7, z -231) into the 0.95 m door
 
   // ---------- per-frame props ----------
   const handOf = (a, side) => { const p = a.a.rig.parts['arm' + side]; p.updateMatrixWorld(true); const q = p.getWorldQuaternion(new THREE.Quaternion()), pos = new THREE.Vector3(0, -.75, 0).applyMatrix4(p.matrixWorld); return { p: pos, q }; };
@@ -261,8 +262,8 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     const late = t > 36.3; clock.userData.setTime(late ? 12 : 11, late ? 0 : t < 31.5 ? 58 : 59, t * 1.3, late ? 'DEC 1' : 'NOV 30', late ? 'AM' : 'PM');
     // doors: front door opened for Tasha; the bedroom door kicked in at 35.35; Ray's door open as he runs in, slammed at 44.2
     door.set(t < 21.75 ? 0 : t < C.bed ? 1.6 * sm((t - 21.75) / .6) : 0);
-    bdoor.set(t < 35.35 ? 0 : 1.85 * (1 - (1 - cl((t - 35.35) / .22)) ** 2));
-    rdoor.set(t < 43.0 ? 0 : t < 44.2 ? 1.4 * sm((t - 43.0) / .3) : 1.4 * (1 - cl((t - 44.2) / .14)));
+    bdoor.set(t < 35.35 ? 0 : -1.85 * (1 - (1 - cl((t - 35.35) / .22)) ** 2));   // into the bedroom
+    rdoor.set(t < 43.0 ? 0 : t < 44.2 ? -1.4 * sm((t - 43.0) / .3) : -1.4 * (1 - cl((t - 44.2) / .14)));   // - swings this leaf INTO the house
   };
 
   // ---------- camera ----------
