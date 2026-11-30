@@ -317,3 +317,5 @@ sont go rendering for another hour ro , on a precheck vid
 (01:26) Let me see the low qual renders for both bro, I believe in you
 
 - **2026-11-30 02:57** (2026-11-30_two-videos.md): (02:57) i forgot to give yyou the audio omfg!!!!
+
+- **2026-11-30 03:28** (2026-11-30_nut-ban.md): [voice take uploaded: 5a5dde3d-E-girl-...-I-thought-you-m.wav, 40.8 s, "In this town, nuts are banned in November..."] lets work on this new video
