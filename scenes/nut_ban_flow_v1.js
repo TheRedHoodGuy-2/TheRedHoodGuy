@@ -125,7 +125,7 @@ export const STOPS = [
 ];
 
 // cut times (place changes) for the gates (popcheck, clipscan)
-export const SHOTS = flowShots(STOPS, { start: 0, end: DUR }).map(s => ({ t: s.t, id: s.place }));
+export const SHOTS_FLOW = flowShots(STOPS, { start: 0, end: DUR }).map(s => ({ t: s.t, id: s.place }));
 
 export async function build({ scene, W: w, H: h, opts = {} }) {
   // ---------- sets (existing: town + House A + lot B + corner store) ----------
