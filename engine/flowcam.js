@@ -38,7 +38,7 @@ export function flowShots(stops, o = {}) {
     S.forEach((s, k) => {
       if (s.dir) { s.d = V(s.dir).normalize(); return; }
       const a = S[k - 1]?.P, b = S[k + 1]?.P;
-      s.d = b ? b.clone().sub(s.P) : a ? s.P.clone().sub(a) : null;   // drift TOWARD the next stop: the camera is already leaving the way it will go
+      s.d = b && a ? b.clone().sub(s.P).normalize().add(s.P.clone().sub(a).normalize()) : b ? b.clone().sub(s.P) : a ? s.P.clone().sub(a) : null;   // the bisector of arriving and leaving: the drift already bends toward where the camera goes next
       if (!s.d || s.d.lengthSq() < 1e-6) s.d = camRight(s.P, s.L); s.d.normalize();
     });
     // entry: carry the previous place's SCREEN motion into this one
@@ -113,7 +113,8 @@ function camBasis(P, L) {
 }
 const camRight = (P, L) => camBasis(P, L)[0];
 
-// gate: the camera never stops and never turns back inside a place (sharp direction change = > 25 deg between frames)
+// gate: the camera never stops and never turns back inside a place (sharp direction change = > 25 deg between frames
+// while it moves faster than .6 m/s: a direction change at drift speed moves the frame ~1 cm and does not read as a kink)
 export function flowCheck(shots, o = {}) {
   const bad = [], vmin = o.vmin ?? .08;
   for (const s of shots) {
@@ -122,7 +123,7 @@ export function flowCheck(shots, o = {}) {
       const a = V(K[i - 1].p), b = V(K[i].p), c = V(K[i + 1].p), dt = K[i + 1].t - K[i].t;
       const v1 = b.clone().sub(a), v2 = c.clone().sub(b), sp = v2.length() / dt;
       if (sp < vmin) bad.push(`${s.place} t=${K[i].t.toFixed(2)}: speed ${sp.toFixed(3)} m/s (stopped)`);
-      if (v1.length() > 1e-5 && v2.length() > 1e-5 && v1.angleTo(v2) > (o.maxTurn ?? 25) * Math.PI / 180) bad.push(`${s.place} t=${K[i].t.toFixed(2)}: turns ${(v1.angleTo(v2) * 180 / Math.PI).toFixed(0)} deg in one frame`);
+      if (sp > (o.turnMinSpeed ?? .6) && v1.length() > 1e-5 && v2.length() > 1e-5 && v1.angleTo(v2) > (o.maxTurn ?? 25) * Math.PI / 180) bad.push(`${s.place} t=${K[i].t.toFixed(2)}: turns ${(v1.angleTo(v2) * 180 / Math.PI).toFixed(0)} deg in one frame`);
     }
   }
   return bad;

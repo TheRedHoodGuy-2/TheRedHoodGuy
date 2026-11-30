@@ -90,23 +90,23 @@ export const STOPS = [
   // UNCLE RAY (lot B front)
   { place: 'ray', id: 'proud',  t0: 12.0, t1: 14.7, p: [3275.9, 1.55, -238.6], l: [3274.2, 1.75, -233.2], fov: 34, who: 'ray' },
   { place: 'ray', id: 'refuse', t0: 15.05, t1: 15.85, p: [3273.4, 1.5, -237.8], l: [3273.9, 1.35, -234.4], fov: 38, who: 'ray' },
-  { place: 'ray', id: 'slash',  t0: 16.15, t1: 17.4, p: [3270.5, 1.72, -237.2], l: [3270.8, 1.62, -235.3], fov: 34, who: 'boy' },
+  { place: 'ray', id: 'slash',  t0: 16.15, t1: 17.4, p: [3270.5, 1.85, -238.1], l: [3270.8, 1.85, -235.3], fov: 40, who: 'boy' },
   // LIVING ROOM (couch on the back wall, camera on the TV side looking north)
-  { place: 'living', id: 'hi',    t0: 17.85, t1: 21.55, p: [3224.3, 1.45, -230.3], l: [3224.7, 1.45, -225.6], fov: 40, who: 'boy' },
+  { place: 'living', id: 'hi',    t0: 17.85, t1: 21.55, p: [3224.25, 2.0, -229.4], l: [3223.8, 2.05, -225.95], fov: 38, who: 'boy' },
   // ENTRY (door on the south wall, stairs on the west)
-  { place: 'entry', id: 'door',   t0: 21.75, t1: 23.95, p: [3221.1, 1.7, -227.2], l: [3220.7, 1.4, -231.0], fov: 46, who: 'tasha' },
-  { place: 'entry', id: 'point',  t0: 24.2, t1: 25.95, p: [3221.1, 1.62, -228.3], l: [3219.8, 1.5, -230.0], fov: 34, who: 'boy' },
-  { place: 'entry2', id: 'line',   t0: 26.15, t1: 28.4, p: [3219.85, 1.62, -228.45], l: [3221.0, 1.5, -230.15], fov: 32, who: 'tasha' },
-  { place: 'entry2', id: 'whip',   t0: 28.6, t1: 29.3, p: [3218.95, 1.58, -228.95], l: [3219.85, 1.55, -229.95], fov: 26, who: 'boy', slow: .15 },
+  { place: 'entry', id: 'door',   t0: 21.75, t1: 23.95, p: [3221.3, 2.15, -227.0], l: [3220.85, 1.95, -231.0], fov: 44, who: 'tasha' },
+  { place: 'entry', id: 'point',  t0: 24.2, t1: 25.95, p: [3220.8, 2.05, -228.2], l: [3219.85, 2.0, -230.2], fov: 36, who: 'boy' },
+  { place: 'entry', id: 'line',   t0: 26.15, t1: 28.4, p: [3220.1, 2.1, -228.55], l: [3220.95, 2.0, -230.4], fov: 36, who: 'tasha' },
+  { place: 'entry', id: 'whip',   t0: 28.6, t1: 29.3, p: [3219.55, 2.05, -228.8], l: [3219.85, 2.0, -230.2], fov: 38, who: 'boy', slow: .15 },
   // LIVING: the struggle, the clock, the bite
-  { place: 'living2', id: 'sweat', t0: 29.55, t1: 31.05, p: [3224.0, 1.25, -229.6], l: [3224.6, 1.05, -226.0], fov: 38, who: 'boy' },
-  { place: 'living2', id: 'clock', t0: 31.3, t1: 32.3, p: [3223.6, 2.0, -226.9], l: [3223.4, 2.12, -224.9], fov: 30, who: 'clock', dir: [0, .15, 1] },
-  { place: 'living3', id: 'bite',  t0: 32.55, t1: 33.6, p: [3223.0, 1.3, -228.9], l: [3224.6, 1.25, -225.7], fov: 32, who: 'boy' },
+  { place: 'living2', id: 'sweat', t0: 29.55, t1: 31.05, p: [3224.5, 2.1, -228.9], l: [3223.8, 2.15, -225.95], fov: 34, who: 'boy' },
+  { place: 'living2', id: 'clock', t0: 31.3, t1: 32.3, p: [3223.4, 2.8, -226.9], l: [3223.4, 2.78, -225.1], fov: 30, who: 'clock', dir: [0, .15, 1] },
+  { place: 'living3', id: 'bite',  t0: 32.55, t1: 33.6, p: [3224.9, 2.05, -228.6], l: [3223.8, 2.15, -225.95], fov: 32, who: 'boy' },
   // ENTRY: the kick
-  { place: 'kick', id: 'kick',  t0: 33.95, t1: 36.35, p: [3220.6, 1.45, -226.9], l: [3220.8, 1.25, -231.2], fov: 46, who: 'cop' },
+  { place: 'kick', id: 'kick',  t0: 33.95, t1: 36.35, p: [3220.6, 1.9, -226.9], l: [3220.8, 1.7, -231.2], fov: 46, who: 'cop' },
   // LIVING: the clock check + the shrug
-  { place: 'cops', id: 'check', t0: 36.6, t1: 37.8, p: [3225.6, 1.1, -230.0], l: [3223.8, 1.9, -225.4], fov: 42, who: 'cop' },
-  { place: 'cops', id: 'shrug', t0: 38.0, t1: 41.15, p: [3222.6, 1.55, -230.2], l: [3223.8, 1.4, -227.6], fov: 40, who: 'cop' },
+  { place: 'cops', id: 'check', t0: 36.6, t1: 37.8, p: [3225.0, 1.6, -230.1], l: [3225.0, 2.3, -226.3], fov: 50, who: 'cop' },
+  { place: 'cops', id: 'shrug', t0: 38.0, t1: 41.15, p: [3224.2, 1.95, -230.25], l: [3226.3, 1.85, -228.5], fov: 40, who: 'cop' },
   // UNCLE RAY again: cries, runs in, slams the door
   { place: 'ray2', id: 'cry',  t0: 41.4, t1: 45.6, p: [3271.2, 1.5, -239.2], l: [3273.2, 1.35, -233.6], fov: 38, who: 'ray' },
 ];
@@ -129,7 +129,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const cal = NB.wallCalendar(); cal.scale.setScalar(2.3); scene.add(cal);   // the street calendar: a big poster on an easel board
   const easel = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.62, .05), new THREE.MeshStandardMaterial({ color: '#2c2c30', roughness: .6 })); scene.add(easel);
   const leg1 = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.4, .05), new THREE.MeshStandardMaterial({ color: '#2c2c30' })), leg2 = leg1.clone(); scene.add(leg1, leg2);
-  const sqs = []; for (const [id, s] of [[91632675030649, .55], [128520843793441, 1.0], [91632675030649, .48]]) { const m = await loadRbx(id, { scale: s }); scene.add(m); sqs.push(m); }
+  const sqs = []; for (const [id, s] of [[91632675030649, 1.1], [128520843793441, 2.2], [91632675030649, .95]]) { const m = await loadRbx(id, { scale: s }); scene.add(m); sqs.push(m); }
   const boards = [0, 1, 2].map(() => { const b = NB.board(1.7); scene.add(b); return b; });
   const ham = NB.hammer(); scene.add(ham);
   const certs = []; for (let i = 0; i < 12; i++) { const c = NB.certificate(2014 + i); scene.add(c); certs.push(c); }
@@ -159,29 +159,29 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   A.dizzy1.show(0, 11.75).key(0, { pose: P.dizzy(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
   A.dizzy2.show(0, 11.75).key(0, { pose: P.dizzy(1.7), at: [3449.95, SW - .25], ry: -.3 }).face(0, 'dizzy');
   // UNCLE RAY (11.75 - 17.6)
-  A.ray.show(11.75, 17.6).key(11.75, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: 0 }).key(14.9, { pose: 'shake', dur: .35 }).face(11.75, 'proud').face(15.7, 'sad');
-  A.neigh.show(11.75, 17.6).key(11.75, { pose: 'relaxed', at: [HB.x + .55, HB.front - 2.4], ry: -N / 2 - .5 }).key(15.25, { pose: 'backOff', dur: .3 }).face(11.75, 'neutral').face(15.3, 'disgusted');
+  A.ray.show(11.75, 17.6).key(11.75, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: N }).key(14.9, { pose: 'shake', ry: N / 2 + .6, dur: .35 }).face(11.75, 'proud').face(15.7, 'sad');
+  A.neigh.show(11.75, 17.6).key(11.75, { pose: 'relaxed', at: [HB.x + .65, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(11.75, 'neutral').face(15.3, 'disgusted');
   // Xavier warns US: leans in from screen right in front of the house, slashes at the lens
   A.boy.show(15.9, 17.6).key(15.9, { pose: 'relaxed', at: [3270.1, -235.1], ry: N + .25 }).key(16.05, { pose: 'relaxed', at: [3270.75, -235.25], ry: N + .1, glide: .25 }).key(SL0, { pose: P.slash, dur: .15 }).face(15.9, 'suspicious');
   // LIVING (17.6 - 21.65): on the couch, "Hi, I'm Xavier", "day 29", "been strong"
-  const COUCH = [3224.7, -225.55];
-  A.boy.show(17.6, 21.65).key(17.6, { pose: P.couchHi, at: COUCH, ry: N, y: .45 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(17.6, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
+  const COUCH = [3223.8, -225.95];   // the sofa's left seat (sofa x 3223.2..3226.1; the arc lamp hangs over the right half)
+  A.boy.show(17.6, 21.65).key(17.6, { pose: P.couchHi, at: COUCH, ry: N, y: .22 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(17.6, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
   // ENTRY (21.65 - 29.35): Xavier opens the door, Tasha walks in with the plate
-  const XA = [3219.85, -230.0], TA = [3221.0, -230.1];
-  A.boy.show(21.65, 29.35).key(21.65, { pose: 'relaxed', at: [3220.45, -230.55], ry: N, y: .45 }).key(22.7, { pose: 'relaxed', at: XA, ry: N / 2, glide: .7 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, ry: -N / 4, dur: .12 })
+  const XA = [3219.85, -230.2], TA = [3220.95, -230.4];   // facing each other along x, both cheated toward the hall (north) camera   // facing each other along z (the plant stand sits at x 3221.4, z -230.3)
+  A.boy.show(21.65, 29.35).key(21.65, { pose: 'relaxed', at: [3220.45, -230.55], ry: N }).key(22.7, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .7 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, ry: -.64, dur: .12 })
     .face(21.65, 'happy').face(24.2, 'suspicious').face(26.4, 'confused').face(28.5, 'nervous').talk(24.86, 25.9);
-  A.tasha.show(21.65, 29.35).key(21.65, { pose: 'plateHold', at: [3220.7, -232.25], ry: 0, y: .45 }).key(22.35, { pose: 'plateHold', at: TA, ry: -N / 2, glide: .8 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(21.65, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
+  A.tasha.show(21.65, 29.35).key(21.65, { pose: 'plateHold', at: [3220.7, -232.25], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: -N / 2 + .5, glide: .8 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(21.65, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
   // LIVING (29.35 - 33.75): couch struggle, the clock, the bite
-  A.boy.show(29.35, 33.75).key(29.35, { pose: P.couchGrip, at: COUCH, ry: N, y: .45 }).key(32.6, { pose: 'couchBite', dur: .18 }).face(29.35, 'nervous').face(32.7, 'happy');
+  A.boy.show(29.35, 33.75).key(29.35, { pose: P.couchGrip, at: COUCH, ry: N, y: .22 }).key(32.6, { pose: 'couchBite', dur: .18 }).face(29.35, 'nervous').face(32.7, 'happy');
   // KICK (33.75 - 36.5): the cop kicks the front door in from outside
-  A.cop.show(33.75, 36.5).key(33.75, { pose: 'relaxed', at: [3220.65, -232.55], ry: 0, y: .45 }).key(35.1, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 }).key(35.85, { pose: 'relaxed', at: [3220.6, -230.4], ry: 0, glide: .5 }).face(33.75, 'angry');
-  A.cop2.show(33.75, 36.5).key(33.75, { pose: 'relaxed', at: [3221.4, -233.2], ry: -.2, y: .45 }).face(33.75, 'determined');
+  A.cop.show(33.75, 36.5).key(33.75, { pose: 'relaxed', at: [3220.65, -232.55], ry: 0 }).key(35.1, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 }).key(35.85, { pose: 'relaxed', at: [3220.6, -230.4], ry: 0, glide: .5 }).face(33.75, 'angry');
+  A.cop2.show(33.75, 36.5).key(33.75, { pose: 'relaxed', at: [3221.4, -233.2], ry: -.2 }).face(33.75, 'determined');
   // COPS (36.5 - 41.3): in the living room, the clock above the couch, the shrug
-  A.boy.show(36.5, 41.3).key(36.5, { pose: 'couchCaught', at: COUCH, ry: N, y: .45 }).face(36.5, 'nervous').face(39.6, 'surprised');
-  A.cop.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3223.3, -227.4], ry: .2, y: .45 }).key(38.1, { pose: 'shrug', dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
-  A.cop2.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3222.4, -228.2], ry: .5, y: .45 }).key(38.2, { pose: 'shrug', dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
+  A.boy.show(36.5, 41.3).key(36.5, { pose: 'couchCaught', at: COUCH, ry: N, y: .22 }).face(36.5, 'nervous').face(39.6, 'surprised');
+  A.cop.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3226.9, -228.0], ry: -.9 }).key(38.1, { pose: 'shrug', ry: -2.0, dur: .3 }).key(39.0, { pose: 'relaxed', ry: -2.0, dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
+  A.cop2.show(36.5, 41.3).key(36.5, { pose: 'lookUp', at: [3226.65, -229.3], ry: -.75 }).key(38.2, { pose: 'shrug', ry: -2.1, dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
   // RAY (41.3 - end): crying on his walk, runs inside, the door slams
-  A.ray.show(41.3, DUR + 1).key(41.3, { pose: P.cry, at: [HB.x - .9, HB.front - 2.2], ry: .15 }).face(41.3, 'crying');
+  A.ray.show(41.3, DUR + 1).key(41.3, { pose: P.cry, at: [HB.x - .9, HB.front - 2.2], ry: N - .15 }).face(41.3, 'crying');
   A.ray.run(42.75, [[HB.x - .9, HB.front - 2.2], [HB.x - 1.4, HB.front - 1.0], [HB.x - 1.55, HB.front + .6]], { step: .9, T: .28, arm: .9 });
 
   // ---------- per-frame props ----------
@@ -207,10 +207,10 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     certs.forEach((c, i) => { const r = Math.floor(i / 6), k = i % 6, x = HB.x + .35 + k * .4, y = ground(HB.x, HB.front - .4) + 1.65 + r * .32; c.position.set(x, y, HB.front - .02); c.rotation.y = N; c.visible = (t > 11.7 && t < 17.7) || t > 41.2; });
     // the plate: Tasha's hands, then the coffee table in front of the couch; the bitten cookie in his hand from 32.55
     if (t > 21.6 && t < 29.4) { const L = handOf(A.tasha, 'L'), R = handOf(A.tasha, 'R'); plate.position.copy(L.p).add(R.p).multiplyScalar(.5).add(new THREE.Vector3(0, .02, 0)); plate.rotation.set(0, 0, 0); plate.visible = true; }
-    else if (t > 29.3) { plate.position.set(COUCH[0], .45 + .44, COUCH[1] - 1.45); plate.visible = true; } else plate.visible = false;
+    else if (t > 29.3) { plate.position.set(3224.3, 1.01, -227.15); plate.visible = true; } else plate.visible = false;   // on the coffee table (top 1.00)
     bite.visible = t > 32.55 && t < 41.4; if (bite.visible) { const H = handOf(A.boy, 'R'); bite.position.copy(H.p).add(new THREE.Vector3(0, .04, 0)); bite.rotation.set(N / 2, 0, 0); }
     // the clock + calendar above the couch: 29 -> 30, 11:58 -> 11:59 (31.4) -> 12:00 DEC 1 (36.3)
-    clock.position.set(3223.4, .45 + 1.72, -224.86); homeCal.position.set(3226.15, .45 + 1.55, -224.87);
+    clock.position.set(3223.4, .45 + 2.33, -225.12); homeCal.position.set(3222.55, .45 + 1.55, -225.07);   // wall face at z -225.045 (raycast) homeCal.scale.setScalar(.9);
     const late = t > 36.3; clock.userData.setTime(late ? 12 : 11, late ? 0 : t < 31.4 ? 58 : 59, t * 1.3, late ? 'DEC 1' : 'NOV 30', late ? 'AM' : 'PM');
     homeCal.userData.setDay(t < 29 ? 29 : 30, 'NOVEMBER');
     // the front door: Xavier opens it at 21.75; shut again later; kicked in at 35.35
@@ -232,9 +232,9 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     const o = globalThis.VIEW || opts;
     if (o.camP) { cam.position.set(...o.camP); cam.lookAt(...o.camL); cam.fov = o.fov || 36; cam.updateProjectionMatrix(); }
     else rig.apply(cam, t);
-    post.exposure = ['living', 'entry', 'entry2', 'living2', 'living3', 'kick', 'cops'].includes(stopAt(t).place) ? 1.3 : 1.36;
+    post.exposure = ['living', 'entry', 'living2', 'living3', 'kick', 'cops'].includes(stopAt(t).place) ? 1.3 : 1.36;
     LOOK.sky.position.copy(cam.position); before(); return true;
   };
   update(opts.t ?? 0);
-  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, shots } };
+  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, shots, town: T.root, scene, clock, homeCal, cam } };
 }
