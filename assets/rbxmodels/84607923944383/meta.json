@@ -1,0 +1,13 @@
+{
+ "id": 84607923944383,
+ "name": "Squirrel",
+ "size_m": [
+  0.32,
+  0.53,
+  0.644
+ ],
+ "char": true,
+ "textured_parts": 1,
+ "plain_groups": 0,
+ "warnings": []
+}
