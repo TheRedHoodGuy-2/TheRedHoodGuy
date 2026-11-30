@@ -12,6 +12,7 @@ import { dayLook, paintSky } from '../engine/look.js';
 import { hingeDoor } from '../engine/sets/clapset.js';
 import { cornerStoreFront } from '../engine/sets/lucky_me_set.js';
 import { handPhone } from '../engine/sets/town_board_set.js';
+import { furify } from '../engine/fur.js';
 import { loadRbx } from '../engine/rbxmodel.js';
 import { limbTo } from '../engine/r6pose.js';
 import { flapTrack } from '../engine/lipsync.js';
@@ -183,7 +184,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const cal = NB.wallCalendar(); cal.scale.setScalar(2.3); scene.add(cal);
   const easel = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.62, .05), new THREE.MeshStandardMaterial({ color: '#2c2c30', roughness: .6 })); scene.add(easel);
   const leg1 = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.4, .05), new THREE.MeshStandardMaterial({ color: '#2c2c30' })), leg2 = leg1.clone(); scene.add(leg1, leg2);
-  const sqs = []; for (const s of [.95, 1.1, .85]) { const m = await loadRbx(84607923944383, { scale: s }); const g = new THREE.Group(); g.add(m); scene.add(g); sqs.push(g); }   // red squirrel (Xavier 07:21: the old one was ass)
+  const sqs = []; for (const s of [.95, 1.1, .85]) { const m = furify(await loadRbx(84607923944383, { scale: s }), { len: .024 * s }); const g = new THREE.Group(); g.add(m); scene.add(g); sqs.push(g); }   // red squirrel (Xavier 07:21: the old one was ass)
   const boards = [0, 1, 2].map(() => { const b = NB.board(2.3, .36, .09); scene.add(b); return b; });
   const ham = NB.hammer(); scene.add(ham);
   const certs = []; for (let i = 0; i < 12; i++) { const c = NB.certificate(2014 + i); scene.add(c); certs.push(c); }
