@@ -225,3 +225,5 @@ next time dont make scripts that would be hard to animate, lms the new sscript n
 - **2026-11-30 13:40** (2026-11-30_nut-ban.md): (12:13) The squirrel looks like something white that someone poured brown paint on and failed to paint well. Fix it: proper full fur/hair particles, not scanty, or a better texture plus the fur. Show me a picture when done, I approve, then the final render with the fur included. (13:40) continue.
 
 - **2026-11-30 13:40** (2026-11-30_nut-ban.md): (13:40) continue / beady black eye where
+
+- **2026-11-30 14:03** (2026-11-30_nut-ban.md): I don't know. I cannot verify the eyes are there. It's not really clear, and it seems like it's just white dots, and the eyes are buried behind four. I'm not really sure. Can you help me verify and make sure the eyes are black and beady and where they are supposed to be, and not obstructed by fur and glossy?
