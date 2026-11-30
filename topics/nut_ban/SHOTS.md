@@ -2,7 +2,7 @@
 Take1 45.3 s + subscribe ~2.3 s. Camera: ONE continuous path through a world where the shots are laid out; it heads toward wherever the next shot is
 (left / right / up / down), never stops, never reverses inside a move (Xavier 04:09, NOT 'always screen-right').
 Speed graph: ~0.3 m/s drift while it frames a beat, ramps (eased) to 3-6 m/s between beats, never 0.
-Place changes too far to travel: our normal dissolve / cut,; the new place is entered already moving right at the same speed, or a
+Place changes too far to travel: our normal dissolve / cut; the new place is entered already moving the same way at the same speed, or a
 foreground wipe (pole / wall edge sliding left) hides the join. Never a direction change.
 
 | t (s) | line | on screen |
