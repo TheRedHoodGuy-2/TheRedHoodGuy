@@ -26,7 +26,9 @@ foreground wipe (pole / wall edge sliding left) hides the join. Never a directio
 | 39.3-44.6 | Ray cried, ran inside, locked doors | camera exits the window, across the street: Ray sobbing, runs in, lock click |
 | 44.6-47 | subscribe | Uncle Ray selfie POV on his porch (library/subscribe_prompts.json current) |
 
+LOCATIONS (existing sets, Xavier 04:22 'we have the set'): Xavier's house = town House A (living room, front door HA.door, LP.digitalClock -> 11:59 / 12:00);
+Uncle Ray = lot B (HB, neighbour across the walk); nut shop = lucky_me cornerStoreFront (STORE 3443,-250) + boards; streets = town.
 Cast: boy = Xavier, uncle (m034) = Uncle Ray, clapcop + 1 new cop, NEW Tasha (bank f, PRETTY + appealing: Xavier 04:16), bank men, mrs_pam car. All 18+.
-New to build/fetch: camera path rig (new system), squirrels (Creator Store), nut shop + boards, peanut jar, cookies plate,
+New props only: squirrels (Creator Store), window boards, peanut jar, cookies plate,
 wall clock, calendar, certificates. SFX: bruh + vine_boom (have), sirens + door kick (catalog).
 Comment bait: "peanuts are legumes", what's up with Uncle Ray, "technically December" loophole.
