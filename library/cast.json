@@ -66,8 +66,9 @@
   "shirt": 101620698895900,
   "pants": 3651862159,
   "name": "Uncle Ray (the boy's uncle)",
-  "note": "Xavier 2026-11-30 07:21: Uncle Ray is an UGLY OLD MAN in ugly clothes (not a cool young guy), the same uncle in every story. m077 (grey hair, glasses) + the brown/blue striped polo with the tie + grey plaid slacks. Was m034 before.",
-  "shirtTex": null
+  "note": "Xavier 2026-11-30 07:21: Uncle Ray is an UGLY OLD MAN in ugly clothes (not a cool young guy), the same uncle in every story. m077 (grey hair, glasses) + the brown/blue striped polo with the tie + grey plaid slacks. Was m034 before. Face = ai:05 (the kit:toon face has no crying cell: he smiled while crying).",
+  "shirtTex": null,
+  "faceSet": "ai:05_intimidating"
  },
  "aunt_linda": {
   "base": "m034",
