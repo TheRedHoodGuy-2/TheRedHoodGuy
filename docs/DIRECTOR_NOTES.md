@@ -550,3 +550,8 @@ defend every pixel of it, it does not get sent.
 - Off-focus sounds (the crier) stay dimmed/muffled until the camera brings them into focus.
 - BALANCE: voice, music, SFX must never clash. Music was too quiet at -17 dB: now -10 dB pre-duck (~12 dB under speech),
   SFX levelled per cue and sidechain-tucked under spoken words, whole mix -14 LUFS, true peak <= -1.5 dB. Tool: tools/sfxmix2.py.
+
+
+## 2026-11-30 03:35 (nut ban video)
+- The boy is 18; all cast members are 18+ (Xavier). Adult-sus scripts never put a kid character on screen.
+- Nut ban: cookies become PEANUT BUTTER cookies so the literal reading holds (Xavier re-records the take).

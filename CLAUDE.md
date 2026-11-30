@@ -81,7 +81,7 @@ every message of his and every reply -> session log.
   an original when none is found. Title = the rule in ~5 words + one emoji.
 - Line 1 = the rule, voice from 0.0 s, done by 3 s. "You see," in sentence 2-3. 3-5 life-with-the-rule gags by ~20%.
   "But I ..." by ~30%. Plant shown early. Crisis by ~35-40% with a clock. Narrator is the red-hoodie boy, first person,
-  past tense, a kid's plain words, sentences ~6 words, none over 20, 2 named characters, 3-4 tagged spoken lines.
+  past tense, plain simple words, sentences ~6 words, none over 20, 2 named characters, 3-4 tagged spoken lines.
 - Length: never past 95 s. Most scripts BUILD to a cliffhanger that is never resolved, and the cliffhanger is SHOWN,
   NOT SAID (cut the last line; we watch it happen; cut mid-action).
 - Every sentence must be ONE drawable picture. The 7-YEAR-OLD CHECK on every few-second block: would a 7-year-old
@@ -127,6 +127,7 @@ every message of his and every reply -> session log.
 - THE BOY'S HOODIE = catalog 91631221833009 "Black Hoodie", tinted RED (Xavier 2026-11-19 15:43), with its own
   sleeves. Not 11419556095. Mains wear 3D clothing that FITS: torso piece on the torso, sleeves exactly on the arm
   blocks, nothing swallowing the hands, no hem strip on raised arms. Check from 4 sides before use.
+- AGES (Xavier 2026-11-30 03:35): the boy is 18 and EVERY cast member is 18+. No kid characters in any adult-sus video.
 - Child (~10 y) and mid versions of the male / female bases are still to build (shorter legs + torso, textures fit).
 - Bank characters: men get men's hair and clothes; outfits match the archetype; max one loud piece; recolour repeated
   garments; look at every character one by one at full size before any sheet.
