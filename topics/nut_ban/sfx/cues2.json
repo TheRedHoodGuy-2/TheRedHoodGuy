@@ -1,0 +1,391 @@
+[
+ {
+  "t": 0.18,
+  "f": "hand_woosh.mp3",
+  "vol": 0.9,
+  "pan": -0.1,
+  "name": "cop hand whips the jar down"
+ },
+ {
+  "t": 0.4,
+  "f": "roblox-woah.mp3",
+  "vol": 0.95,
+  "pan": 0.15,
+  "noduck": true,
+  "name": "jarman shocked (unrealistic per X)"
+ },
+ {
+  "t": 0.55,
+  "f": "mk_2834.mp3",
+  "vol": 0.75,
+  "lp": 3500,
+  "len": 1.1,
+  "name": "nuts scatter on pavement (ice-drop lp)"
+ },
+ {
+  "t": 0.88,
+  "f": "body_thud.wav",
+  "vol": 0.85,
+  "name": "jar hits the floor"
+ },
+ {
+  "t": 1.1,
+  "f": "mk_1799.mp3",
+  "vol": 0.45,
+  "len": 0.3,
+  "name": "jar bounce 1"
+ },
+ {
+  "t": 1.26,
+  "f": "mk_1799.mp3",
+  "vol": 0.3,
+  "len": 0.25,
+  "name": "jar bounce 2"
+ },
+ {
+  "t": 1.02,
+  "f": "no_meme.mp3",
+  "vol": 1.0,
+  "pan": -0.1,
+  "noduck": true,
+  "name": "cop nope (hand wag)"
+ },
+ {
+  "t": 2.62,
+  "f": "mk_2364.mp3",
+  "vol": 0.8,
+  "name": "calendar card pops in"
+ },
+ {
+  "t": 2.8,
+  "f": "syn_dings30.wav",
+  "vol": 0.85,
+  "keeplead": true,
+  "name": "30 days ding in, rising"
+ },
+ {
+  "t": 3.9,
+  "f": "syn_xstamps30.wav",
+  "vol": 0.9,
+  "keeplead": true,
+  "name": "30 red X stamps"
+ },
+ {
+  "t": 4.0,
+  "f": "mk_744.mp3",
+  "vol": 0.8,
+  "noduck": true,
+  "name": "sad trombone under the X-out (swappable)"
+ },
+ {
+  "t": 6.4,
+  "f": "mk_37.mp3",
+  "vol": 0.8,
+  "len": 1.75,
+  "pan": 0.15,
+  "name": "squirrels scuttle out of town"
+ },
+ {
+  "t": 8.32,
+  "f": "mk_197.mp3",
+  "vol": 1.0,
+  "len": 0.3,
+  "fout": 0.06,
+  "pan": 0.1,
+  "name": "board bang 1"
+ },
+ {
+  "t": 8.82,
+  "f": "mk_197.mp3",
+  "vol": 1.0,
+  "len": 0.3,
+  "fout": 0.06,
+  "pan": 0.1,
+  "name": "board bang 2"
+ },
+ {
+  "t": 9.32,
+  "f": "mk_197.mp3",
+  "vol": 1.0,
+  "len": 0.3,
+  "fout": 0.06,
+  "pan": 0.1,
+  "name": "board bang 3"
+ },
+ {
+  "t": 9.65,
+  "f": "dizzy_birds.mp3",
+  "vol": 0.85,
+  "len": 2.05,
+  "name": "dizzy birds (both dizzy men)"
+ },
+ {
+  "t": 10.62,
+  "f": "vyond_low.wav",
+  "vol": 0.8,
+  "keeplead": true,
+  "name": "dizzy 2 spiral (vyond first part, pitched down)"
+ },
+ {
+  "t": 11.7,
+  "f": "mk_1489.mp3",
+  "vol": 0.75,
+  "fin": 0.04,
+  "len": 0.9,
+  "name": "camera whoosh into Uncle Ray"
+ },
+ {
+  "t": 13.35,
+  "f": "roblox_hi.mp3",
+  "vol": 1.0,
+  "noduck": true,
+  "name": "roblox hi on the cut to Rays other view"
+ },
+ {
+  "t": 14.5,
+  "f": "mk_2746.mp3",
+  "vol": 0.5,
+  "len": 2.2,
+  "lp": 1200,
+  "fout": 0.5,
+  "name": "ominous low under Nobody shakes (X may remove)"
+ },
+ {
+  "t": 14.68,
+  "f": "cupcakke_ugh.mp3",
+  "vol": 1.0,
+  "pan": 0.1,
+  "noduck": true,
+  "name": "neighbour starts the rejection"
+ },
+ {
+  "t": 18.55,
+  "f": "mk_2364.mp3",
+  "vol": 0.8,
+  "name": "DAY counter pops in"
+ },
+ {
+  "t": 18.58,
+  "f": "syn_ticker.wav",
+  "vol": 0.8,
+  "keeplead": true,
+  "name": "counter rolls 1-29, ticker with tone"
+ },
+ {
+  "t": 19.11,
+  "f": "syn_landing.wav",
+  "vol": 0.8,
+  "keeplead": true,
+  "name": "DAY 29 lands, ring burst"
+ },
+ {
+  "t": 20.65,
+  "f": "mk_109.mp3",
+  "vol": 0.85,
+  "name": "doorbell during I have been strong"
+ },
+ {
+  "t": 20.9,
+  "f": "heh_heh_laugh_sunset_tag.mp3",
+  "vol": 0.9,
+  "len": 0.5,
+  "noduck": true,
+  "name": "single smug heh"
+ },
+ {
+  "t": 21.2,
+  "f": "mk_195.mp3",
+  "vol": 0.85,
+  "len": 1.0,
+  "name": "front door opens"
+ },
+ {
+  "t": 21.5,
+  "f": "mk_542.mp3",
+  "vol": 0.5,
+  "len": 1.7,
+  "lp": 5000,
+  "name": "Tasha footsteps in"
+ },
+ {
+  "t": 21.55,
+  "f": "mk_871.mp3",
+  "vol": 0.75,
+  "name": "sparkle as Tasha comes in"
+ },
+ {
+  "t": 27.9,
+  "f": "vine_boom.mp3",
+  "vol": 1.0,
+  "noduck": true,
+  "name": "vine boom after I thought you might need this"
+ },
+ {
+  "t": 27.98,
+  "f": "bruh.mp3",
+  "vol": 1.0,
+  "noduck": true,
+  "name": "bruh, staggered a hair"
+ },
+ {
+  "t": 28.06,
+  "f": "erro.mp3",
+  "vol": 0.9,
+  "noduck": true,
+  "name": "windows error with the boom+bruh"
+ },
+ {
+  "t": 29.05,
+  "f": "chatter_standin.wav",
+  "vol": 0.55,
+  "len": 1.3,
+  "name": "teeth chatter, held for 6 hours (STAND-IN)"
+ },
+ {
+  "t": 31.98,
+  "f": "mk_118.mp3",
+  "ss": 0.2,
+  "len": 0.55,
+  "vol": 0.85,
+  "name": "the bite crunch"
+ },
+ {
+  "t": 32.45,
+  "f": "vine_boom.mp3",
+  "vol": 1.0,
+  "noduck": true,
+  "name": "vine boom on cracked"
+ },
+ {
+  "t": 32.53,
+  "f": "bruh.mp3",
+  "vol": 1.0,
+  "noduck": true,
+  "name": "bruh on cracked"
+ },
+ {
+  "t": 33.1,
+  "f": "mk_1008.mp3",
+  "vol": 0.45,
+  "len": 2.9,
+  "lp": 1800,
+  "pan": -0.2,
+  "fin": 0.3,
+  "fout": 0.4,
+  "name": "sirens in the background"
+ },
+ {
+  "t": 32.82,
+  "f": "fbi.wav",
+  "vol": 0.95,
+  "keeplead": true,
+  "noduck": true,
+  "name": "FBI open up: its explosion lands ON the kick (34.78)"
+ },
+ {
+  "t": 34.76,
+  "f": "mk_2163.mp3",
+  "vol": 0.7,
+  "len": 0.5,
+  "name": "the kick itself"
+ },
+ {
+  "t": 34.84,
+  "f": "mk_194.mp3",
+  "vol": 0.6,
+  "len": 0.6,
+  "name": "door smashes the wall"
+ },
+ {
+  "t": 35.3,
+  "f": "huh_cat.mp3",
+  "vol": 0.95,
+  "noduck": true,
+  "name": "camera turns to him: huh"
+ },
+ {
+  "t": 35.75,
+  "f": "syn_alarm.wav",
+  "vol": 0.7,
+  "keeplead": true,
+  "name": "clock flips to DEC 1: alarm 1-2, 1-2"
+ },
+ {
+  "t": 38.25,
+  "f": "rblx_hmm.mp3",
+  "vol": 0.95,
+  "noduck": true,
+  "name": "cop hmm before he talks"
+ },
+ {
+  "t": 40.75,
+  "f": "crying-meme.mp3",
+  "vol": 0.95,
+  "len": 1.7,
+  "noduck": true,
+  "name": "roblox crying for Uncle Ray",
+  "ss": 1.05
+ },
+ {
+  "t": 42.25,
+  "f": "mk_532.mp3",
+  "vol": 0.65,
+  "len": 1.1,
+  "name": "Ray runs for the house"
+ },
+ {
+  "t": 43.5,
+  "f": "body_thud.wav",
+  "vol": 0.5,
+  "name": "panic hop lands inside"
+ },
+ {
+  "t": 43.63,
+  "f": "mk_194.mp3",
+  "vol": 1.0,
+  "name": "THE door slam"
+ },
+ {
+  "t": 44.15,
+  "f": "syn_battery.wav",
+  "vol": 0.8,
+  "keeplead": true,
+  "noduck": true,
+  "name": "battery low: locked out, emptiness"
+ },
+ {
+  "t": 44.75,
+  "f": "fast.wav",
+  "vol": 0.85,
+  "keeplead": true,
+  "noduck": true,
+  "name": "fast.wav loop 1 (camera pacing back)"
+ },
+ {
+  "t": 45.28,
+  "f": "fast.wav",
+  "vol": 0.85,
+  "keeplead": true,
+  "noduck": true,
+  "name": "fast.wav loop 2"
+ },
+ {
+  "t": 46.35,
+  "f": "cringe_anime_girl.mp3",
+  "vol": 1.0,
+  "noduck": true,
+  "name": "cringe sus anime girl to close"
+ },
+ {
+  "t": 48.0,
+  "f": "mk_2364.mp3",
+  "vol": 0.55,
+  "name": "subscribe card pops in"
+ },
+ {
+  "t": 49.35,
+  "f": "mk_2364.mp3",
+  "vol": 0.45,
+  "name": "button tap -> Subscribed"
+ }
+]

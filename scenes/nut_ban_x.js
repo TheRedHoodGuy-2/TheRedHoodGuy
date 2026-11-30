@@ -22,7 +22,7 @@ import { flyShots } from '../engine/flypath.js';
 import * as NB from '../engine/sets/nut_ban_set.js';
 
 const J = async p => (await fetch(new URL(p, document.baseURI))).json();
-export const DUR = 48.0;   // slam at 44.2, then a ~3 s pull-back off the closed door (Xavier 07:46)   // subscribe outro added once Xavier records its line
+export const DUR = 51.85;   // slam at 44.2, ~3 s pull-back off the closed door (Xavier 07:46), then Uncle Ray's subscribe selfie 48.0-51.85 (Xavier 16:54 recording)
 const N = Math.PI, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
 const fa = (part, hand, elbow, root = {}) => limbTo(part, root, hand, elbow);
 export const HA = { door: [3220.84, -231.39], walkZ: -233.1 };
@@ -46,6 +46,9 @@ P.slapHit = { legL: { r: [-.25, 0, .08], o: [0, 0, .06] }, legR: { r: [.28, 0, -
 P.scold = t => ({ ...legsEasy, armR: fa('armR', [-.25 + .06 * Math.sin(t * 16), 1.32, .55], [-.36, 1.25, .18]), armL: { r: [-.1, 0, .12] }, head: { r: [.08, .18 * Math.sin(t * 7), 0] }, root: { rx: .08 } });   // finger wagging at him, head shaking
 P.stomp = t => { const k = Math.max(0, Math.sin(t * 9)); return { legR: { r: [-.9 * k, 0, -.05], o: [0, .06 * k, .06 * k] }, legL: { r: [.08, 0, .05] }, armL: { r: [.25, 0, .35] }, armR: { r: [.2, 0, -.35] }, head: { r: [.45, 0, 0] }, root: { rx: .12 } }; };   // stamping out the peanuts
 P.hopDip = { legL: { r: [.35, 0, .06] }, legR: { r: [.3, 0, -.06] }, armL: { r: [-.4, -.2, .35] }, armR: { r: [-.45, .2, -.35] }, head: { r: [.3, 0, 0] }, root: { rx: .22 } };   // X: crouch before the panic hop up the steps
+// SUBSCRIBE selfie (library/subscribe_prompts.json selfie_wave_v1: Xavier's pose + camera, Lucky Me 2026-11-27)
+P.rselfie = { armL: { r: [-1.596, -0.38, -1.234], o: [0.129, -0.065, 0.136] }, armR: { r: [-2.315, -0.59, -0.426], o: [-0.422, 0.804, 0.559] }, legL: { r: [0.345, 0.019, 0.253], o: [0.092, 0.028, -0.05] }, legR: { r: [0.262, 0.056, -0.1], o: [-0.027, -0.046, -0.055] }, head: { r: [-0.307, -0.57, -0.078] }, root: { x: -0.204, y: 0.071, z: 0.178, rx: -0.268, ry: 0.014, rz: -0.212 } };
+P.rselfieWave = t => { const k = Math.sin(t * 7.5), k2 = Math.sin(t * 7.5 + .7); return { ...P.rselfie, armL: { r: [-1.596 - .25 * k2, -0.38 + .15 * k, -1.234 + .42 * k], o: [0.129, -0.065, 0.136] } }; };
 P.hopAir = { legL: { r: [-.95, 0, .06], o: [0, .1, .08] }, legR: { r: [-1.15, 0, -.08], o: [0, .12, .1] }, armL: { r: [-1.1, 0, .4] }, armR: { r: [-1.2, 0, -.4] }, head: { r: [.25, 0, 0] }, root: { rx: .12 } };   // X: legs tucked mid-hop (clears the risers)
 P.grieve = { legL: { r: [.3, 0, .1] }, legR: { r: [-.2, 0, -.08] }, armL: { r: [-.7, 0, .3] }, armR: { r: [-.75, 0, -.3] }, head: { r: [.5, 0, 0] }, root: { rx: .32 } };   // bent over his spilled nuts
 P.copPoint = { ...legsEasy, armR: fa('armR', [-.3, 1.2, .62], [-.36, 1.25, .2]), armL: { r: [-.1, 0, .12] }, head: { r: [.1, 0, 0] }, root: { rx: .06 } };
@@ -150,6 +153,7 @@ export const SHOTS = [
   { t: 42.75, dur: 1.45, id: 'run',    who: 'ray',     size: 'full',   angle: 'low',  az: 150, move: 'track',     speed: 1.6 },
   { t: 44.20, dur: 0.80, id: 'slam',   who: 'rdoor',   size: 'medium', angle: 'eye',  az: 0,   move: 'punch',     speed: 2.2 },
   { t: 45.00, dur: 3.00, id: 'out',    who: 'rdoor',   size: 'full',   angle: 'eye',  az: 0,   move: 'pull',      speed: .9, cam: { p0: [3278.33, 1.75, -233.8], p1: [3278.9, 2.55, -238.9], l: 'rdoor', fov: 44 } },   // after he goes inside: camera pans back off the slammed door ~3 s (Xavier 07:46)
+  { t: 48.00, dur: 3.85, id: 'subscribe', who: 'ray',  size: 'close',  angle: 'high', az: 0,   move: 'hold',      speed: .4, cam: { p0: [3280.07, 2.98, -230.85], p1: [3279.99, 2.91, -230.73], l: 'selfie', fov: 60 } },   // Uncle Ray's selfie (subscribe_prompts selfie_wave_v1): phone-arm up at the lens, his house + slammed door behind
 ];
 const SH = SHOTS, cutAt = id => SH.find(s => s.id === id).t;
 
@@ -218,6 +222,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const S = stage(scene, { POSES: P, ground, flap });
   const A = {}, mk = async (n, key, o) => (A[n] = await S.actor(key, o));
   await mk('boy', 'boy', { emo: 'neutral' }); await mk('bed', 'boy_boxers', { emo: 'nervous' }); await mk('tasha', 'tasha', { emo: 'happy' }); await mk('ray', 'uncle', { emo: 'proud' });
+  { const gl = A.ray.a.accessories.find(q => q.id === 4143016822); if (gl) gl.handle.position.y -= .2; }   // m077 glasses sit above the ai:05 eyes: drop them onto the eye line (Xavier 17:02)
   await mk('cop', 'clapcop', { emo: 'neutral' }); await mk('cop2', 'cop2', { emo: 'neutral' });
   await mk('jarman', 'm030', { emo: 'happy' }); await mk('keeper', 'm041', { emo: 'sad' }); await mk('dizzy1', 'm027', { emo: 'dizzy' }); await mk('dizzy2', 'm046', { emo: 'dizzy' });
   await mk('neigh', 'm033', { emo: 'nervous' });
@@ -253,6 +258,8 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   A.ray.show(C.end, cutAt('slam')).key(C.end, { pose: P.cry, at: [HB.door[0] - .95, HB.door[1] - 3.2], ry: N - .15 }).face(C.end, 'crying');
   A.ray.run(42.8, [[HB.door[0] - .95, HB.door[1] - 3.2], [HB.door[0] - .45, HB.door[1] - 1.9], [HB.door[0], HB.door[1] - 1.25]], { step: .8, T: .34, arm: .3 });   // X: the run stops at the step base...
   A.ray.key(43.78, { pose: P.hopDip, at: [HB.door[0], HB.door[1] - 1.25], dur: .14 }).key(43.98, { pose: P.hopAir, at: [HB.door[0], HB.door[1] - .78], y: .42, dur: .16 }).key(44.14, { pose: P.cry, at: [HB.door[0], HB.door[1] - .42], dur: .1 });   // X: ...and he HOPS the steps in panic (legs tucked, no riser clip), lands inside right at the slam
+  // SUBSCRIBE outro: Ray back out front, smug selfie, 'Subscribe orr I'll shake your hand' (Xavier's recording 16:54)
+  A.ray.show(48.0, DUR).key(48.0, { pose: t => P.rselfieWave(t), at: [3279.35, -230.35], ry: N, dur: .01 }).face(48.0, 'evil').talk(48.12, 51.73);
 
   // ---------- per-frame props ----------
   const handOf = (a, side) => { const p = a.a.rig.parts['arm' + side]; p.updateMatrixWorld(true); const q = p.getWorldQuaternion(new THREE.Quaternion()), pos = new THREE.Vector3(0, -.75, 0).applyMatrix4(p.matrixWorld); return { p: pos, q }; };
@@ -336,7 +343,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const samples = new Map(); for (let t = -.3; t <= DUR + .1; t += .05) { S.update(t); props(t); for (const s of SH) if (t >= s.t - .001 && t < s.t + s.dur - .02) { const k = s.t + '@' + Math.round(t * 20); if (!samples.has(k) && (OBJ[s.who] || A[s.who].a.root.visible)) samples.set(k, subjectAt(t, s)); } }
   const subjAtCached = (t, s) => { for (let d = 0; d < 40; d++) for (const q of [t + d * .05, t - d * .05]) { const qq = Math.min(s.t + s.dur - .05, Math.max(s.t, q)), v = samples.get(s.t + '@' + Math.round(qq * 20)); if (v) return v; } return subjectAt(t, s); };
   const headOf = a => a.a.rig.parts.head.getWorldPosition(new THREE.Vector3());
-  const LOOKAT = { boyh: () => headOf(A.boy).add(new THREE.Vector3(0, -.12, 0)), nuts: () => new THREE.Vector3((3434.1 + FX), .12, SW + .2), jar: () => jar.position.clone(), homecal: () => homeCal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]), rdoor: () => new THREE.Vector3(HB.door[0], 1.3, HB.door[1]) };
+  const LOOKAT = { boyh: () => headOf(A.boy).add(new THREE.Vector3(0, -.12, 0)), nuts: () => new THREE.Vector3((3434.1 + FX), .12, SW + .2), jar: () => jar.position.clone(), homecal: () => homeCal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]), rdoor: () => new THREE.Vector3(HB.door[0], 1.3, HB.door[1]), selfie: () => new THREE.Vector3(3279.05, 1.57, -230.02) };
   const planned = planShots(SH, subjAtCached); planned.forEach((p, i) => { const s = SH[i]; if (s.in) p.in = s.in; if (s.hand) p.drift = s.hand;
     if (s.cam) { const c = s.cam, keys = [], NK = c.ps || c.ls ? 12 : 6;
       const getL = n => n === 'who' ? headOf(A[s.who]).add(new THREE.Vector3(0, -.12, 0)) : LOOKAT[n]();
