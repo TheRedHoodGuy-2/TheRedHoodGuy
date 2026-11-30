@@ -583,3 +583,10 @@ defend every pixel of it, it does not get sent.
   version with it, sets re-arranged along a forward path. Send both.
 - 05:33 the 11:59 crack happens in his BEDROOM, on the bed, in boxers, holding a phone (not the parlor, not fully clothed). Insinuation only.
 - 07:21 UNCLE RAY = ugly old man in ugly clothes, same uncle every story (cast 'uncle' = m077 + striped polo/tie + plaid slacks).
+
+## 2026-11-30 07:46 (Nut Ban review2 notes + the RicksClips study)
+- ENDING CORRECTED: after Ray goes inside and slams the door, the camera DOES pan back for ~2-4 s off the closed door. "End on the slam" meant cut the long drifting tail, not the pull-back itself. nut_ban: slam 44.2, pull-back 45.0-48.0.
+- The board-up gag must show the SHOP: the keeper was hammering boards in mid-air (the corner store had been placed inside a town tree at x 3443). Store moved to x 3450.5 (clear of trees), keeper + boards against the real window, camera in profile along the storefront. LESSON: when placing a set piece in the town, check the spot is clear (overhead still) before staging on it.
+- Lot B porch: the middle porch post stood dead in front of Ray's door and cut every front shot of it in half. Shifted one bay right in the scene build. LESSON: check what stands between camera and subject on the FULL camera path, not just the start frame.
+- STUDY ORDER (big priority): download the top 10 videos of youtube.com/@RicksClips3000 with yt-dlp on Xavier's machine. Study EVERY frame at the video's own fps (30 at 30, 60 at 60), no skipped frames: lighting, color, sets/props/models, script-to-shot mapping (note how we would have shot it vs how they did), camera motion + transitions (build measuring tools, exact values), 2D animations, SFX/VFX. Write notes, then apply to Nut Ban as an EXPERIMENT (a separate pass, not a rebuild): positive = new direction, fixable-negative = he says what to fix, bad = keep ours.
+- Analytics via connector when convenient (not important right now).

@@ -83,7 +83,7 @@ every message of his and every reply -> session log.
   "But I ..." by ~30%. Plant shown early. Crisis by ~35-40% with a clock. Narrator is the red-hoodie boy, first person,
   past tense, plain simple words, sentences ~6 words, none over 20, 2 named characters, 3-4 tagged spoken lines.
 - Length: never past 95 s. Most scripts BUILD to a cliffhanger that is never resolved, and the cliffhanger is SHOWN,
-  NOT SAID (cut the last line; we watch it happen; cut mid-action).
+  NOT SAID (cut the last line; we watch it happen; cut mid-action). After a final door-slam ending: a ~2-4 s camera pull-back off the closed door is wanted (Xavier 2026-11-30), 'end on the slam' only meant no long drifting tail.
 - Every sentence must be ONE drawable picture. The 7-YEAR-OLD CHECK on every few-second block: would a 7-year-old
   still be watching? If not, rewrite that block. Every 2-5 s a reason to stay (gag, open question, countdown, reveal).
 - COMMENT BAIT (Xavier 2026-11-25 08:44, from Tag Swap's comments: "cheeky boy" because he laughed in the last frame
@@ -144,6 +144,7 @@ every message of his and every reply -> session log.
 - Sets are DESIGNED: modern houses, one coherent design per room (palette, materials, furniture family), real modern
   references. Chairs face what they serve. Furnish self-check (clips, through walls, doorways, loose pieces).
 - Every imported model inspected close up before use (drips, throws, stray parts, holes, scale, baked junk).
+- Placing a set piece in the town: FIRST check the spot is clear with an overhead still (the corner store once went inside a town tree and a gag hammered boards onto air, 2026-11-30). And check the FULL camera path for anything between lens and subject (a porch post cut the Nut Ban ending in half).
 - Every surface: what is it really, what does it really look like (research), real material (laminate, plaster,
   walnut, siding...). Wear only at contact points. Not childish, not blocky, not AI-looking.
 - Practical lights only on when the story says so (no lamp on in daylight).

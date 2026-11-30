@@ -21,12 +21,12 @@ import { flyShots } from '../engine/flypath.js';
 import * as NB from '../engine/sets/nut_ban_set.js';
 
 const J = async p => (await fetch(new URL(p, document.baseURI))).json();
-export const DUR = 45.0;   // ends on Ray's door slam + shake (Xavier 07:21)   // subscribe outro added once Xavier records its line
+export const DUR = 48.0;   // slam at 44.2, then a ~3 s pull-back off the closed door (Xavier 07:46)   // subscribe outro added once Xavier records its line
 const N = Math.PI, lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
 const fa = (part, hand, elbow, root = {}) => limbTo(part, root, hand, elbow);
 export const HA = { door: [3220.84, -231.39], walkZ: -233.1 };
 export const HB = { x: 3274, front: -232.4, door: [3278.33, -229.1] };   // leaf hinge measured at x 3277.8: opening 3277.85..3278.8   // house B front door (plans.js B: entry door at plan x 12.5)
-export const STORE = { x: 3443, z: -250 };
+export const STORE = { x: 3450.5, z: -250 };   // between the town trees; 3443 put it inside one (found 2026-11-30)
 const SW = -245.4, ROADZ = -241.6;
 const UP = 4.83 - .45;   // upstairs actors: key y on top of the ground-floor height (ground() is 2D; the bedroom sits over the living room)
 const ROOM = { x0: 3228.94, x1: 3233.16, z0: -231.14, z1: -226.38, y: 4.83 };   // his bedroom (House A upstairs, measured)
@@ -47,7 +47,7 @@ P.stomp = t => { const k = Math.max(0, Math.sin(t * 9)); return { legR: { r: [-.
 P.grieve = { legL: { r: [.3, 0, .1] }, legR: { r: [-.2, 0, -.08] }, armL: { r: [-.7, 0, .3] }, armR: { r: [-.75, 0, -.3] }, head: { r: [.5, 0, 0] }, root: { rx: .32 } };   // bent over his spilled nuts
 P.copPoint = { ...legsEasy, armR: fa('armR', [-.3, 1.2, .62], [-.36, 1.25, .2]), armL: { r: [-.1, 0, .12] }, head: { r: [.1, 0, 0] }, root: { rx: .06 } };
 // shopkeeper nailing boards: left hand holds the board, right swings the hammer
-P.boardHold = { ...legsEasy, armL: fa('armL', [.16, 1.55, .5], [.36, 1.3, .18]), head: { r: [-.12, 0, 0] } };
+P.boardHold = { ...legsEasy, armL: fa('armL', [.16, 1.55, .5], [.36, 1.3, .18]), head: { r: [.06, -.15, 0] } };
 P.hammerUp = { ...P.boardHold, armR: { r: [-2.7, 0, -.25], o: [0, .15, .05] }, root: { rx: -.04 } };
 P.hammerDown = { ...P.boardHold, armR: fa('armR', [-.1, 1.5, .55], [-.36, 1.35, .15]), root: { rx: .05 } };
 P.dizzy = t => P.dizzyAt(0)(t);
@@ -115,7 +115,7 @@ export const SHOTS = [
   { t: 4.00, dur: 1.90, id: 'calX',    who: 'jarman',  size: 'medium', angle: 'low',  az: -25, move: 'craneDown', speed: .9 },
   { t: 5.90, dur: 0.85, id: 'jarDown', who: 'cop',     size: 'feet',   angle: 'high', az: 25,  move: 'pull',      speed: 1.6, cam: { p0: [3432.3, .55, -243.1], p1: [3432.1, .7, -242.8], l: 'nuts', fov: 46 } },
   { t: 6.75, dur: 1.45, id: 'squir',   who: 'sq',      size: 'feet',   angle: 'eye',  az: 60,  move: 'track',     speed: 1.0, aimY: .25 },
-  { t: 8.20, dur: 1.40, id: 'board',   who: 'keeper',  size: 'medium', angle: 'low',  az: 150, move: 'orbitL',    speed: .7 },
+  { t: 8.20, dur: 1.40, id: 'board',   who: 'keeper',  size: 'medium', angle: 'low',  az: 88,  move: 'orbitL',    speed: .7, cam: { p0: [3444.6, 1.5, -245.1], p1: [3445.8, 1.55, -245.75], fov: 40 } },   // from the street: keeper in profile, the shop + boards ARE the background (Xavier 07:46)
   { t: 9.60, dur: 1.00, id: 'dizzy',   who: 'dizzy1',  size: 'full',   angle: 'eye',  az: 5,   move: 'whoosh',    speed: 1.3 },
   { t: 10.60, dur: 1.15, id: 'dizzy2', who: 'dizzy2',  size: 'close',  angle: 'high', az: -10, move: 'push',      speed: .8 },
   // UNCLE RAY
@@ -149,6 +149,7 @@ export const SHOTS = [
   { t: 41.30, dur: 1.45, id: 'cry',    who: 'ray',     size: 'close',  angle: 'high', az: 0,   move: 'whoosh',    speed: 1.1, in: 'dissolve' },
   { t: 42.75, dur: 1.45, id: 'run',    who: 'ray',     size: 'full',   angle: 'low',  az: 150, move: 'track',     speed: 1.6 },
   { t: 44.20, dur: 0.80, id: 'slam',   who: 'rdoor',   size: 'medium', angle: 'eye',  az: 0,   move: 'punch',     speed: 2.2 },
+  { t: 45.00, dur: 3.00, id: 'out',    who: 'rdoor',   size: 'full',   angle: 'eye',  az: 0,   move: 'pull',      speed: .9, cam: { p0: [3278.33, 1.75, -233.8], p1: [3278.9, 2.55, -238.9], l: 'rdoor', fov: 44 } },   // after he goes inside: camera pans back off the slammed door ~3 s (Xavier 07:46)
 ];
 const SH = SHOTS, cutAt = id => SH.find(s => s.id === id).t;
 
@@ -167,6 +168,13 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     const y = hh ? hh.point.y : 0; gmem.set(k, y); return y; };
   { const fl = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 6.6).rotateX(-N / 2), new THREE.MeshStandardMaterial({ color: '#7a5a3c', roughness: .8 })); fl.position.set(3219.4, .44, -228.3); fl.receiveShadow = true; scene.add(fl); }   // the entry stair void showed the lawn
   const store = await cornerStoreFront({ x: 0, z: 0 }); store.position.set(STORE.x + FX, 0, STORE.z); scene.add(store);
+  // lot B porch: the middle post (x 3278.76, z -231) stands dead in front of Ray's door and crosses every front shot of it.
+  // Shift it one bay right so the slam + pull-back read clean (Xavier 07:46: the post was cutting the ending in half).
+  { scene.updateMatrixWorld(true); const B3 = new THREE.Box3(), C3 = new THREE.Vector3(), S3 = new THREE.Vector3();
+    scene.traverse(o => { if (!o.isMesh) return; B3.setFromObject(o); B3.getCenter(C3); B3.getSize(S3);
+      if (Math.abs(C3.x - 3278.76) < .2 && Math.abs(C3.z + 230.98) < .3 && S3.y > 3 && S3.x < .3) {
+        const d = new THREE.Vector3(1.6, 0, 0);   // world-space shift, mapped into the post's parent space (the house group may be rotated)
+        o.position.add(o.parent.worldToLocal(C3.clone().add(d)).sub(o.parent.worldToLocal(C3.clone()))); } }); }
   const door = hingeDoor(scene, [HA.door[0], 1.77, HA.door[1]], { along: 'x', hinge: 1 });
   const bdoor = hingeDoor(scene, BDOOR, { along: 'x', hinge: 1 });
   const rdoor = hingeDoor(scene, [HB.door[0], ground(HB.door[0], HB.door[1] - .4) + 1.32, HB.door[1]], { along: 'x', hinge: -1 });
@@ -217,7 +225,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   // STREET (0 - C.ray)
   A.cop.show(0, C.ray).key(0, { pose: 'slapWind', at: [(3434.75 + FX), SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(1.0, { pose: P.scold, dur: .3 }).key(2.55, { pose: P.stomp, dur: .2 }).key(6.8, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
   A.jarman.show(0, C.ray).key(0, { pose: 'jarHold', at: [(3433.25 + FX), SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.5, { pose: 'relaxed', dur: .5 }).key(3.9, { pose: 'grieve', dur: .45 }).key(7.0, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.3, 'sad').face(3.9, 'crying');
-  A.keeper.show(0, C.ray).key(0, { pose: 'boardHold', at: [(3444.75 + FX), -247.05], ry: N - .35 }).key(8.2, { pose: P.hammer, dur: .1 }).key(9.65, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
+  A.keeper.show(0, C.ray).key(0, { pose: 'boardHold', at: [(3449.2 + FX), -247.55], ry: N - .5 }).key(8.2, { pose: P.hammer, dur: .1 }).key(9.65, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
   A.dizzy1.show(0, C.ray).key(0, { pose: P.dizzyAt(0), at: [(3448.5 + FX), SW + .1], ry: .35 }).face(0, 'dizzy');
   A.dizzy2.show(0, C.ray).key(0, { pose: P.dizzyAt(1.7), at: [(3450.3 + FX), SW - .25], ry: -.3 }).face(0, 'dizzy');
   // UNCLE RAY (C.ray - C.liv)
@@ -255,7 +263,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     cal.userData.setDay(t < 4.0 ? 1 : t < 5.3 ? 1 + Math.floor((t - 4.0) / 1.3 * 29) : 31, 'NOVEMBER');
     [cal, easel, leg1, leg2].forEach(o => o.visible = false);
     sqs.forEach((m, i) => { const u = (t - 6.55 - i * .25), x = (3439.6 + FX) + u * 2.6 - i * .6, z = SW + 1.55 - i * .22; m.visible = t > 6.3 && t < C.ray; const ph = u * 11 + i, hop = Math.max(0, Math.sin(ph)); m.position.set(x, gy(x, z) + hop * .16, z); m.rotation.set(0, N / 2, -.35 * Math.cos(ph) * (hop > 0 ? 1 : .3)); m.scale.set(1, 1 + .12 * Math.sin(ph * 2), 1 - .06 * Math.sin(ph * 2)); });   // hop: up, nose dips on landing, squash-stretch
-    boards.forEach((b, i) => { b.visible = t > 8.3 + i * .5 && t < C.ray; b.position.set((3443.4 + FX) + (i - 1) * .1, 1.0 + i * .5, -247.55); b.rotation.z = (i - 1) * .12; });
+    boards.forEach((b, i) => { b.visible = t > 8.3 + i * .5 && t < C.ray; b.position.set((3450.9 + FX) + (i - 1) * .15, .9 + i * .5, -248.55); b.rotation.z = (i - 1) * .12; });   // ON the storefront wall, not floating in the street (Xavier 07:46)
     { const H = handOf(A.keeper, 'R'); ham.visible = t < C.ray; ham.position.copy(H.p); ham.quaternion.copy(H.q); ham.rotateX(-N / 2); }
     pink.visible = t >= C.ray && t < C.liv || t >= C.end; pink.position.set(3277.4, ground(3277.4, -237.2) + .03, -237.2); pink.rotation.y = -N / 2;   // LORE: Mrs. Pam's pink car parked at Uncle Ray's (never explained)
     certs.forEach((c, i) => { const r = Math.floor(i / 6), k = i % 6, x = HB.x + .35 + k * .4, y = ground(HB.x, HB.front - .4) + 1.65 + r * .32; c.position.set(x, y, HB.front - .02); c.rotation.y = N; c.visible = (t >= C.ray && t < C.liv) || t >= C.end; });
@@ -326,7 +334,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const samples = new Map(); for (let t = -.3; t <= DUR + .1; t += .05) { S.update(t); props(t); for (const s of SH) if (t >= s.t - .001 && t < s.t + s.dur - .02) { const k = s.t + '@' + Math.round(t * 20); if (!samples.has(k) && (OBJ[s.who] || A[s.who].a.root.visible)) samples.set(k, subjectAt(t, s)); } }
   const subjAtCached = (t, s) => { for (let d = 0; d < 40; d++) for (const q of [t + d * .05, t - d * .05]) { const qq = Math.min(s.t + s.dur - .05, Math.max(s.t, q)), v = samples.get(s.t + '@' + Math.round(qq * 20)); if (v) return v; } return subjectAt(t, s); };
   const headOf = a => a.a.rig.parts.head.getWorldPosition(new THREE.Vector3());
-  const LOOKAT = { nuts: () => new THREE.Vector3((3434.1 + FX), .12, SW + .2), jar: () => jar.position.clone(), homecal: () => homeCal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]) };
+  const LOOKAT = { nuts: () => new THREE.Vector3((3434.1 + FX), .12, SW + .2), jar: () => jar.position.clone(), homecal: () => homeCal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]), rdoor: () => new THREE.Vector3(HB.door[0], 1.3, HB.door[1]) };
   const planned = planShots(SH, subjAtCached); planned.forEach((p, i) => { const s = SH[i]; if (s.in) p.in = s.in; if (s.hand) p.drift = s.hand;
     if (s.cam) { const c = s.cam, keys = []; for (let k = 0; k <= 6; k++) { const u = k / 6, tt = s.t + u * s.dur; S.update(Math.min(tt, s.t + s.dur - .02)); propsAll(Math.min(tt, s.t + s.dur - .02)); scene.updateMatrixWorld(true);
         const L = c.l ? LOOKAT[c.l]() : headOf(A[s.who]).add(new THREE.Vector3(0, -.12, 0)); keys.push({ t: tt, p: c.p0.map((v, n) => v + (c.p1[n] - v) * u), l: L.toArray(), fov: c.fov }); }
