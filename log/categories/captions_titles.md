@@ -116,3 +116,5 @@ but ours look low qual ash
 5. Push, then confirm with a fresh clone that the files are there, and tell me what you added.
 
 - **2026-11-28 06:10** (2026-11-27_lucky-me.md): (05:27-05:28) His profile mrbaconmancs1; take his currently-wearing trousers, hair+cap+headphones, hoodie, silver chain onto our R6; remove cardback, dragons, sword; no Mr Bacon print; do something with the face.
+
+- **2026-11-30 04:10** (2026-11-30_nut-ban.md): (04:10) camera: shots laid out in one 3D world, camera travels one path toward wherever the next shot is (left/right/up/down), transition (dissolve/cut) when too far but the motion continues. Vine boom = the sound titled "movie one": rename it, upload to GitHub. Why is the lip sync tool not installed, why is the download blocked, why isn't it on GitHub?

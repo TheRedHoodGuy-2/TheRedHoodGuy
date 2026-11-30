@@ -328,3 +328,5 @@ next time dont make scripts that would be hard to animate, lms the new sscript n
 - **2026-11-30 03:45** (2026-11-30_nut-ban.md): (03:44) [take1 wav 45.3 s] warn-the-crowd = same thing as last time, hand across the neck "don't do it". Tasha's line + the silence after: bro + vine boom SFX while the camera whips to his face, shocked, trying to hold himself.
 (03:45) camera never stops, one continuous motion; never changes direction inside a motion; transitions keep the same motion into the next place.
 (03:45) use graphs/eases: slow down as it focuses, keep moving slowly on the focus, speed up to leave for the next part.
+
+- **2026-11-30 04:10** (2026-11-30_nut-ban.md): (04:10) camera: shots laid out in one 3D world, camera travels one path toward wherever the next shot is (left/right/up/down), transition (dissolve/cut) when too far but the motion continues. Vine boom = the sound titled "movie one": rename it, upload to GitHub. Why is the lip sync tool not installed, why is the download blocked, why isn't it on GitHub?
