@@ -129,7 +129,7 @@ export const SHOTS = flowShots(STOPS, { start: 0, end: DUR }).map(s => ({ t: s.t
 
 export async function build({ scene, W: w, H: h, opts = {} }) {
   // ---------- sets (existing: town + House A + lot B + corner store) ----------
-  const T = await buildTown(scene, { interiors: true, furnish: ['entry', 'living'] });
+  const T = await buildTown(scene, { interiors: true, furnish: ['entry', 'living', 'his'] });
   T.root.position.x += 3000; T.root.position.y += .45; scene.updateMatrixWorld(true);
   const rcg = new THREE.Raycaster(), gmem = new Map(), DOWN = new THREE.Vector3(0, -1, 0);
   const ground = (x, z) => { if (x > 5000) return 0; if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45; if (x > 3219.5 && x < 3222.2 && z > -232.3 && z <= -231.45) return z > -231.6 ? .45 : z > -231.85 ? .30 : .15; if (x > 3220.2 && x < 3221.8 && z > -239.7 && z <= -232.3) return .08;   /* House A porch steps + front walk (measured bboxes) */   /* inside House A: the floor (the entry's stair void let the ray hit the lawn) */ const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
@@ -260,5 +260,5 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     LOOK.sky.position.copy(cam.position); before(); return true;
   };
   update(opts.t ?? 0);
-  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, shots, town: T.root, scene, clock, homeCal, cam } };
+  return { camera: cam, sun: LOOK.sun, post, update, before, rig: (opts.camP || globalThis.VIEW) ? null : rig, dbg: { A, shots, town: T.root, T, scene, clock, homeCal, cam } };
 }

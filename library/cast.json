@@ -489,5 +489,22 @@
   "base": "m052",
   "name": "second nut cop (nut_ban)",
   "note": "Xavier 2026-11-30 04:58 'the 2 cops look the exact same': clapcop uniform on a different body (m052: darker skin, other hair)"
+ },
+ "boy_boxers": {
+  "base": "m005",
+  "name": "the boy in heart boxers (nut_ban bedroom)",
+  "skin": "#f0c09e",
+  "hair": [
+   7067588586
+  ],
+  "pants": 5287642441,
+  "wear": [
+   [
+    91631221833009,
+    "#c3222c"
+   ]
+  ],
+  "faceSet": "alti:boy",
+  "note": "Xavier 2026-11-30 05:33: the 11:59 crack is in his bedroom, on the bed, in boxers, holding a phone. Pants 5287642441 = heart-print boxers (tank top part hidden under the hoodie)."
  }
 }
