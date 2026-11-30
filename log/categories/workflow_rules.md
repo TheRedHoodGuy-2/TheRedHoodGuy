@@ -293,3 +293,7 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-11-28 10:50** (2026-11-28_new-body.md): 10:31 notes (bus camera + full bus, choir 2D counter, no-chores blue screen, hated screaming mouth, hair colours, subscribe pose/screenshot + myPose code, crier into the hallway + better animation; show bus stills only for approval, then full render; 2D animations can carry the video; SFX after full render)
 10:47 sets look empty/unrealistic: did we lose the world from the "Roblox video workflow overhaul" chat? POV = she is holding a camera, not a hand in front of the camera.
 10:50 hand is invisible, don't fuck up the last part; subscribe part = Dana's complete model, Trig's model for the crying.
+
+- **2026-11-30 01:26** (2026-11-30_two-videos.md): (00:55) [pasted five script concepts: narrator lore intro / money-grows-in-backyard / conveyor-creatures SAB parody / search-history v1 / search-history v2 cold open] which of these concepts is sure to give me A LOT of views
+(00:58, after /model to fable) lets work on 2 then, at the same time muhahaha... search history anddd steal a brainrot, for sab you MUST use elements from the game, liek the converyor the monster or sumn, something must tell what the game is and if you cant find models, get a pic of it and model it exactly. hope youve been logging our chat
+(01:26) Let me see the low qual renders for both bro, I believe in you
