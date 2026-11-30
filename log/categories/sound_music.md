@@ -340,3 +340,5 @@ sont go rendering for another hour ro , on a precheck vid
 [16:54] (subscribe audio upload) Forgot the subscribe card - why didn't you remind me. Uncle Ray does it this time, Jaden's pose + camera from Lucky Me, new recording 'Subscribe orr I'll shake your hand'.
 [17:02] Glasses sit higher than his eyes, normalize.
 [17:14] Why do his eyes go to the corner - he should look at the camera.
+
+- **2026-11-30 22:08** (2026-11-30_nut-ban.md): [22:03] kinda feel sfx feels a lil too loud
