@@ -121,7 +121,7 @@ export const STOPS = [
   { place: 'cops', id: 'check', t0: 36.6, t1: 37.8, p: [3224.2, 1.6, -230.8], l: [3224.05, 2.35, -226.0], fov: 50, who: 'cop', aim: false },
   { place: 'cops', id: 'shrug', t0: 38.0, t1: 41.15, p: [3222.6, 2.0, -229.75], l: [3225.1, 1.95, -229.1], fov: 44, who: 'cop', front: [2.9, -20, 0], drop: .35 },
   // UNCLE RAY again: cries, runs in, slams the door
-  { place: 'ray2', id: 'cry',  t0: 41.4, t1: 45.6, p: [3271.2, 1.5, -239.2], l: [3273.2, 1.35, -233.6], fov: 38, who: 'ray', front: [3.4, 0, .1], drop: .35 },
+  { place: 'ray2', id: 'cry',  t0: 41.4, t1: 45.6, p: [3272.3, 1.6, -239.4], l: [3272.75, 1.35, -234.0], fov: 38, who: 'ray', aim: false },
 ];
 
 // cut times (place changes) for the gates (popcheck, clipscan)
