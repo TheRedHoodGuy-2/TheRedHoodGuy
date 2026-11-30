@@ -1,0 +1,13 @@
+{
+ "id": 91327024837680,
+ "name": "BombardinoCrocodillo",
+ "size_m": [
+  23.517,
+  6.141,
+  19.388
+ ],
+ "char": true,
+ "textured_parts": 3,
+ "plain_groups": 0,
+ "warnings": []
+}

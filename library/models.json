@@ -1048,5 +1048,68 @@
   ],
   "parts": 1,
   "unions_skipped": 0
+ },
+ "76207239035844": {
+  "name": "Noobini Pizzanini",
+  "size_m": [
+   2.238,
+   2.033,
+   0.615
+  ],
+  "char": true
+ },
+ "83018340261801": {
+  "name": "Tralalero Tralala",
+  "size_m": [
+   1.93,
+   2.537,
+   4.743
+  ],
+  "char": true
+ },
+ "76127116347738": {
+  "name": "La Vaca Saturno Saturnita",
+  "size_m": [
+   22.276,
+   18.888,
+   22.276
+  ],
+  "char": true
+ },
+ "138151705692565": {
+  "name": "Meshes/tung tung",
+  "size_m": [
+   0.663,
+   1.614,
+   0.643
+  ],
+  "char": true
+ },
+ "91327024837680": {
+  "name": "BombardinoCrocodillo",
+  "size_m": [
+   23.517,
+   6.141,
+   19.388
+  ],
+  "char": true
+ },
+ "88328373857493": {
+  "name": "Noobini Pizzanini",
+  "size_m": [
+   1.266,
+   1.926,
+   0.567
+  ],
+  "char": true
+ },
+ "111854862176457": {
+  "name": "Sketchfab_Scene",
+  "size_m": [
+   3.957,
+   4.075,
+   8.364
+  ],
+  "char": true
  }
 }
