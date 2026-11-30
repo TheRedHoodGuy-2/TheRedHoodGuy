@@ -131,14 +131,14 @@ export const SHOTS = [
   // BEDROOM, 11:58 PM Nov 30: on the bed in boxers, phone in hand
   { t: 29.40, dur: 1.30, id: 'bed',    who: 'bed',     size: 'full',   angle: 'high', az: 20,  move: 'craneDown', speed: .9, in: 'dissolve', cam: { p0: [3232.6, 7.0, -228.0], p1: [3232.45, 6.6, -228.25], fov: 46 } },
   { t: 30.70, dur: 0.75, id: 'plate',  who: 'plate',   size: 'close',  angle: 'eye',  az: 0,   move: 'push',      speed: 1.8, cam: { p0: [3230.8, 6.45, -228.85], p1: [3230.78, 6.3, -229.0], l: 'plate', fov: 40 } },
-  { t: 31.45, dur: 1.05, id: 'clock',  who: 'clock',   size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 1.2, cam: { p0: [3230.6, 6.88, -230.02], p1: [3230.15, 6.88, -230.04], l: 'clock', fov: 34 } },
-  { t: 32.50, dur: 1.25, id: 'bite',   who: 'bed',     size: 'close',  angle: 'low',  az: -20, move: 'orbitR',    speed: .8, cam: { p0: [3231.4, 6.0, -228.6], p1: [3231.25, 6.0, -229.3], fov: 34 } },
+  { t: 31.45, dur: 1.05, id: 'clock',  who: 'clock',   size: 'xclose', angle: 'eye',  az: 0,   move: 'punch',     speed: 1.2, cam: { p0: [3230.75, 7.3, -229.55], p1: [3230.45, 7.25, -229.7], l: 'clock', fov: 34 } },
+  { t: 32.50, dur: 1.25, id: 'bite',   who: 'bed',     size: 'close',  angle: 'low',  az: -20, move: 'orbitR',    speed: .8, cam: { p0: [3231.95, 6.3, -228.35], p1: [3231.8, 6.3, -228.95], fov: 36 } },
   // THE NUT COPS
   { t: 33.75, dur: 1.45, id: 'sirens', who: 'cop',     size: 'medium', angle: 'low',  az: 160, move: 'push',      speed: 1.4, cam: { p0: [3232.8, 6.3, -225.3], p1: [3232.4, 6.3, -225.45], fov: 44 } },
   { t: 35.20, dur: 1.25, id: 'kick',   who: 'door',    size: 'full',   angle: 'eye',  az: 0,   move: 'punch',     speed: 2.4, cam: { p0: [3230.9, 6.0, -229.6], p1: [3230.6, 6.1, -229.1], l: 'door', fov: 48 } },
-  { t: 36.45, dur: 1.50, id: 'check',  who: 'cop',     size: 'medium', angle: 'low',  az: 180, move: 'craneUp',   speed: .9, cam: { p0: [3231.4, 6.2, -226.9], p1: [3231.3, 6.45, -227.0], l: 'clock', fov: 46 } },
+  { t: 36.45, dur: 1.50, id: 'check',  who: 'cop',     size: 'medium', angle: 'low',  az: 180, move: 'craneUp',   speed: .9, cam: { p0: [3231.95, 6.3, -227.95], p1: [3231.9, 6.5, -228.0], l: 'clock', fov: 46 } },
   { t: 37.95, dur: 1.30, id: 'shrug',  who: 'cop2',    size: 'medium', angle: 'eye',  az: 15,  move: 'pull',      speed: 1.6, cam: { p0: [3232.25, 6.45, -229.95], p1: [3232.1, 6.4, -229.75], fov: 48 } },
-  { t: 39.25, dur: 2.05, id: 'dec',    who: 'cop',     size: 'close',  angle: 'eye',  az: 10,  move: 'push',      speed: .6, cam: { p0: [3230.7, 6.4, -229.85], p1: [3230.6, 6.4, -229.6], fov: 36 } },
+  { t: 39.25, dur: 2.05, id: 'dec',    who: 'cop',     size: 'close',  angle: 'eye',  az: 10,  move: 'push',      speed: .6, cam: { p0: [3231.75, 6.4, -229.75], p1: [3231.65, 6.4, -229.5], fov: 36 } },
   // UNCLE RAY: cries, runs inside, slams the door
   { t: 41.30, dur: 1.45, id: 'cry',    who: 'ray',     size: 'close',  angle: 'high', az: 0,   move: 'craneDown', speed: 1.1, in: 'dissolve' },
   { t: 42.75, dur: 1.45, id: 'run',    who: 'ray',     size: 'full',   angle: 'low',  az: 150, move: 'track',     speed: 1.6 },
@@ -231,7 +231,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     .face(C.bed, 'nervous').face(32.7, 'happy').face(35.4, 'shocked').face(39.6, 'surprised');
   A.cop.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3229.95, -225.75], ry: N, y: UP }).key(35.05, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 })
     .key(C.room, { pose: 'lookUp', at: [3230.3, -228.5], ry: -2.56, y: UP, dur: .01 }).key(38.0, { pose: 'shrug', ry: 2.5, dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
-  A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.5, -225.3], ry: N - .3, y: UP }).key(C.room, { pose: 'lookUp', at: [3231.55, -228.8], ry: -2.3, y: UP, dur: .01 }).key(38.1, { pose: 'shrug', ry: 2.3, dur: .3 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
+  A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.5, -225.3], ry: N - .3, y: UP }).key(C.room, { pose: 'lookUp', at: [3231.55, -228.8], ry: -2.3, y: UP, dur: .01 }).key(38.1, { pose: 'shrug', ry: 2.3, dur: .3 }).key(39.2, { pose: 'relaxed', ry: 2.3, dur: .4 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
   // RAY (C.end - DUR): crying on his walk, runs inside, slams the door
   A.ray.show(C.end, cutAt('slam')).key(C.end, { pose: P.cry, at: [HB.door[0] - .95, HB.door[1] - 3.2], ry: N - .15 }).face(C.end, 'crying');
   A.ray.run(42.8, [[HB.door[0] - .95, HB.door[1] - 3.2], [HB.door[0] - .45, HB.door[1] - 1.9], [HB.door[0], HB.door[1] - .9], [HB.door[0], HB.door[1] - .45]], { step: .9, T: .28, arm: .3 });   /* ends on the threshold at the cut: the 0.95 m door is narrower than an R6 */   // threads past the porch post (x 3278.7, z -231) into the 0.95 m door
@@ -249,7 +249,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     sqs.forEach((m, i) => { const u = (t - 6.55 - i * .25), x = 3439.6 + u * 2.6 - i * .6, z = SW + 1.55 - i * .22; m.visible = t > 6.3 && t < C.ray; m.position.set(x, gy(x, z) + Math.abs(Math.sin(u * 13)) * .06, z); m.rotation.y = N / 2; });
     boards.forEach((b, i) => { b.visible = t > 8.3 + i * .5 && t < C.ray; b.position.set(3443.4 + (i - 1) * .1, 1.15 + i * .42, -247.55); b.rotation.z = (i - 1) * .12; });
     { const H = handOf(A.keeper, 'R'); ham.visible = t < C.ray; ham.position.copy(H.p); ham.quaternion.copy(H.q); ham.rotateX(-N / 2); }
-    { const u = cl((t - 9.4) / 2.4), x = lerp(3441, 3460, u); pink.visible = t > 9.4 && t < C.ray; pink.position.set(x, .03, ROADZ - 1.3); pink.rotation.y = N / 2; }
+    pink.visible = t >= C.ray && t < C.liv || t >= C.end; pink.position.set(3277.4, ground(3277.4, -237.2) + .03, -237.2); pink.rotation.y = -N / 2;   // LORE: Mrs. Pam's pink car parked at Uncle Ray's (never explained)
     certs.forEach((c, i) => { const r = Math.floor(i / 6), k = i % 6, x = HB.x + .35 + k * .4, y = ground(HB.x, HB.front - .4) + 1.65 + r * .32; c.position.set(x, y, HB.front - .02); c.rotation.y = N; c.visible = (t >= C.ray && t < C.liv) || t >= C.end; });
     // the plate: Tasha's hands -> on the bed beside him (it came upstairs with him)
     if (t >= C.ent && t < C.bed) { const L = handOf(A.tasha, 'L'), R = handOf(A.tasha, 'R'); plate.position.copy(L.p).add(R.p).multiplyScalar(.5).add(new THREE.Vector3(0, .02, 0)); plate.rotation.set(0, 0, 0); plate.visible = true; }
