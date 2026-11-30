@@ -574,3 +574,4 @@ defend every pixel of it, it does not get sent.
   same motion through it. Not a pan.
 - 04:09 vine boom = library/sfx_xavier/movie.mp3 ('movie one'), renamed to vine_boom.mp3 and pushed.
 - 04:16 TASHA must be PRETTY and APPEALING (Xavier). Pretty face set (ai:16 / ai:13 girl faces), flattering hair + outfit that fits, checked at full size before use.
+- 04:30 MISSING ASSET: clapcop uniform (shirt 1879540681, pants 4944607821) is NOT in assets/roblox (never committed); no cookie in this container. Needs Xavier: cookie or the textures.
