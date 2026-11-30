@@ -107,7 +107,7 @@ export function digitalClock() {
   const digit = (n, ox, oy, w, h, t, on, off) => { const s = SEG[n] || '', P = { a: [ox + t, oy, w - 2 * t, t], d: [ox + t, oy + h - t, w - 2 * t, t], g: [ox + t, oy + h / 2 - t / 2, w - 2 * t, t], f: [ox, oy + t, t, h / 2 - t], b: [ox + w - t, oy + t, t, h / 2 - t], e: [ox, oy + h / 2, t, h / 2 - t], c: [ox + w - t, oy + h / 2, t, h / 2 - t] };
     for (const k of 'abcdefg') { x.fillStyle = s.includes(k) ? on : off; const [a, b, c, d] = P[k]; x.beginPath(); x.roundRect(a + 2, b + 2, c - 4, d - 4, t / 2); x.fill(); } };
   let last = '';
-  const draw = (h, m, s) => { const key = `${h}${m}${Math.floor(s) % 2}`; if (key === last) return; last = key;
+  const draw = (h, m, s, lab = 'FRIDAY', ap = 'PM') => { const key = `${h}${m}${Math.floor(s) % 2}${lab}${ap}`; if (key === last) return; last = key;
     x.fillStyle = '#0b0b0d'; x.fillRect(0, 0, W, H); const sh = x.createLinearGradient(0, 0, 0, H); sh.addColorStop(0, 'rgba(255,255,255,.07)'); sh.addColorStop(.4, 'rgba(255,255,255,0)'); x.fillStyle = sh; x.fillRect(0, 0, W, H);
     const on = '#ff2a1a', off = 'rgba(255,40,20,.07)';
     x.shadowColor = '#ff2a1a'; x.shadowBlur = 24;
@@ -115,12 +115,12 @@ export function digitalClock() {
     if (hs.length > 1) digit(+hs[0], ox, y0, DW, DH, T, on, off); ox += DW + 28; digit(+hs[hs.length - 1], ox, y0, DW, DH, T, on, off); ox += DW + 34;
     x.fillStyle = Math.floor(s) % 2 ? off : on; x.beginPath(); x.arc(ox + 18, y0 + 80, 17, 0, 7); x.arc(ox + 18, y0 + 190, 17, 0, 7); x.fill(); ox += 70;
     digit(Math.floor(m / 10), ox, y0, DW, DH, T, on, off); ox += DW + 28; digit(m % 10, ox, y0, DW, DH, T, on, off);
-    x.shadowColor = '#ffb020'; x.shadowBlur = 16; x.fillStyle = '#ffb020'; x.font = '900 120px Arial Black, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('FRIDAY', 360, 418); x.font = '700 64px Arial'; x.fillText('PM', 800, 420);
+    x.shadowColor = '#ffb020'; x.shadowBlur = 16; x.fillStyle = '#ffb020'; x.font = '900 120px Arial Black, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, 360, 418); x.font = '700 64px Arial'; x.fillText(ap, 800, 420);
     x.shadowBlur = 0; tex.needsUpdate = true; };
   const g = new THREE.Group();
   const bez = B(.45, .24, .028, M.metal('#c9ccd1'), 0, 0, .014, .012); g.add(bez); const body = B(.42, .21, .03, M.matte('#0d0d0f'), 0, 0, .017, .008); g.add(body);   // brushed-aluminium bezel round the black glass
   const face = new THREE.Mesh(new THREE.PlaneGeometry(.4, .2), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); face.position.z = .036; g.add(face);   // in front of the body's glass (the bezel pushed the body forward)
-  g.userData.setTime = (h, m, s) => draw(h, m, s); draw(4, 58, 0); shadow(g); face.castShadow = false; return named(g, 'digital clock');
+  g.userData.setTime = (h, m, s, lab, ap) => draw(h, m, s, lab, ap); draw(4, 58, 0); shadow(g); face.castShadow = false; return named(g, 'digital clock');
 }
 
 // GOLD BULLION (a real 400 oz London Good Delivery bar: ~25 x 7 x 4 cm trapezoid, top narrower), and a stack of them

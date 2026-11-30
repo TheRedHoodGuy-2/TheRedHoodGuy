@@ -1111,5 +1111,23 @@
    8.364
   ],
   "char": true
+ },
+ "128520843793441": {
+  "name": "Red Squirrel",
+  "size_m": [
+   0.169,
+   0.373,
+   0.348
+  ],
+  "char": true
+ },
+ "91632675030649": {
+  "name": "Eastern Grey Squirrel",
+  "size_m": [
+   0.459,
+   0.71,
+   0.814
+  ],
+  "char": true
  }
 }
