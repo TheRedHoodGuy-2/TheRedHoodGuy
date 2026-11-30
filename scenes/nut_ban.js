@@ -64,10 +64,10 @@ P.couchGrip = t => ({ ...P.couchSit, armL: fa('armL', [.05, .85, .5], [.22, .72,
 P.couchBite = { ...P.couchSit, armR: fa('armR', [-.02, 1.38, .2], [-.24, .98, .3], { rx: .12 }), armL: { r: [-0.62, 0, 0.14], o: [0, -0.02, 0.06] }, head: { r: [-.05, 0, 0] }, root: { ...P.couchSit.root, rx: .12 } };
 P.couchCaught = { ...P.couchBite, head: { r: [-.25, .35, 0] }, root: { ...P.couchSit.root, rx: -.05 } };   // cookie still at his mouth, eyes on the cops
 // at the door: Xavier points at the plate, squinting; then the strained "hold it together" (fists, shoulders up, chin down)
-P.pointPlate = { ...legsEasy, armR: fa('armR', [-.08, 1.05, .6], [-.34, 1.18, .18]), armL: { r: [-.05, 0, .15] }, head: { r: [.18, .15, -.08] }, root: { rx: .06, rz: .03 } };
+P.pointPlate = { ...legsEasy, armR: fa('armR', [-.1, 1.12, .44], [-.34, 1.18, .14]), armL: { r: [-.05, 0, .15] }, head: { r: [.18, .15, -.08] }, root: { rx: .06, rz: .03 } };
 P.strain = t => ({ legL: { r: [0.06, 0, 0.06] }, legR: { r: [-0.06, 0, -0.06] }, armL: { r: [-.15, 0, .1], o: [0, .07, 0] }, armR: { r: [-.15, 0, -.1], o: [0, .07, 0] }, head: { r: [.12 + .02 * Math.sin(t * 40), 0, 0], o: [0, -.04, 0] }, root: { y: -.02, rx: -.03 + .01 * Math.sin(t * 37) } });
 // Tasha: plate held flat in both hands, then the smug lean as she offers it
-P.plateHold = { ...legsEasy, armL: fa('armL', [.1, .98, .42], [.38, 1.05, .1]), armR: fa('armR', [-.1, .98, .42], [-.38, 1.05, .1]), head: { r: [-.02, .1, .08] }, root: { rz: -.03 } };
+P.plateHold = { ...legsEasy, armL: fa('armL', [.07, .98, .44], [.25, 1.05, .14]), armR: fa('armR', [-.07, .98, .44], [-.25, 1.05, .14]), head: { r: [-.02, .1, .08] }, root: { rz: -.03 } };
 P.plateOffer = { legL: { r: [-.1, 0, .05] }, legR: { r: [.12, 0, -.08] }, armL: fa('armL', [.1, 1.0, .58], [.36, 1.08, .2]), armR: fa('armR', [-.1, 1.0, .58], [-.36, 1.08, .2]), head: { r: [-.06, .25, .18] }, root: { rx: .1, rz: -.06, x: -.03 } };
 // cops: the kick (leg straight out, arms back for balance), check the clock (head up), the shrug
 P.kick = { legR: { r: [-1.45, 0, -.05], o: [0, .12, .12] }, legL: { r: [.15, 0, .08] }, armL: { r: [.45, 0, .5] }, armR: { r: [.35, 0, -.55] }, head: { r: [.05, 0, 0] }, root: { rx: -.28 } };
@@ -119,8 +119,8 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const T = await buildTown(scene, { interiors: true, furnish: ['entry', 'living'] });
   T.root.position.x += 3000; T.root.position.y += .45; scene.updateMatrixWorld(true);
   const rcg = new THREE.Raycaster(), gmem = new Map(), DOWN = new THREE.Vector3(0, -1, 0);
-  const ground = (x, z) => { if (x > 5000) return 0; if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45;   /* inside House A: the floor (the entry's stair void let the ray hit the lawn) */ const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
-    rcg.set(new THREE.Vector3(x, 2.4, z), DOWN); rcg.far = 3.4; const hh = rcg.intersectObject(T.root, true).find(q => q.object.isMesh && q.object.visible && !q.object.isInstancedMesh && q.face && q.face.normal.y > .7 && q.point.y < .62);
+  const ground = (x, z) => { if (x > 5000) return 0; if (x > 3217 && x < 3240.5 && z > -231.45 && z < -220) return .45; if (x > 3219.5 && x < 3222.2 && z > -232.3 && z <= -231.45) return z > -231.6 ? .45 : z > -231.85 ? .30 : .15; if (x > 3220.2 && x < 3221.8 && z > -239.7 && z <= -232.3) return .08;   /* House A porch steps + front walk (measured bboxes) */   /* inside House A: the floor (the entry's stair void let the ray hit the lawn) */ const k = Math.round(x * 10) + ',' + Math.round(z * 10); if (gmem.has(k)) return gmem.get(k);
+    rcg.set(new THREE.Vector3(x, 2.4, z), DOWN); rcg.far = 3.4; const hh = rcg.intersectObject(T.root, true).find(q => q.object.isMesh && q.object.visible && !q.object.isInstancedMesh && q.face && Math.abs(q.face.normal.y) > .7 && q.point.y < .62);   /* abs: porch steps / walk top faces came back flipped (cops + Tasha stood in them) */
     const y = hh ? hh.point.y : 0; gmem.set(k, y); return y; };
   // the entry showed the lawn under the stairs (the town is lifted .45, the stair void had no floor): a floor under the entry
   { const fl = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 6.6).rotateX(-N / 2), new THREE.MeshStandardMaterial({ color: '#7a5a3c', roughness: .8 })); fl.position.set(3219.4, .44, -228.3); fl.receiveShadow = true; scene.add(fl); }
@@ -160,29 +160,29 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   A.jarman.show(0, 11.775).key(0, { pose: 'jarHold', at: [3433.25, SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.4, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.1, 'sad');
   A.keeper.show(0, 11.775).key(0, { pose: 'boardHold', at: [3443.2, -247.05], ry: N }).key(8.3, { pose: P.hammer, dur: .1 }).key(9.85, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
   A.dizzy1.show(0, 11.775).key(0, { pose: P.dizzy(0), at: [3448.5, SW + .1], ry: .35 }).face(0, 'dizzy');
-  A.dizzy2.show(0, 11.775).key(0, { pose: P.dizzy(1.7), at: [3449.95, SW - .25], ry: -.3 }).face(0, 'dizzy');
+  A.dizzy2.show(0, 11.775).key(0, { pose: P.dizzy(1.7), at: [3450.3, SW - .25], ry: -.3 }).face(0, 'dizzy');
   // UNCLE RAY (11.75 - 17.6)
   A.ray.show(11.775, 17.625).key(11.75, { pose: P.proud, at: [HB.x - .4, HB.front - 1.35], ry: N }).key(14.9, { pose: 'shake', ry: N / 2 + .6, dur: .35 }).face(11.75, 'proud').face(15.7, 'sad');
-  A.neigh.show(11.775, 17.625).key(11.75, { pose: 'relaxed', at: [HB.x + .65, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(11.75, 'neutral').face(15.3, 'disgusted');
+  A.neigh.show(11.775, 17.625).key(11.75, { pose: 'relaxed', at: [HB.x + .95, HB.front - 1.6], ry: -N / 2 - .6 }).key(15.25, { pose: 'backOff', ry: -N / 2 - .6, dur: .3 }).face(11.75, 'neutral').face(15.3, 'disgusted');
   // Xavier warns US: leans in from screen right in front of the house, slashes at the lens
   A.boy.show(11.775, 17.625).key(15.9, { pose: 'relaxed', at: [3270.1, -235.1], ry: N + .25 }).key(16.05, { pose: 'relaxed', at: [3270.75, -235.25], ry: N + .1, glide: .25 }).key(SL0, { pose: P.slash, dur: .15 }).face(15.9, 'suspicious');
   // LIVING (17.6 - 21.65): on the couch, "Hi, I'm Xavier", "day 29", "been strong"
   const COUCH = [3223.8, -225.95];   // the sofa's left seat (sofa x 3223.2..3226.1; the arc lamp hangs over the right half)
-  A.boy.show(17.625, 21.65).key(17.625, { pose: P.couchHi, at: COUCH, ry: N, y: .22 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(17.625, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
+  A.boy.show(17.625, 21.65).key(17.625, { pose: P.couchHi, at: COUCH, ry: N, y: .22, dur: .01 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(17.625, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
   // ENTRY (21.65 - 29.35): Xavier opens the door, Tasha walks in with the plate
-  const XA = [3219.85, -230.2], TA = [3220.95, -230.4];   // facing each other along x, both cheated toward the hall (north) camera   // facing each other along z (the plant stand sits at x 3221.4, z -230.3)
-  A.boy.show(21.65, 29.425).key(21.65, { pose: 'relaxed', at: [3220.45, -230.55], ry: N }).key(22.7, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .7 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, ry: -.64, dur: .12 })
+  const XA = [3219.4, -230.2], TA = [3220.6, -230.4];   // 0.95 apart (arms never meet); Tasha clear of the open door leaf (x 3221.3)   // facing each other along x, both cheated toward the hall (north) camera   // facing each other along z (the plant stand sits at x 3221.4, z -230.3)
+  A.boy.show(21.65, 29.425).key(21.65, { pose: 'relaxed', at: [3219.85, -230.65], ry: N }).key(22.0, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .5 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, at: [3219.3, -229.95], ry: -.64, glide: .15, dur: .12 })
     .face(21.65, 'happy').face(24.2, 'suspicious').face(26.4, 'confused').face(28.5, 'nervous').talk(24.86, 25.9);
-  A.tasha.show(21.65, 29.425).key(21.65, { pose: 'plateHold', at: [3220.7, -232.25], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: -N / 2 + .5, glide: .8 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(21.65, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
+  A.tasha.show(21.65, 29.425).key(21.65, { pose: 'plateHold', at: [3220.84, -232.05], ry: 0 }).key(22.35, { pose: 'plateHold', at: TA, ry: -N / 2 + .5, glide: .8 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(21.65, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
   // LIVING (29.35 - 33.75): couch struggle, the clock, the bite
-  A.boy.show(29.425, 33.775).key(29.425, { pose: P.couchGrip, at: COUCH, ry: N, y: .22 }).key(32.6, { pose: 'couchBite', dur: .18 }).face(29.425, 'nervous').face(32.7, 'happy');
+  A.boy.show(29.425, 33.775).key(29.425, { pose: P.couchGrip, at: COUCH, ry: N, y: .22, dur: .01 }).key(32.6, { pose: 'couchBite', dur: .18 }).face(29.425, 'nervous').face(32.7, 'happy');
   // KICK (33.75 - 36.5): the cop kicks the front door in from outside
-  A.cop.show(33.775, 36.475).key(33.775, { pose: 'relaxed', at: [3220.65, -232.55], ry: 0 }).key(35.1, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 }).key(35.85, { pose: 'relaxed', at: [3220.6, -230.4], ry: 0, glide: .5 }).face(33.75, 'angry');
-  A.cop2.show(33.775, 36.475).key(33.775, { pose: 'relaxed', at: [3221.4, -233.2], ry: -.2 }).face(33.75, 'determined');
+  A.cop.show(33.775, 36.475).key(33.775, { pose: 'relaxed', at: [3220.84, -232.1], ry: 0 }).key(35.1, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 }).key(35.85, { pose: 'relaxed', at: [3220.6, -230.4], ry: 0, glide: .5 }).face(33.75, 'angry');
+  A.cop2.show(33.775, 36.475).key(33.775, { pose: 'relaxed', at: [3221.45, -233.75], ry: -.2 }).face(33.75, 'determined');
   // COPS (36.5 - 41.3): in the living room, the clock above the couch, the shrug
   A.boy.show(36.475, 41.275).key(36.475, { pose: 'couchCaught', at: COUCH, ry: N, y: .22 }).face(36.5, 'nervous').face(39.6, 'surprised');
-  A.cop.show(36.475, 41.275).key(36.475, { pose: 'lookUp', at: [3224.5, -228.7], ry: -.3 }).key(38.1, { pose: 'shrug', ry: -2.77, dur: .3 }).key(39.0, { pose: 'relaxed', ry: -2.77, dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
-  A.cop2.show(36.475, 41.275).key(36.475, { pose: 'lookUp', at: [3225.65, -229.45], ry: -.5 }).key(38.2, { pose: 'shrug', ry: -2.3, dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
+  A.cop.show(36.475, 41.275).key(36.475, { pose: 'lookUp', at: [3224.3, -228.6], ry: -.3 }).key(38.1, { pose: 'shrug', ry: -2.77, dur: .3 }).key(39.0, { pose: 'relaxed', ry: -2.77, dur: .4 }).face(36.5, 'confused').face(38.1, 'bored').talk(39.3, 41.2);
+  A.cop2.show(36.475, 41.275).key(36.475, { pose: 'lookUp', at: [3225.9, -229.6], ry: -.5 }).key(38.2, { pose: 'shrug', ry: -2.3, dur: .3 }).face(36.5, 'confused').face(38.2, 'bored');
   // RAY (41.3 - end): crying on his walk, runs inside, the door slams
   A.ray.show(41.275, DUR + 1).key(41.275, { pose: P.cry, at: [HB.x - .9, HB.front - 2.2], ry: N - .15 }).face(41.3, 'crying');
   A.ray.run(42.75, [[HB.x - .9, HB.front - 2.2], [HB.x - 1.4, HB.front - 1.0], [HB.x - 1.55, HB.front + .6]], { step: .9, T: .28, arm: .9 });
@@ -200,7 +200,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     cal.userData.setDay(t < 3.2 ? 1 : t < 4.4 ? 1 + Math.floor((t - 3.2) / 1.2 * 29) : 31, 'NOVEMBER');
     [cal, easel, leg1, leg2].forEach(o => o.visible = t < 11.75);
     // squirrels: scurry east along the sidewalk, out of town (hop bob)
-    sqs.forEach((m, i) => { const u = (t - 6.4 - i * .25), x = 3439.6 + u * 2.6 - i * .6, z = SW + .9 - i * .35; m.visible = t > 6.2 && t < 11.75; m.position.set(x, gy(x, z) + Math.abs(Math.sin(u * 13)) * .06, z); m.rotation.y = N / 2; });
+    sqs.forEach((m, i) => { const u = (t - 6.4 - i * .25), x = 3439.6 + u * 2.6 - i * .6, z = SW + 1.55 - i * .22;   /* kerb side: past the dizzy men's feet */ m.visible = t > 6.2 && t < 11.75; m.position.set(x, gy(x, z) + Math.abs(Math.sin(u * 13)) * .06, z); m.rotation.y = N / 2; });
     // boards: nailed one by one across the window (8.35, 8.9, 9.45)
     boards.forEach((b, i) => { b.visible = t > 8.35 + i * .55 && t < 11.75; b.position.set(3443.4 + (i - 1) * .1, 1.15 + i * .42, -247.55); b.rotation.z = (i - 1) * .12; });
     { const H = handOf(A.keeper, 'R'); ham.visible = t < 11.75; ham.position.copy(H.p); ham.quaternion.copy(H.q); ham.rotateX(-N / 2); }
@@ -218,7 +218,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     const late = t > 36.3; if (t < 29.3) clock.userData.setTime(2, 14, t * 1.3, 'NOV 29', 'PM'); else clock.userData.setTime(late ? 12 : 11, late ? 0 : t < 31.4 ? 58 : 59, t * 1.3, late ? 'DEC 1' : 'NOV 30', late ? 'AM' : 'PM');
     homeCal.userData.setDay(t < 29 ? 29 : 30, 'NOVEMBER');
     // the front door: Xavier opens it at 21.75; shut again later; kicked in at 35.35
-    door.set(t < 21.75 ? 0 : t < 29.4 ? -1.6 * sm((t - 21.75) / .6) : t < 35.35 ? 0 : -1.85 * (1 - (1 - cl((t - 35.35) / .22)) ** 2));
+    door.set(t < 21.75 ? 0 : t < 29.4 ? 1.6 * sm((t - 21.75) / .6) : t < 35.35 ? 0 : 1.85 * (1 - (1 - cl((t - 35.35) / .22)) ** 2));   // + = swings INTO the hall (- swung out onto the porch)
     // Ray's door: open as he runs in (42.9), slams shut (44.15)
     rdoor.set(t < 42.9 ? 0 : t < 44.15 ? -1.4 * sm((t - 42.9) / .3) : -1.4 * (1 - cl((t - 44.15) / .14)));
   };
