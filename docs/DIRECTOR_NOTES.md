@@ -573,3 +573,4 @@ defend every pixel of it, it does not get sent.
   When the next place is too far to travel to, a normal transition (dissolve / cut) happens but the camera keeps the
   same motion through it. Not a pan.
 - 04:09 vine boom = library/sfx_xavier/movie.mp3 ('movie one'), renamed to vine_boom.mp3 and pushed.
+- 04:16 TASHA must be PRETTY and APPEALING (Xavier). Pretty face set (ai:16 / ai:13 girl faces), flattering hair + outfit that fits, checked at full size before use.
