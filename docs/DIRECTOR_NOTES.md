@@ -603,3 +603,19 @@ defend every pixel of it, it does not get sent.
 - Measured note: optical flow under-reads our interiors (flat-color walls); motionstudy stays the binding stillness
   gate; grammarcheck fails on overall speed/structure.
 - Next topic he raised: SOUND EFFECTS (notes to come).
+
+## 2026-11-30 10:01 (SOUND: the doctrine + the SFX timeline tool)
+- Xavier: "sound effects are everything... if everything that requires a sound effect gets its proper sound effect
+  from beginning to the end, that video will do well." Rules: EVERYTHING that needs a sound gets its PROPER sound,
+  beginning to end; no overbearing, never too loud or too low; overlap only when required; real recordings, never
+  artificially generated unless required.
+- HIS SFX TAXONOMY (plan cues in these three lanes):
+  1. DIEGETIC SFX: clicks, bottle falling, door opening, chair scraping, clapping, the idea "ding"; 2D overlay
+     effects get their appropriate sound too (poof, smoke, whoosh for bubbles/Xs). Cannot be fully predetermined.
+  2. CAMERA SFX: whooshes on fast camera moves, slow pull swells. NOT important everywhere; only specific places;
+     sometimes absent entirely.
+  3. FUNNY/MEME SFX: bruh, vine boom, Roblox laughing, Roblox evil scheming, from library/sfx_xavier. His picks.
+- THE WORKFLOW HE WANTS (like the pose-editor loop): a custom timeline tool, NOT CapCut (no CapCut touching
+  metadata, no manual volume work). He loads the review video + his downloaded SFX into OUR tool, places cues where
+  he hears them, exports JSON, sends it + any new SFX files. Claude then normalizes/levels/dims per the rules,
+  converts to topics/<t>/sfx/cues2.json and mixes with tools/sfxmix2.py. -> Built: tools/sfx_editor.html.

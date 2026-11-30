@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- theredhoodguy SFX TIMELINE (2026-11-30, Xavier's spec: "I put them where I think they're supposed to be,
+     and then you see what I'm talking about"). No install, no server: open this file in a browser.
+     1. Load the review video.  2. Add SFX files (your downloads; multi-select works).  3. Pick a sound, pick a
+     lane, click the timeline (or press A at the playhead) to place a cue. Drag cues to move, click to select,
+     Delete removes. Volume/pan sliders edit the selected cue. Space = play/pause, arrows = nudge 50 ms.
+     4. Export JSON and send it to Claude with any SFX files that are not already in the repo. -->
+<html><head><meta charset="utf-8"><title>SFX timeline</title><style>
+  body { margin: 0; background: #14161a; color: #dde3ea; font: 13px/1.45 system-ui, sans-serif; }
+  #top { display: flex; gap: 14px; padding: 10px 14px; align-items: flex-start; }
+  video { width: 232px; background: #000; border-radius: 8px; }
+  .panel { background: #1d2127; border-radius: 8px; padding: 10px 12px; }
+  h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8fa0b5; }
+  button, select, input[type=file] { background: #2a3038; color: #dde3ea; border: 1px solid #3a424d; border-radius: 6px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  button:hover { background: #343c46; }
+  #bin { max-height: 150px; overflow: auto; margin-top: 6px; }
+  .sfxitem { padding: 3px 7px; border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+  .sfxitem.sel { background: #2f6feb; color: #fff; }
+  .sfxitem small { opacity: .6; }
+  #lanes label { margin-right: 10px; }
+  #tlwrap { overflow-x: auto; margin: 4px 14px 10px; background: #101216; border-radius: 8px; }
+  #tl { position: relative; height: 196px; min-width: 100%; }
+  #ruler { position: absolute; top: 0; left: 0; right: 0; height: 22px; border-bottom: 1px solid #2a3038; }
+  .lane { position: absolute; left: 0; right: 0; height: 52px; border-bottom: 1px solid #22262c; }
+  .lanetag { position: sticky; left: 4px; top: 3px; font-size: 10px; color: #68778a; text-transform: uppercase; letter-spacing: .08em; }
+  .cue { position: absolute; top: 7px; height: 36px; min-width: 56px; background: #39506e; border: 1px solid #5a7aa5; border-radius: 6px; padding: 2px 6px; font-size: 11px; cursor: grab; overflow: hidden; white-space: nowrap; }
+  .cue.sel { background: #2f6feb; border-color: #9cc0ff; }
+  .cue .db { opacity: .75; font-size: 10px; }
+  #playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff5f56; pointer-events: none; }
+  .tick { position: absolute; top: 0; height: 100%; border-left: 1px solid #262b32; color: #68778a; font-size: 10px; padding: 3px 0 0 3px; }
+  #cuedit { display: flex; gap: 14px; align-items: center; padding: 0 14px 12px; flex-wrap: wrap; }
+  input[type=range] { vertical-align: middle; }
+  #hint { color: #68778a; padding: 0 14px 12px; }
+</style></head><body>
+<div id="top">
+  <div class="panel"><h3>1 · video</h3><input type="file" id="vfile" accept="video/*"><br><video id="vid" controls></video></div>
+  <div class="panel" style="flex:1"><h3>2 · sfx bin</h3>
+    <input type="file" id="sfiles" accept="audio/*" multiple> <button id="audition">▶ audition selected</button>
+    <div id="bin"></div></div>
+  <div class="panel"><h3>3 · place</h3>
+    <div id="lanes">
+      <label><input type="radio" name="lane" value="sfx" checked> DIEGETIC</label><br>
+      <label><input type="radio" name="lane" value="cam"> CAMERA</label><br>
+      <label><input type="radio" name="lane" value="meme"> FUNNY</label>
+    </div>
+    <p style="margin:8px 0 0">click timeline = place cue<br>A = place at playhead<br>Space = play/pause</p>
+  </div>
+  <div class="panel"><h3>4 · save</h3>
+    <button id="exp">⬇ export JSON</button><br><br>
+    <input type="file" id="imp" accept=".json" title="resume from a JSON"><br>
+    <small>send the JSON to Claude + any SFX files not already in the repo</small></div>
+</div>
+<div id="cuedit">
+  <b id="selname">no cue selected</b>
+  <label>volume <input type="range" id="gain" min="-24" max="6" step="1" value="-6" disabled> <span id="gainv">-6 dB</span></label>
+  <label>pan <input type="range" id="pan" min="-1" max="1" step="0.1" value="0" disabled> <span id="panv">C</span></label>
+  <label>note <input type="text" id="note" placeholder="why / what it hits" style="width:220px;background:#2a3038;border:1px solid #3a424d;color:#dde3ea;border-radius:6px;padding:4px 8px" disabled></label>
+  <button id="del" disabled>✕ delete cue</button>
+  <label>zoom <input type="range" id="zoom" min="24" max="160" value="56"></label>
+</div>
+<div id="tlwrap"><div id="tl"><div id="ruler"></div><div id="playhead"></div></div></div>
+<div id="hint">Cues preview live over the video (WebAudio). Export carries: time, lane, file name, volume dB, pan, note.</div>
+<script>
+const $ = id => document.getElementById(id);
+const vid = $('vid'), tl = $('tl'), AC = new (window.AudioContext || window.webkitAudioContext)();
+let pxs = 56, dur = 60, sfx = {}, cues = [], sel = null, selSfx = null, videoName = '';
+const LANES = ['sfx', 'cam', 'meme'], laneY = { sfx: 22, cam: 80, meme: 138 };
+
+$('vfile').onchange = e => { const f = e.target.files[0]; if (!f) return; videoName = f.name; vid.src = URL.createObjectURL(f); vid.onloadedmetadata = () => { dur = vid.duration; draw(); }; };
+$('sfiles').onchange = async e => { for (const f of e.target.files) { const buf = await f.arrayBuffer(); try { sfx[f.name] = await AC.decodeAudioData(buf); } catch (err) { alert('could not decode ' + f.name); } } drawBin(); };
+
+function drawBin() { const b = $('bin'); b.innerHTML = ''; Object.keys(sfx).sort().forEach(n => {
+  const d = document.createElement('div'); d.className = 'sfxitem' + (n === selSfx ? ' sel' : '');
+  d.innerHTML = `<span>${n}</span><small>${sfx[n].duration.toFixed(2)}s</small>`;
+  d.onclick = () => { selSfx = n; drawBin(); }; b.appendChild(d); }); }
+$('audition').onclick = () => { if (!selSfx) return; const s = AC.createBufferSource(); s.buffer = sfx[selSfx]; s.connect(AC.destination); s.start(); };
+
+function lane() { return document.querySelector('input[name=lane]:checked').value; }
+function addCue(t, ln, file) { const c = { t: +t.toFixed(3), lane: ln, file, gainDb: ln === 'meme' ? -4 : -8, pan: 0, note: '' }; cues.push(c); select(c); draw(); }
+function select(c) { sel = c; $('selname').textContent = c ? `${c.file} @ ${c.t.toFixed(2)}s [${c.lane}]` : 'no cue selected';
+  for (const id of ['gain', 'pan', 'note', 'del']) $(id).disabled = !c;
+  if (c) { $('gain').value = c.gainDb; $('gainv').textContent = c.gainDb + ' dB'; $('pan').value = c.pan; $('panv').textContent = c.pan === 0 ? 'C' : (c.pan < 0 ? 'L' : 'R') + Math.abs(c.pan); $('note').value = c.note; } }
+$('gain').oninput = e => { if (sel) { sel.gainDb = +e.target.value; $('gainv').textContent = sel.gainDb + ' dB'; draw(); } };
+$('pan').oninput = e => { if (sel) { sel.pan = +e.target.value; $('panv').textContent = sel.pan === 0 ? 'C' : (sel.pan < 0 ? 'L' : 'R') + Math.abs(sel.pan); } };
+$('note').oninput = e => { if (sel) sel.note = e.target.value; };
+$('del').onclick = () => { if (sel) { cues = cues.filter(c => c !== sel); select(null); draw(); } };
+$('zoom').oninput = e => { pxs = +e.target.value; draw(); };
+
+tl.addEventListener('mousedown', e => {
+  if (e.target.classList.contains('cue')) { const c = cues[+e.target.dataset.i]; select(c); draw();
+    const x0 = e.clientX, t0 = c.t;
+    const mv = ev => { c.t = Math.max(0, Math.min(dur, t0 + (ev.clientX - x0) / pxs)); draw(); select(c); };
+    const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); };
+    addEventListener('mousemove', mv); addEventListener('mouseup', up); e.preventDefault(); return; }
+  const r = tl.getBoundingClientRect(), t = (e.clientX - r.left + $('tlwrap').scrollLeft * 0) / pxs;
+  const y = e.clientY - r.top; let ln = null; for (const l of LANES) if (y >= laneY[l] && y < laneY[l] + 52) ln = l;
+  if (ln === null) { vid.currentTime = Math.max(0, Math.min(dur, t)); return; }
+  if (!selSfx) { alert('pick a sound in the bin first'); return; }
+  addCue(t, ln, selSfx);
+});
+
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+  if (e.code === 'Space') { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+  if (e.key === 'a' || e.key === 'A') { if (selSfx) addCue(vid.currentTime, lane(), selSfx); }
+  if (e.key === 'Delete' || e.key === 'Backspace') { if (sel) { e.preventDefault(); cues = cues.filter(c => c !== sel); select(null); draw(); } }
+  if (sel && e.key === 'ArrowLeft') { sel.t = Math.max(0, sel.t - .05); draw(); select(sel); }
+  if (sel && e.key === 'ArrowRight') { sel.t = Math.min(dur, sel.t + .05); draw(); select(sel); }
+});
+
+function draw() {
+  tl.style.width = Math.max(innerWidth - 28, dur * pxs + 40) + 'px';
+  tl.querySelectorAll('.tick,.lane,.cue').forEach(n => n.remove());
+  for (let s = 0; s <= dur; s += (pxs < 40 ? 5 : 1)) { const d = document.createElement('div'); d.className = 'tick'; d.style.left = s * pxs + 'px'; d.textContent = s % 5 === 0 ? s + 's' : ''; tl.appendChild(d); }
+  LANES.forEach(l => { const d = document.createElement('div'); d.className = 'lane'; d.style.top = laneY[l] + 'px'; d.innerHTML = `<span class="lanetag">${l === 'sfx' ? 'diegetic' : l === 'cam' ? 'camera' : 'funny'}</span>`; tl.appendChild(d); });
+  cues.forEach((c, i) => { const d = document.createElement('div'); d.className = 'cue' + (c === sel ? ' sel' : '');
+    d.style.left = c.t * pxs + 'px'; d.style.top = laneY[c.lane] + 7 + 'px';
+    d.style.width = Math.max(54, (sfx[c.file] ? sfx[c.file].duration : .5) * pxs) + 'px';
+    d.dataset.i = i; d.innerHTML = `${c.file.replace(/\.[^.]+$/, '')}<br><span class="db">${c.gainDb} dB</span>`; tl.appendChild(d); });
+}
+setInterval(() => { $('playhead').style.left = vid.currentTime * pxs + 'px'; }, 50);
+
+// live preview: schedule cues just ahead of the playhead
+let fired = new Set(), playing = [];
+vid.addEventListener('seeked', () => { fired.clear(); playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; });
+vid.addEventListener('pause', () => { playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; fired.clear(); });
+vid.addEventListener('play', () => { AC.resume(); fired.clear(); });
+setInterval(() => { if (vid.paused) return; const now = vid.currentTime;
+  for (const c of cues) { const id = c.t + '|' + c.file + '|' + c.lane; if (fired.has(id)) continue;
+    const dt = c.t - now; if (dt < -.05 || dt > .25 || !sfx[c.file]) continue; fired.add(id);
+    const s = AC.createBufferSource(); s.buffer = sfx[c.file];
+    const g = AC.createGain(); g.gain.value = Math.pow(10, c.gainDb / 20);
+    const p = AC.createStereoPanner ? AC.createStereoPanner() : null; if (p) p.pan.value = c.pan;
+    s.connect(g); p ? (g.connect(p), p.connect(AC.destination)) : g.connect(AC.destination);
+    s.start(AC.currentTime + Math.max(0, dt)); playing.push(s); } }, 60);
+
+$('exp').onclick = () => { const data = { video: videoName, exported: new Date().toISOString(), cues: cues.slice().sort((a, b) => a.t - b.t) };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  a.download = (videoName.replace(/\.[^.]+$/, '') || 'sfx') + '_cues.json'; a.click(); };
+$('imp').onchange = async e => { const f = e.target.files[0]; if (!f) return; const data = JSON.parse(await f.text());
+  cues = data.cues || []; draw(); alert(`loaded ${cues.length} cues. Re-add the SFX files with the same names to hear them.`); };
+draw();
+</script></body></html>
