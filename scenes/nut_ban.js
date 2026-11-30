@@ -113,7 +113,7 @@ export const SHOTS = [
   { t: 1.15, dur: 1.40, id: 'jarFly',  who: 'cop',     size: 'medium', angle: 'eye',  az: 20,  move: 'truckL',    speed: 1.2 },
   { t: 2.55, dur: 1.45, id: 'cal',     who: 'cop',     size: 'full',   angle: 'high', az: 35,  move: 'whoosh',    speed: 1.8 },
   { t: 4.00, dur: 1.90, id: 'calX',    who: 'jarman',  size: 'medium', angle: 'low',  az: -25, move: 'craneDown', speed: .9 },
-  { t: 5.90, dur: 0.85, id: 'jarDown', who: 'cop',     size: 'feet',   angle: 'high', az: 25,  move: 'pull',      speed: 1.6 },
+  { t: 5.90, dur: 0.85, id: 'jarDown', who: 'cop',     size: 'feet',   angle: 'high', az: 25,  move: 'pull',      speed: 1.6, cam: { p0: [3432.3, .55, -243.1], p1: [3432.1, .7, -242.8], l: 'nuts', fov: 46 } },
   { t: 6.75, dur: 1.45, id: 'squir',   who: 'sq',      size: 'feet',   angle: 'eye',  az: 60,  move: 'track',     speed: 1.0, aimY: .25 },
   { t: 8.20, dur: 1.40, id: 'board',   who: 'keeper',  size: 'medium', angle: 'low',  az: 150, move: 'orbitL',    speed: .7 },
   { t: 9.60, dur: 1.00, id: 'dizzy',   who: 'dizzy1',  size: 'full',   angle: 'eye',  az: 5,   move: 'whoosh',    speed: 1.3 },
@@ -217,7 +217,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   // STREET (0 - C.ray)
   A.cop.show(0, C.ray).key(0, { pose: 'slapWind', at: [(3434.75 + FX), SW + .05], ry: -N / 2 + .55 }).key(.32, { pose: 'slapHit', dur: .12 }).key(1.0, { pose: P.scold, dur: .3 }).key(2.55, { pose: P.stomp, dur: .2 }).key(6.8, { pose: 'relaxed', dur: .4 }).face(0, 'angry');
   A.jarman.show(0, C.ray).key(0, { pose: 'jarHold', at: [(3433.25 + FX), SW], ry: N / 2 - .55 }).key(.36, { pose: 'jarLost', dur: .12 }).key(1.5, { pose: 'relaxed', dur: .5 }).key(3.9, { pose: 'grieve', dur: .45 }).key(7.0, { pose: 'relaxed', dur: .5 }).face(0, 'happy').face(.38, 'shocked').face(1.3, 'sad').face(3.9, 'crying');
-  A.keeper.show(0, C.ray).key(0, { pose: 'boardHold', at: [(3443.2 + FX), -247.05], ry: N }).key(8.2, { pose: P.hammer, dur: .1 }).key(9.65, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
+  A.keeper.show(0, C.ray).key(0, { pose: 'boardHold', at: [(3444.75 + FX), -247.05], ry: N - .35 }).key(8.2, { pose: P.hammer, dur: .1 }).key(9.65, { pose: 'boardHold', dur: .2 }).face(0, 'sad');
   A.dizzy1.show(0, C.ray).key(0, { pose: P.dizzyAt(0), at: [(3448.5 + FX), SW + .1], ry: .35 }).face(0, 'dizzy');
   A.dizzy2.show(0, C.ray).key(0, { pose: P.dizzyAt(1.7), at: [(3450.3 + FX), SW - .25], ry: -.3 }).face(0, 'dizzy');
   // UNCLE RAY (C.ray - C.liv)
@@ -228,15 +228,15 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const COUCH = [3223.8, -225.95];
   A.boy.show(C.liv, C.ent).key(C.liv, { pose: P.couchHi, at: COUCH, ry: N, y: .22, dur: .01 }).key(19.0, { pose: 'couchSit', dur: .35 }).key(20.2, { pose: P.couchStrong, dur: .3 }).face(C.liv, 'happy').face(20.2, 'determined').talk(17.92, 18.9);
   // ENTRY (C.ent - C.bed): Xavier opens the door, Tasha walks in with the plate
-  const XA = [3219.4, -230.2], TA = [3220.6, -230.4];
+  const XA = [3219.3, -230.15], TA = [3220.4, -230.5];
   A.boy.show(C.ent, C.bed).key(C.ent, { pose: 'relaxed', at: [3219.85, -230.65], ry: N }).key(22.0, { pose: 'relaxed', at: XA, ry: N / 2 - .5, glide: .5 }).key(24.3, { pose: 'pointPlate', dur: .3 }).key(25.9, { pose: 'relaxed', dur: .3 }).key(28.5, { pose: P.strain, at: [3219.42, -229.9], ry: -.64, glide: .15, dur: .12 })
     .face(C.ent, 'happy').face(24.2, 'suspicious').face(26.4, 'confused').face(28.5, 'nervous').talk(24.86, 25.9);
-  A.tasha.run(22.05, [[3220.84, -232.05], [3220.75, -231.2], TA], { step: .5, T: .55, arm: .7 });
-  A.tasha.show(C.ent, C.bed).key(C.ent, { pose: 'plateHold', at: [3220.84, -232.05], ry: 0 }).key(22.05, { pose: P.plateWalk, upper: true, hold: 1.4 }).key(23.85, { pose: 'plateHold', ry: -.75, turn: .5 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(C.ent, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
+  A.tasha.run(22.05, [[3220.84, -232.05], [3220.7, -231.25], TA], { step: .55, T: .5, arm: .5 });
+  A.tasha.show(C.ent, C.bed).key(C.ent, { pose: 'plateHold', at: [3220.84, -232.05], ry: 0 }).key(22.05, { pose: P.plateWalk, upper: true, hold: 1.9 }).key(23.85, { pose: 'plateHold', ry: -.5, turn: .5 }).key(26.3, { pose: 'plateOffer', dur: .35 }).face(C.ent, 'happy').face(26.2, 'smug').talk(26.96, 28.4);
   // BEDROOM (C.bed - C.end): on the bed in boxers, phone in hand; the cops kick the bedroom door in
   const BED = [3230.35, -230.05];   // off the two pillows (x 3229.3..3230.1)
   A.bed.show(C.bed, C.end).key(C.bed, { pose: P.bedPhone, at: BED, ry: N / 2, y: UP + .93, dur: .01 }).key(30.5, { pose: P.bedSweat, dur: .3 }).key(32.55, { pose: 'bedBite', dur: .18 }).key(35.35, { pose: 'bedCaught', dur: .12 })
-    .face(C.bed, 'nervous').face(32.7, 'sad').face(35.4, 'surprised').face(39.6, 'sad');
+    .face(C.bed, 'nervous').face(32.7, 'bored').face(35.4, 'surprised').face(39.6, 'sad');
   A.cop.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3229.95, -225.75], ry: N, y: UP }).key(35.05, { pose: 'kick', dur: .25 }).key(35.55, { pose: 'relaxed', dur: .3 })
     .key(C.room, { pose: 'lookUp', at: [3230.3, -228.5], ry: -2.56, y: UP, dur: .01 }).key(38.0, { pose: 'shrug', ry: 2.5, dur: .3 }).key(39.0, { pose: 'relaxed', dur: .4 }).face(C.cops, 'angry').face(C.room, 'confused').face(38.0, 'bored').talk(39.3, 41.2);
   A.cop2.show(C.cops, C.end).key(C.cops, { pose: 'relaxed', at: [3231.5, -225.3], ry: N - .3, y: UP }).key(C.room, { pose: 'lookUp', at: [3231.55, -228.8], ry: -2.3, y: UP, dur: .01 }).key(38.1, { pose: 'shrug', ry: 2.3, dur: .3 }).key(39.2, { pose: 'relaxed', ry: 2.3, dur: .4 }).face(C.cops, 'determined').face(C.room, 'confused').face(38.1, 'bored');
@@ -326,7 +326,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const samples = new Map(); for (let t = -.3; t <= DUR + .1; t += .05) { S.update(t); props(t); for (const s of SH) if (t >= s.t - .001 && t < s.t + s.dur - .02) { const k = s.t + '@' + Math.round(t * 20); if (!samples.has(k) && (OBJ[s.who] || A[s.who].a.root.visible)) samples.set(k, subjectAt(t, s)); } }
   const subjAtCached = (t, s) => { for (let d = 0; d < 40; d++) for (const q of [t + d * .05, t - d * .05]) { const qq = Math.min(s.t + s.dur - .05, Math.max(s.t, q)), v = samples.get(s.t + '@' + Math.round(qq * 20)); if (v) return v; } return subjectAt(t, s); };
   const headOf = a => a.a.rig.parts.head.getWorldPosition(new THREE.Vector3());
-  const LOOKAT = { jar: () => jar.position.clone(), homecal: () => homeCal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]) };
+  const LOOKAT = { nuts: () => new THREE.Vector3((3434.1 + FX), .12, SW + .2), jar: () => jar.position.clone(), homecal: () => homeCal.position.clone(), plate: () => plate.position.clone(), clock: () => clock.position.clone(), door: () => new THREE.Vector3(BDOOR[0], BDOOR[1] - .1, BDOOR[2]) };
   const planned = planShots(SH, subjAtCached); planned.forEach((p, i) => { const s = SH[i]; if (s.in) p.in = s.in; if (s.hand) p.drift = s.hand;
     if (s.cam) { const c = s.cam, keys = []; for (let k = 0; k <= 6; k++) { const u = k / 6, tt = s.t + u * s.dur; S.update(Math.min(tt, s.t + s.dur - .02)); propsAll(Math.min(tt, s.t + s.dur - .02)); scene.updateMatrixWorld(true);
         const L = c.l ? LOOKAT[c.l]() : headOf(A[s.who]).add(new THREE.Vector3(0, -.12, 0)); keys.push({ t: tt, p: c.p0.map((v, n) => v + (c.p1[n] - v) * u), l: L.toArray(), fov: c.fov }); }
