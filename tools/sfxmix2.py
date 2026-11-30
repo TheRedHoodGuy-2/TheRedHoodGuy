@@ -42,7 +42,7 @@ def mean_db(path):
     out = subprocess.run(['ffmpeg', '-v', 'info', '-i', path, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = re.search(r'mean_volume: (-?[\d.]+) dB', out); return float(m.group(1)) if m else -30.0
 
-TARGET = -23.0   # every cue's mean level before its vol (dBFS); narrator sits ~-19 mean
+TARGET = -26.0   # every cue's mean level before its vol (dBFS); narrator ~-19 mean. Was -23: Xavier 2026-11-30 22:03 'sfx a lil too loud', -3 dB across the board
 parts = []
 for i, c in enumerate(cues):
     src = find(c['f']); raw = f'{tmp}/r{i:03d}.wav'; out = f'{tmp}/c{i:03d}.wav'
