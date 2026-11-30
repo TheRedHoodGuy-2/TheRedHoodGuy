@@ -118,3 +118,5 @@ but ours look low qual ash
 - **2026-11-28 06:10** (2026-11-27_lucky-me.md): (05:27-05:28) His profile mrbaconmancs1; take his currently-wearing trousers, hair+cap+headphones, hoodie, silver chain onto our R6; remove cardback, dragons, sword; no Mr Bacon print; do something with the face.
 
 - **2026-11-30 04:10** (2026-11-30_nut-ban.md): (04:10) camera: shots laid out in one 3D world, camera travels one path toward wherever the next shot is (left/right/up/down), transition (dissolve/cut) when too far but the motion continues. Vine boom = the sound titled "movie one": rename it, upload to GitHub. Why is the lip sync tool not installed, why is the download blocked, why isn't it on GitHub?
+
+- **2026-11-30 13:40** (2026-11-30_nut-ban.md): (12:13) The squirrel looks like something white that someone poured brown paint on and failed to paint well. Fix it: proper full fur/hair particles, not scanty, or a better texture plus the fur. Show me a picture when done, I approve, then the final render with the fur included. (13:40) continue.
