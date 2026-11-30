@@ -564,3 +564,6 @@ defend every pixel of it, it does not get sent.
   new place (match-move). Overrides the "every cut changes move, size AND speed" validate rule for this video only.
   SPEED GRAPH: eased speed ramps on the one path: slows (never stops) as it arrives on what it focuses on, drifts
   slowly while that beat plays, then speeds up to leave for the next part.
+- 03:50 answers: the throat slash = Xavier warns US (the viewer, into the lens) about Uncle Ray, on "Nobody shakes Uncle
+  Ray's hand". Camera travels ONE direction the whole video. Build take1 as recorded. Commits local only (no push) this chat.
+- Lip sync note: Rhubarb is not in this container (download blocked), flap.json made without M/B/P closures.
