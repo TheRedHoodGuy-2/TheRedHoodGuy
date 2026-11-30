@@ -555,3 +555,12 @@ defend every pixel of it, it does not get sent.
 ## 2026-11-30 03:35 (nut ban video)
 - The boy is 18; all cast members are 18+ (Xavier). Adult-sus scripts never put a kid character on screen.
 - Nut ban: cookies become PEANUT BUTTER cookies so the literal reading holds (Xavier re-records the take).
+- 03:44 nut ban take1 in (topics/nut_ban/voice/take1.wav, 45.3 s, peanut butter line added).
+  - Crowd warning = the Sunset Tag throat slash (scenes/sunset_tag.js P.slash): "don't do it" warn emotion.
+  - Tasha's "I thought you might need this" + the silence after: bruh + vine boom, camera WHIPS to Xavier's face,
+    shocked but trying hard to hold himself together (strained, not open-mouth).
+- 03:45 CAMERA EXPERIMENT (this video): the camera NEVER stops; reads as one continuous move. Inside a move it never
+  changes direction. When it must jump to another place, the transition carries the SAME direction + speed into the
+  new place (match-move). Overrides the "every cut changes move, size AND speed" validate rule for this video only.
+  SPEED GRAPH: eased speed ramps on the one path: slows (never stops) as it arrives on what it focuses on, drifts
+  slowly while that beat plays, then speeds up to leave for the next part.

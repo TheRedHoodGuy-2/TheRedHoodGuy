@@ -183,7 +183,7 @@ every message of his and every reply -> session log.
   default) + an always-on handheld layer (camera.js) + the character doing the work most of the time. The ref: 0.5%
   still frames, camera ~2.5x our speed, foreground sliding past for parallax. Gate: `python3 tools/motionstudy.py
   <check video> --crop .6` -> still frames < 2%, longest still run < 0.3 s; slow shots (speed < 1) need the character moving.
-- EVERY cut changes move, size AND speed (shots.js validate() must return nothing). Never the slow-push slideshow
+- EVERY cut changes move, size AND speed (shots.js validate() must return nothing). EXCEPTION nut_ban (Xavier 2026-11-30 03:45): one continuous camera move with a speed graph (slow on focus, fast between), direction kept through transitions (DIRECTOR_NOTES). Never the slow-push slideshow
   (Shadow Steps, 2026-11-19). Motion carries across cuts. Camera never parks; drift on holds.
 - One clear subject per shot; faces visible (never only a back); look room toward who they face; foreground /
   subject / background layers; the speaker's face reads. Long lens (fov 25-45 vertical), DOF focus on the eyes.
