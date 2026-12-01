@@ -7,10 +7,10 @@ Categories: every Xavier message filed by topic (one message can sit in several)
 - log/categories/camera.md (68 notes)
 - log/categories/captions_titles.md (47 notes)
 - log/categories/faces_characters_clothes.md (64 notes)
-- log/categories/posing_animation.md (97 notes)
+- log/categories/posing_animation.md (98 notes)
 - log/categories/script_story.md (76 notes)
 - log/categories/sound_music.md (99 notes)
-- log/categories/workflow_rules.md (87 notes)
+- log/categories/workflow_rules.md (88 notes)
 - log/categories/world_lighting.md (43 notes)
 
 ## Sessions
