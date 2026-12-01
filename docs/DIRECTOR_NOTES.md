@@ -619,3 +619,13 @@ defend every pixel of it, it does not get sent.
   metadata, no manual volume work). He loads the review video + his downloaded SFX into OUR tool, places cues where
   he hears them, exports JSON, sends it + any new SFX files. Claude then normalizes/levels/dims per the rules,
   converts to topics/<t>/sfx/cues2.json and mixes with tools/sfxmix2.py. -> Built: tools/sfx_editor.html.
+
+## 2026-12-01 05:46 (after the kitchen experiment)
+- KITCHEN EXPERIMENT: FAILED, SCRAPPED. Never mention it, nothing from it creeps into any video. We keep our current method.
+- CAMERA: our grammar stays. Next refinement direction (not now): even smoother, fewer cuts, more transitions - Ricks glides one moment to the next like one long take. "Very good" currently.
+- PC COMING: then Blender modelling/animation/render, real light bounces, bloom, real skies. Until then: try a proper bright light-blue sky with clouds in-engine.
+- SHOT PLANNER idea: divide each script into its natural time sections; per section ask what on screen keeps a viewer (action, not boring) each time the camera moves. Fold into CAMERA_BIBLE section 3 when we do the viral remake.
+- VIRAL REMAKE WORKFLOW (starts when he sends the video): analyze full video at 30fps - shots, scenes, focus, script (NOT camera, ours is set). Extract script, REWORD it (same story, our words, not cross-referenceable). Experiment to learn what works.
+- Thinking of changing BACKGROUND MUSIC and VOICE (wants more engaging voice). Waits on him.
+- BOY CHARACTER: jagged edges on his hand with the 3D hoodie - inspect, show 2D-hoodie version, find+fit a different 3D hoodie (nothing clipping).
+- SFX TAXONOMY research: realistic (how film studios spot sounds), camera (whoosh conventions), comic relief (meme SFX placement). Research docs -> BRAIN.
