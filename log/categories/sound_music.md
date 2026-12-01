@@ -375,3 +375,5 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-12-01 12:16** (2026-11-30_nut-ban.md): [12:16] fails the human check every time (Cloudflare on the course login in the built-in browser pane). Picked: Claude in Chrome.
 
 - **2026-12-01 12:42** (2026-11-30_nut-ban.md): [12:42] we may pause the innuendo, "may". I've allowed the site, proceed.
+
+- **2026-12-01 13:02** (2026-11-30_nut-ban.md): [13:02] Agrees: ours looked dim/darker/muddy vs their bright, wants it changed. Only sees .ts files in downloads. Asks: be them, from step zero to the final step, full workflow covering everything including the if-error-then-this branches. Notes they average 100-500K on TikTok but YouTube is spiky (one 7.3M, a few 1-3M, rest 30-70K).

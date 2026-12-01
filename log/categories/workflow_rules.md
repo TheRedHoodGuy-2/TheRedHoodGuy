@@ -348,3 +348,5 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-12-01 12:29** (2026-11-30_nut-ban.md): [12:29] Course email link never arrives, password forgotten; the only working session is in Edge; doesn't know how to move cookies to Chrome.
 
 - **2026-12-01 12:33** (2026-11-30_nut-ban.md): [12:33] ok done (Claude in Chrome extension installed in Edge, logged into the course)
+
+- **2026-12-01 13:02** (2026-11-30_nut-ban.md): [13:02] Agrees: ours looked dim/darker/muddy vs their bright, wants it changed. Only sees .ts files in downloads. Asks: be them, from step zero to the final step, full workflow covering everything including the if-error-then-this branches. Notes they average 100-500K on TikTok but YouTube is spiky (one 7.3M, a few 1-3M, rest 30-70K).
