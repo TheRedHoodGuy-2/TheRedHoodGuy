@@ -355,3 +355,5 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-12-01 07:11** (2026-11-30_nut-ban.md): [07:11] (hair close-up image) 1) The hair thing = strand lines with depth on a Roblox hair model, looks real/3D. 2) Decided: use the EXACT script + EXACT audio from the source video, post on a separate pre-warmed test channel to dodge the strike risk on main; build the video fast so he can post this morning. 3) Audio pipeline needs its own pack later (emotions are hard to generate); shot-retention pack also still to build.
 
 - **2026-12-01 07:17** (2026-11-30_nut-ban.md): [07:17] (Fish take mp3 attached) ok wtv bro
+
+- **2026-12-01 09:40** (2026-11-30_nut-ban.md): Okay, I have to see the video first in the low render format, in the review format, so I can like check it out. You get.
