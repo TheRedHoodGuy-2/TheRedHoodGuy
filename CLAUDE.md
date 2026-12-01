@@ -73,6 +73,8 @@ every message of his and every reply -> session log.
 - Clipping: near zero. Mild clipping is not acceptable.
 - Models are real: imported from a proper source (Roblox catalog / Creator Store, Poly Haven) or modelled after
   researching the real object. Never boxes + spheres passed off as a prop, garment, hair or tree.
+- R6 ONLY (Xavier 2026-12-01 06:04): never fit layered/deformation clothing meshes (modern avatar garments) onto our R6
+  bodies - they render as rigid bibs and clip the base body. Garments must be classic-rigid or our own 2D templates.
 - Reference channels (Gneef) are studied for FORMULA only. Never republish their scripts, premises, names or shots.
 - Cast is fixed (library/cast.json): the same person plays the same role in every video.
 

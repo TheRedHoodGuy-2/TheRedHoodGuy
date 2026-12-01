@@ -525,5 +525,17 @@
   "pants": 139566330228696,
   "wear": [],
   "faceSet": "alti:boy"
+ },
+ "boyHybrid": {
+  "base": "m005",
+  "name": "boy hybrid: painted 2D hoodie body + 3D hood/ropes/pocket only (Xavier 06:04 test)",
+  "skin": "#f0c09e",
+  "hair": [
+   7067588586
+  ],
+  "shirtTex": "assets/misc/boy_hoodie2d.png",
+  "pants": 139566330228696,
+  "wear": [],
+  "faceSet": "alti:boy"
  }
 }
