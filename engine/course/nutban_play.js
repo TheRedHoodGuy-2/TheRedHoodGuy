@@ -226,7 +226,7 @@ export function makePlay(X) {
     if (sh.place === 'rp' && t >= 40) {                                          // Ray cries, runs inside, slams the door
       const r = C.uncleRay;
       if (t < 42.2) { show(r); pose(r, mixPose(P.sob, P.breathe(t * 3), .15), 2.6, .55, -1.0, 0); r.root.position.y += .02 * Math.abs(Math.sin(t * 9)); face(r, 'sob'); }
-      else if (t < 43.1) { const w = walkPose(r, rayRun, t, { armL: [.15, .5, .85], armR: [-.15, .5, .85] }); r.root.position.y += X.deckLift ?? .55; face(r, 'sob'); r.root.visible = w.z > (X.rayGoneZ ?? -3.05); }
+      else if (t < 43.1) { own(r.root); const w = walkPose(r, rayRun, t, { armL: [.15, .5, .85], armR: [-.15, .5, .85] }); r.root.position.y += X.deckLift ?? .55; face(r, 'sob'); r.root.visible = w.z > (X.rayGoneZ ?? -3.05); }
       X.rpDoor(t < 43.25 ? -1.3 : -1.3 * (1 - ss(seg(t, 43.25, 43.42))) + (t > 43.42 ? .05 * Math.sin((t - 43.42) * 30) * Math.exp(-(t - 43.42) * 8) : 0)); X.porchLight(true);
     } else if (sh.place === 'rp') { X.rpDoor(0); X.porchLight(false); }
 
