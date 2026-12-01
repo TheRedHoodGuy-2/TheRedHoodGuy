@@ -157,7 +157,7 @@ export function mainStreet(root, o = {}) {
   // sidewalk props (front layer): bench, lamp posts, planters, hydrant, bin
   const bench = K.group(-4.2, 0, .7); { const k = kit(bench); for (let i = 0; i < 3; i++) k.rb(2, .07, .14, 0, .48, -.18 + i * .17, '#c98a4b', { r: .02 }); for (let i = 0; i < 2; i++) k.rb(2, .14, .06, 0, .7 + i * .2, -.3, '#c98a4b', { r: .02 }); for (const sx of [-.85, .85]) { k.box(.08, .48, .5, sx, .24, 0, '#2f3d4a'); k.box(.08, .5, .06, sx, .75, -.3, '#2f3d4a'); } }
   const lamp = (x, z) => { const g = K.group(x, 0, z), k = kit(g); k.cyl(.16, .2, .3, 0, .15, 0, '#2f4f3f', { seg: 12 }); k.cyl(.07, .07, 3.6, 0, 1.95, 0, '#2f4f3f', { seg: 10 }); k.rb(.4, .5, .4, 0, 3.95, 0, '#fff3c4', { r: .06, m: { emissive: '#ffe9a0', emissiveIntensity: .25 } }); k.cyl(.3, .18, .14, 0, 4.25, 0, '#2f4f3f', { seg: 4 }).rotation.y = Math.PI / 4; return g; };
-  lamp(-1.4, 1.5); lamp(6.2, 1.5); lamp(-9.4, 1.5);
+  lamp(-5.9, 1.5); lamp(6.2, 1.5); lamp(-9.4, 1.5);
   const planter = (x) => { K.rb(.9, .5, .9, x, .25, 1.2, '#b9b2a6', { r: .06 }); tree(K, x, 1.2, .62); };
   planter(-12.6); planter(1.6); planter(9.8);
   { const g = K.group(4.3, 0, 1.4), k = kit(g); k.cyl(.16, .18, .55, 0, .28, 0, '#e0302a', { seg: 14 }); k.sph(.17, 0, .58, 0, '#e0302a'); k.cyl(.07, .07, .4, 0, .38, 0, '#e0302a', { seg: 8 }).rotation.z = Math.PI / 2; }
@@ -280,7 +280,7 @@ export function livingRoom(root) {
   // the porch outside the door + the street backdrop (seen through the door and the window)
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 4), mat('#8a8f99', { roughness: .95 })); m.rotation.x = -Math.PI / 2; m.position.set(0, -.005, bz - 2); m.receiveShadow = true; P.add(m); }
   // front door (back wall, left): frame + hinged door (pivot at its left edge)
-  K.rb(1.3, 2.4, .14, dX, 1.2, bz + .04, '#ffffff', { r: .03 });
+  for (const sx of [-.6, .6]) K.rb(.14, 2.35, .16, dX + sx, 1.17, bz + .02, '#ffffff', { r: .03 }); K.rb(1.34, .14, .16, dX, 2.33, bz + .02, '#ffffff', { r: .03 });
   const door = K.group(dX - .5, 0, bz + .1); { const kd = kit(door); kd.rb(1.0, 2.2, .09, .5, 1.1, 0, '#e0784a', { r: .03 }); kd.rb(.7, .8, .03, .5, 1.5, .055, '#ea8a5c', { r: .03 }); kd.rb(.7, .6, .03, .5, .55, .055, '#ea8a5c', { r: .03 }); kd.sph(.055, .88, 1.05, .07, '#e8c24a'); }
   // window (back wall, right) with the outside behind it
   const outside = canvasTex(1024, 448, (g, w, h) => drawOutside(g, w, h, 'evening'));
