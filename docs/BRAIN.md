@@ -65,7 +65,7 @@ where they apply. Links are [[wikilinks]] so the repo opens as an Obsidian vault
 - Log: grep log/categories/sound_music.md for voice / mouth / lip.
 
 ### SOUND / MUSIC / MIX
-- [[research/sfx_sources|sfx_sources]], library/sfx_catalog.json, topics/<t>/sfx/cues.json.
+- [[research/sfx_sources|sfx_sources]], [[research/sfx_language|sfx_language]] (HOW to spot + place: realistic/camera/comic relief, 2026-12-01), library/sfx_catalog.json, topics/<t>/sfx/cues2.json.
 - Log: log/categories/sound_music.md.
 
 ### RENDER / FRAME CHECK / DELIVERY
