@@ -226,3 +226,5 @@ llet me see the script
 - **2026-12-01 07:03** (2026-11-30_nut-ban.md): [07:03] Original video is 2:59 but our Fish audio generates at 3:33 - did you elongate the script? If it's a hassle, just use the exact audio from the original video, it already has voiceover + background.
 
 - **2026-12-01 07:11** (2026-11-30_nut-ban.md): [07:11] (hair close-up image) 1) The hair thing = strand lines with depth on a Roblox hair model, looks real/3D. 2) Decided: use the EXACT script + EXACT audio from the source video, post on a separate pre-warmed test channel to dodge the strike risk on main; build the video fast so he can post this morning. 3) Audio pipeline needs its own pack later (emotions are hard to generate); shot-retention pack also still to build.
+
+- **2026-12-01 10:11** (2026-11-30_nut-ban.md): [10:11] If the video itself is ass nothing works; fix the video. Start with hair + materials. Build a 3D viewer artifact: he drops a file in and inspects in 3D himself. Lineup: male hairs, female hairs, clothing, fully clothed characters arranged in a pattern; he approves and we move on.
