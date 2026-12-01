@@ -62,3 +62,11 @@ Nothing here graduates to the rulebook until thatstudy is done and he confirms.
   the course's story/method side.
 - Course material pull: via his own logged-in browser on his laptop, never a cookie pasted in chat (logs are pushed
   to GitHub verbatim).
+
+## 2026-12-01 14:32 Xavier on ch2 Nut Ban review v1
+- "I approve this like crazy... far better than our own peanut video with the way the scenes are, the shots and
+  everything. It has more visual cues than our own video." -> the course planning (one Video Brief, a beat table where
+  every line has a drawable subject, a new shot every ~2 s on the words) beats our planning. Apply to ch1.
+- Hook note: a REAL jar filled with peanuts (not a plastic tub), and when it falls peanuts spread everywhere (done: glass
+  jar, ~160 spilled peanuts that stay on the sidewalk).
+- Ch1 mirror: night beats kept in his bedroom (living room + entry are separate walled rooms in House A); same beats, same seconds.
