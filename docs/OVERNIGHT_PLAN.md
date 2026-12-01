@@ -90,5 +90,5 @@ character bank, faces / lip sync, captions, SFX bank, scripts, long form.
 - [x] shared shot plan table, same beats both channels -> topics/nut_ban_ch2/shots.md
 - [x] ch2 test clip (first 10 s, lq) + 4 checks
 - [x] ch2 full review render (lq) + 6 checks, contact sheet check by check
-- [ ] ch1 version with bright look, same beats, own camera
-- [ ] commit everything; push only log/ + topic (ongoing OK). No finals.
+- [ ] ch1 version with bright look, same beats, own camera (HELD: waits for Xavier's OK on shots.md; prep done: ch1_look.json bright v2, ch1_map.md; one decision open: night beats in living room vs our bedroom)
+- [x] commit everything; push only log/ + topic (ongoing OK). No finals.
