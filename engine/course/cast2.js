@@ -2,6 +2,7 @@
 // flat colour clothes painted on the R6 atlas, smooth (no grain) plastic, a simple drawn face, blocky box hair and
 // accessories. No catalog assets. makeChar2(key) -> the same api as makeActor (root, rig, setFaceKit...), reusable.
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeR6, LAYOUT } from '../r6.js';
 import { poseRig } from '../rig.js';
 
@@ -92,13 +93,16 @@ export async function makeChar2(key, o = {}) {
   return a;
 }
 
-// a blocky squirrel with a tiny suitcase (from scratch)
-export function squirrel(fur = '#8a5530') {
+// a blocky squirrel with a tiny suitcase (from scratch, v2: curled bushy tail, cream belly + snout, ears). Faces +z.
+export function squirrel(fur = '#9a5a2c') {
   const g = new THREE.Group(), M = c => new THREE.MeshStandardMaterial({ color: c, roughness: .75 });
-  const b = (w, h, d, x, y, z, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
-  b(.22, .26, .32, 0, .2, 0, fur); b(.2, .2, .2, 0, .4, .14, fur); b(.05, .08, .05, -.06, .54, .14, fur); b(.05, .08, .05, .06, .54, .14, fur);
-  { const t = b(.24, .5, .16, 0, .42, -.24, shade(fur, 1.3)); t.rotation.x = -.35; const t2 = b(.22, .2, .16, 0, .7, -.14, shade(fur, 1.3)); } b(.04, .04, .02, -.05, .43, .245, '#111'); b(.04, .04, .02, .05, .43, .245, '#111');
-  b(.04, .14, .04, -.08, .06, .08, fur); b(.04, .14, .04, .08, .06, .08, fur); b(.04, .14, .04, -.08, .06, -.08, fur); b(.04, .14, .04, .08, .06, -.08, fur);
-  b(.16, .12, .05, .16, .22, .08, '#c0392b'); b(.06, .03, .02, .16, .3, .08, '#222');
+  const b = (w, h, d, x, y, z, c, r = .03) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.2, h / 2.2, d / 2.2)), M(c)); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+  const tail = shade(fur, 1.25), cream = '#f3dcb8';
+  b(.24, .28, .32, 0, .25, 0, fur, .07); b(.15, .2, .04, 0, .24, .16, cream, .02);
+  b(.23, .21, .21, 0, .46, .13, fur, .06); b(.11, .08, .07, 0, .42, .25, cream, .03); b(.04, .03, .02, 0, .45, .29, '#2a1a12', .01);
+  for (const s of [-1, 1]) { b(.05, .08, .04, s * .075, .59, .1, fur, .015); b(.045, .055, .02, s * .058, .49, .237, '#111111', .01); b(.015, .015, .01, s * .05, .505, .248, '#ffffff', .004); }
+  b(.2, .2, .18, 0, .3, -.24, tail, .07); b(.22, .24, .2, 0, .5, -.31, tail, .08); b(.2, .2, .18, 0, .69, -.25, tail, .07); b(.16, .14, .14, 0, .8, -.13, tail, .05);
+  for (const s of [-1, 1]) { b(.08, .14, .17, s * .11, .08, -.06, fur, .03); b(.06, .1, .06, s * .065, .07, .13, fur, .02); }
+  b(.17, .13, .05, .17, .2, .07, '#c0392b', .02); b(.07, .03, .02, .17, .28, .07, '#222222', .008);
   return g;
 }
