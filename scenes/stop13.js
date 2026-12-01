@@ -122,7 +122,7 @@ const SHOTS = [
   { a: 'Cap pulled', who: 'ghost', size: 'xclose', angle: 'low', move: 'push', speed: .5, tod: 'night', cam: { b: 1, p0: [1.05, 1.68, 8.0], p1: [1.2, 1.72, 8.02], l: 'ghostH', fov: 26 } },
   { a: 'and the hands', who: 'ghost', size: 'xclose', move: 'truckL', speed: 1.4, tod: 'night', cam: { b: 1, p0: [1.0, 1.7, 7.35], p1: [1.15, 1.7, 7.5], l: 'wheel', fov: 26 } },
   { a: 'Stop the bus', who: 'boy', size: 'medium', angle: 'low', move: 'punch', speed: 2.4, tod: 'night', cam: { b: 1, p0: [-.45, 1.6, 7.9], p1: [-.35, 1.65, 7.7], l: 'who', fov: 50 } },
-  { a: 'You passed', who: 'boy', size: 'close', move: 'truckR', speed: .6, tod: 'night', cam: { b: 1, p0: [.25, 1.98, 7.3], p1: [.05, 1.98, 7.35], l: 'who', fov: 30 } },
+  { a: 'You passed', who: 'boy', size: 'close', move: 'truckR', speed: .6, tod: 'night', cam: { b: 1, p0: [.3, 1.98, 7.65], p1: [.1, 1.98, 7.7], l: 'who', fov: 40 } },
   { a: 'Everyone passes', who: 'ghost', size: 'close', angle: 'high', move: 'push', speed: 1.4, tod: 'night', cam: { b: 1, p0: [.8, 1.95, 8.0], p1: [1.0, 1.9, 8.02], l: 'ghostH', fov: 30 } },
   { a: 'Eventually', who: 'ghost', size: 'xclose', angle: 'low', move: 'pull', speed: .5, tod: 'night', cam: { b: 1, p0: [1.2, 1.72, 8.05], p1: [1.35, 1.74, 8.05], l: 'ghostH', fov: 24 } },
   // ===== Stop 13 =====
@@ -151,7 +151,7 @@ const SHOTS = [
   { a: 'The girl in the old', who: 'edith', size: 'full', angle: 'low', move: 'craneDown', speed: .6, tod: 'night', cam: { rel: { d0: 2.8, h: .6, dh: -.6, az: -20, ly: -.35, fov: 36 } } },
   { a: 'Step off once', who: 'edith', size: 'close', move: 'push', speed: 1.2, tod: 'night', cam: { rel: { d0: 1.5, d1: 1.0, h: .1, az: 0, fov: 30 } } },
   { a: 'How long have', who: 'boy', size: 'close', angle: 'high', move: 'truckL', speed: .5, tod: 'night', cam: { p0: [3283.6, 2.3, -239.0], p1: [3283.3, 2.3, -239.0], l: 'who', fov: 30 } },
-  { a: 'Since 1964', who: 'wren', size: 'xclose', move: 'punch', speed: 1.8, tod: 'night' },
+  { a: 'Since 1964', who: 'wren', size: 'xclose', move: 'punch', speed: 1.8, tod: 'night', cam: { p0: [3279.1, 1.35, -237.4], p1: [3279.4, 1.25, -236.6], l: 'wrenL', fov: 34 } },
   { a: "I'm Edith", who: 'edith', size: 'xclose', angle: 'low', move: 'pull', speed: .4, tod: 'night', cam: { rel: { d0: .8, d1: 1.1, h: -.12, az: -10, fov: 28 } } },
   { a: 'The bus only returns', who: 'edith', size: 'medium', move: 'orbitL', speed: 1.1, tod: 'night', cam: { rel: { d0: 1.1, h: .3, az: 0, lat: -.25, fov: 38 } } },
   { a: 'It waits for them', who: 'bus', size: 'wide', angle: 'high', move: 'craneDown', speed: .5, tod: 'night', cam: { p0: [3279.2, 4.0, -235.8], p1: [3279.4, 3.2, -236.2], l: 'doorW', fov: 48 } },
@@ -434,7 +434,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     wheel: () => bw(1.7, 1.2, UD.L / 2 - .62, curT), signH: () => sign.position.clone().add(new THREE.Vector3(0, 2.7, 0)), door: () => bw(-2.6, 1.2, UD.L / 2 - UD.cab + .87, curT), doorW: () => bw(-2.8, 1.0, UD.L / 2 - UD.cab + .87, curT),
     street: () => new THREE.Vector3(3281, 1.2, -234), kidsC: () => new THREE.Vector3(3281, .9, -235.5), lastseat: () => bw(-1.5, 1.0, RS(6), curT), floorMid: () => bw(0, .4, -1.0, curT),
     busF: () => bw(0, 1.4, UD.L / 2 + .5, curT), busB: () => bw(0, 1.6, -UD.L / 2, curT), busMidW: () => bw(0, 1.4, 0, curT), suit: () => bag.position.clone(), feet: () => A.boy.a.root.position.clone().add(new THREE.Vector3(0, .15, 0)),
-    sunDir: () => new THREE.Vector3(3330, 6, -240), clockW: () => new THREE.Vector3(3229.9, 5.9, -229.9), bedL: () => new THREE.Vector3(BED[0], ROOM.y + .55, BED[1]), tag: () => tag.getWorldPosition(new THREE.Vector3()),
+    sunDir: () => new THREE.Vector3(3330, 6, -240), clockW: () => new THREE.Vector3(3229.9, 5.9, -229.9), wrenL: () => boxes[0].position.clone().add(new THREE.Vector3(0, 1.0, 0)), bedL: () => new THREE.Vector3(BED[0], ROOM.y + .55, BED[1]), tag: () => tag.getWorldPosition(new THREE.Vector3()),
   };
   let curT = 0;
   const subjectAt = (t, s) => { if (OBJ[s.who]) { curT = t; const o = OBJ[s.who](); return { x: o.p.x, y: o.p.y - 1.35, z: o.p.z, heading: o.h }; }
