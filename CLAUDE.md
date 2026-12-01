@@ -258,17 +258,6 @@ Re-renders after notes touch only the changed shots.
    Fix -> re-render -> re-check until a full pass finds nothing.
 8. Final: title (rule + emoji) + description. Commit topic (not frames / wav). Push per section 3.
 
-## 11c. Texture upgrade, modeler + set planner, downloader (Xavier 2026-12-01 10:39)
-- TEXTURE UPGRADE stage: after the review is approved, before the final render, apply engine/detail.js to every hair
-  and garment in the video. Finals only, never reviews.
-- MODELER: any new object/set piece = 10-20 reference images first, build, side-by-side compare render vs refs,
-  iterate until it matches. Inner and outer of a structure are SEPARATE models when shots need it (film cutout
-  interiors sized for our cast). SET PLANNER: per script, list locations, have/adapt/build, refs ordered, reviewer
-  gate before use. Objective objects get their real researched materials; one consistent texture style channel-wide.
-- SKY: bright light-blue + clouds everywhere outdoors by default; no more gray-blue.
-- DOWNLOADS: always via yt-dlp ON XAVIER'S LAPTOP (device_bash, python3 -m yt_dlp) into Downloads/RedHoodRefs/<topic>/.
-  Never report a cloud download error to him; the cloud cannot download YouTube.
-
 ## 11b. Studying reference videos (Xavier 2026-11-25)
 Every reference video is dissected with `tools/dissect.py` + the matching spec: `docs/DISSECT_ANIMATION.md` (real
 animators: posing, timing, spacing, acting, camera) or `docs/DISSECT_STORYTIME.md` (our niche: script, hook, camera, text,
