@@ -535,5 +535,34 @@
   "pants": 139566330228696,
   "wear": [],
   "faceSet": "alti:boy"
+ },
+ "s13_edith": {
+  "base": "f084",
+  "name": "Edith, 9, since 1964 (Stop 13)"
+ },
+ "s13_edithOld": {
+  "base": "f090",
+  "name": "old Edith, the bus driver at the end (Stop 13)"
+ },
+ "s13_ghost": {
+  "base": "m051",
+  "name": "the Stop 13 driver: pale, ancient uniform",
+  "skin": "#e7e3da"
+ },
+ "s13_driver": {
+  "base": "m021",
+  "name": "the regular Route 7 bus driver"
+ },
+ "s13_buddy": {
+  "base": "m029",
+  "name": "the boy's bus buddy"
+ },
+ "s13_dozer": {
+  "base": "m020",
+  "name": "back-row kid who dozed off (later at Stop 13)"
+ },
+ "s13_doormom": {
+  "base": "f008",
+  "name": "a mom waiting at a door that never opens"
  }
 }

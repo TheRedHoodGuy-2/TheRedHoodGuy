@@ -7,7 +7,7 @@ export const DUR = 1;
 export async function build({ scene, W: w, H: h, opts = {} }) {
   const g = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#5f8f4e', roughness: .95 })); g.receiveShadow = true; scene.add(g);
   const bus = busInterior({ rows: 7, cab: 2.6, pillar: '#f1c232' }); bus.position.y = .55; scene.add(bus);
-  const cab = S13.busCab(bus); cab.door.open(opts.door ?? 0);
+  const cab = S13.busCab(bus); const ext = S13.busExterior(bus); cab.door.open(opts.door ?? 0);
   const sign = S13.stop13Sign(); sign.position.set(-6, 0, 4); scene.add(sign);
   const post = S13.missingPosters(); post.position.set(-6, 0, 0); scene.add(post);
   ['WREN 1964', 'BRIGGS 1988', 'HOLLOWAY 1974'].forEach((s, i) => { const [n, y] = s.split(' '); const m = S13.mailbox(n, y, ['#1d3a2c', '#5a1f1f', '#1f2d4a'][i]); m.position.set(-8, 0, -2 + i * 1.2); m.rotation.y = Math.PI / 2; scene.add(m); });

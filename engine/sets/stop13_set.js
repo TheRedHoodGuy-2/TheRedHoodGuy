@@ -169,3 +169,47 @@ export function driverCap(badge = '7', color = '#1e2430') {
   const b = plate(c, .1, .1, { r: .3 }); b.position.set(0, .13, -.35); b.rotation.y = N; grp.add(b);
   return grp;
 }
+
+// ---------------- exterior skin on the SAME bus group (inside + outside are one object, so it can drive) ----------------
+// bus local: floor y 0 (bus sits .55 over the road), front +z, door gap on -x. Returns { lights(on), wheels[] }.
+export function busExterior(bus, { name = 'MAPLE RIDGE SCHOOLS', no = '7' } = {}) {
+  const { W, L, H, sillY, cab } = bus.userData, winTop = sillY + 1.15 + .08, zF = L / 2;
+  const yel = std('#f2b71f', .45, .1), blk = std('#141414', .5), chrome = std('#c9ccd0', .25, .7), tire = std('#151515', .85);
+  const g = new THREE.Group(); g.name = 'bus exterior'; bus.add(g);
+  const ox = W / 2 + .03, low = sillY + .04 + .12, lowC = (sillY + .04 - .12) / 2;   // skirt stops just under the floor: the wheels show below it (wheel-well read)
+  const doorZ0 = zF - cab + .25, dz1 = doorZ0 + 1.25;
+  for (const s of [-1, 1]) {
+    if (s < 0) { const la = doorZ0 + L / 2, lb = zF - dz1; g.add(B(.04, low, la, yel, s * ox, lowC, -L / 2 + la / 2)); g.add(B(.04, low, lb, yel, s * ox, lowC, zF - lb / 2)); }
+    else g.add(B(.04, low, L, yel, s * ox, lowC, 0));
+    g.add(B(.04, H + .1 - winTop, L, yel, s * ox, (H + .1 + winTop) / 2, 0));                      // band above the windows
+    for (const y of [.05, .5, sillY - .1]) g.add(B(.07, .07, s < 0 ? L - 1.9 : L, blk, s * (ox + .02), y, s < 0 ? -.95 : 0));   // black rub rails (thick enough, never slivers)
+    g.add(B(.07, .1, L, blk, s * (ox + .02), winTop + .02, 0));                                       // trim under the top band
+  }
+  // side lettering on the top band (both sides), number on the -x side by the door
+  const c = cv(2048, 160), x = c.getContext('2d'); x.clearRect(0, 0, 2048, 160); x.fillStyle = '#111'; font(x, 104, 900); x.fillText(name, 1024, 84);
+  for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(L * .7, .5), new THREE.MeshStandardMaterial({ map: tex(c), transparent: true, roughness: .5 })); m.position.set(s * (ox + .025), (H + winTop) / 2 + .05, 0); m.rotation.y = s * N / 2; g.add(m); }
+  // roof
+  g.add(B(W + .1, .14, L + .05, std('#f4f0e2', .5), 0, H + .12, 0));
+  // rear: lower + upper panels around the rear window, tail lights
+  g.add(B(W + .06, low, .05, yel, 0, lowC, -L / 2 - .03)); g.add(B(W + .06, H + .1 - winTop, .05, yel, 0, (H + .1 + winTop) / 2, -L / 2 - .03));
+  for (const s of [-1, 1]) { g.add(B((W - 1.0) / 2, 1.2, .05, yel, s * (W / 4 + .27), sillY + .6, -L / 2 - .03)); const tl = B(.3, .3, .06, new THREE.MeshStandardMaterial({ color: '#c01010', emissive: '#ff2020', emissiveIntensity: 0 }), s * (W / 2 - .4), .6, -L / 2 - .07); tl.name = 'tail'; g.add(tl); }
+  const sb = cv(1024, 160), sx = sb.getContext('2d'); sx.fillStyle = '#f2b71f'; sx.fillRect(0, 0, 1024, 160); sx.fillStyle = '#111'; font(sx, 120, 900); sx.fillText('SCHOOL BUS', 512, 86);
+  const rearTxt = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .4), new THREE.MeshStandardMaterial({ map: tex(sb), roughness: .5 })); rearTxt.position.set(0, H - .2, -L / 2 - .06); rearTxt.rotation.y = N; g.add(rearTxt);
+  // front: header with SCHOOL BUS, hood, grille, headlights, bumper
+  const frontTxt = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .4), new THREE.MeshStandardMaterial({ map: tex(sb), roughness: .5 })); frontTxt.position.set(0, H - .2, zF + .01); g.add(frontTxt);
+  g.add(B(W - .7, 1.3, 1.7, yel, 0, .15, zF + .85));                                                   // hood
+  g.add(B(W - .9, .7, .06, blk, 0, .1, zF + 1.71));                                                   // grille
+  for (let i = 0; i < 6; i++) g.add(B(W - 1.0, .05, .07, chrome, 0, -.15 + i * .1, zF + 1.74));
+  const heads = []; for (const s of [-1, 1]) { const hl = C(.17, .17, .08, new THREE.MeshStandardMaterial({ color: '#f4f2e6', emissive: '#fff4d6', emissiveIntensity: 0 }), 20); hl.rotation.x = N / 2; hl.position.set(s * (W / 2 - .75), .5, zF + 1.72); g.add(hl); heads.push(hl); }
+  g.add(B(W + .1, .25, .2, blk, 0, -.35, zF + 1.82));                                                  // bumper
+  g.add(B(W + .1, .25, .2, blk, 0, -.35, -L / 2 - .12));
+  // chassis + wheels
+  g.add(B(W - .4, .4, L - .6, blk, 0, -.3, 0));
+  const wheels = [];
+  for (const z of [zF + .6, -L / 2 + 3.0]) for (const s of [-1, 1]) { const w = new THREE.Group(); const t = C(.55, .55, .42, tire, 24); t.rotation.z = N / 2; w.add(t); const hub = C(.26, .26, .44, chrome, 16); hub.rotation.z = N / 2; w.add(hub); w.position.set(s * (W / 2 - .3), 0, z); g.add(w); wheels.push(w); }
+  // STOP arm folded flat on the -x side, by the driver window
+  const oc = cv(256, 256), ox2 = oc.getContext('2d'); ox2.fillStyle = '#c8102e'; ox2.beginPath(); for (let i = 0; i < 8; i++) { const a = i * N / 4 + N / 8; ox2.lineTo(128 + Math.cos(a) * 120, 128 + Math.sin(a) * 120); } ox2.fill(); ox2.fillStyle = '#fff'; font(ox2, 70, 900); ox2.fillText('STOP', 128, 132);
+  const arm = new THREE.Mesh(new THREE.PlaneGeometry(.55, .55), new THREE.MeshStandardMaterial({ map: tex(oc), transparent: true, side: THREE.DoubleSide })); arm.position.set(ox + .05, sillY - .1, zF - 1.9); arm.rotation.y = N / 2; g.add(arm);   // US stop arm: driver's side
+  const lights = on => { for (const h of heads) h.material.emissiveIntensity = on ? 2.2 : 0; g.traverse(o => { if (o.name === 'tail') o.material.emissiveIntensity = on ? 1.6 : 0; }); };
+  return { g, lights, wheels };
+}
