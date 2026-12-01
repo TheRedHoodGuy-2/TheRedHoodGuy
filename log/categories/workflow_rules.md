@@ -342,3 +342,5 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-12-01 11:54** (2026-11-30_nut-ban.md): [11:54] Paid for a course on this; their steps are WAY different; may be a full channel remake. PAUSE everything just done or planned, don't scrap. Log the full convo, check everything needing push is pushed, original workflow untouched, back everything up to GitHub. First we learn from someone already printing views; he'll send ALL the course videos.
 
 - **2026-12-01 12:09** (2026-11-30_nut-ban.md): [12:09] https://blockstorydojo.com/course/ . Asks: does Blender in the cloud render as fast as / faster than our normal renders (assumes cloud is stacked)? Confirms the split: second channel = exact course method; main channel keeps our base model, characters, hairs, clothing textures, faces, sets; takes their scripting method.
+
+- **2026-12-01 12:16** (2026-11-30_nut-ban.md): [12:16] fails the human check every time (Cloudflare on the course login in the built-in browser pane). Picked: Claude in Chrome.

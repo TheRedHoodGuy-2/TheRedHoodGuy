@@ -371,3 +371,5 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-12-01 12:06** (2026-11-30_nut-ban.md): [12:06] Course uses Blender, builds characters + sets themselves, no pulled models. Plan: second YouTube channel follows the course start to end; main channel keeps our engine/models/scenes and only adopts the story/method. Asks if he can give the course site link + his cookie so I pull everything (videos, prompts, PDFs).
 
 - **2026-12-01 12:09** (2026-11-30_nut-ban.md): [12:09] https://blockstorydojo.com/course/ . Asks: does Blender in the cloud render as fast as / faster than our normal renders (assumes cloud is stacked)? Confirms the split: second channel = exact course method; main channel keeps our base model, characters, hairs, clothing textures, faces, sets; takes their scripting method.
+
+- **2026-12-01 12:16** (2026-11-30_nut-ban.md): [12:16] fails the human check every time (Cloudflare on the course login in the built-in browser pane). Picked: Claude in Chrome.

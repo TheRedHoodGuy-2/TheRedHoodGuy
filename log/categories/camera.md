@@ -283,3 +283,5 @@ hip side as butt EXAMPLE: myPose: { armL: { r: [-0.783, 0, 0.112] }, armR: { r: 
 - **2026-12-01 10:52** (2026-11-30_nut-ban.md): [10:52] Angry I wrote experiment content into DIRECTOR_NOTES + CLAUDE.md: those stay untouched until the experiment is confirmed complete. Pipeline: each stage has a singular goal; a blind reviewer between every stage so nobody pushes rubbish forward. Pause premise/script/audio stages (return at analytics time). Build now: set planner, modeling, shot plans, staging, down to the blind frame check, extensively. He may set Fable 5 to max; 12% of session used, resets 3:10pm; one weekly reset left, saving it. Asks what I think.
 
 - **2026-12-01 11:55** (2026-11-30_nut-ban.md): [auto] C12 blind frame-check verdict landed.
+
+- **2026-12-01 12:16** (2026-11-30_nut-ban.md): [12:16] fails the human check every time (Cloudflare on the course login in the built-in browser pane). Picked: Claude in Chrome.
