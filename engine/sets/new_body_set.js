@@ -17,9 +17,9 @@ const painted = (c, r = .45) => new THREE.MeshStandardMaterial({ color: c, rough
 // ribbed rubber aisle, green vinyl high-back benches both sides, window band with thick pillars (NOT thin far geometry:
 // pillars are .09 m), curved cream ceiling with dome lights, driver fence + dash hint at the front.
 // Length sized for 5 rows. The set is OPEN glass: park it on a town street so every window sees houses.
-export function busInterior({ rows = 5 } = {}) {
+export function busInterior({ rows = 5, cab = 0, pillar = null } = {}) {   // cab > 0 (Stop 13, 2026-12-01): open front cab of that depth (driver, door gap on -x); pillar: window-pillar colour
   const g = new THREE.Group(); g.name = 'bus interior';
-  const W = 5.4, L = rows * 1.55 + 3.2, H = 3.0, sillY = 1.15, winH = 1.15;   // Roblox-bus wide: a bench must hold two R6 kids side by side (R6 is 1.36 m across the arms)
+  const W = 5.4, L = rows * 1.55 + 3.2 + cab, H = 3.0, sillY = 1.15, winH = 1.15;   // Roblox-bus wide: a bench must hold two R6 kids side by side (R6 is 1.36 m across the arms)
   const cream = painted('#e8e4d8', .5), green = new THREE.MeshStandardMaterial({ color: '#2f5d46', roughness: .55 }),
     greenDark = new THREE.MeshStandardMaterial({ color: '#27493a', roughness: .6 }), steel = new THREE.MeshStandardMaterial({ color: '#8d9298', metalness: .6, roughness: .35 }),
     rubber = mat('concrete', { color: '#3a3a3c', size: 1 }), glassM = new THREE.MeshPhysicalMaterial({ color: '#cfe4f2', transparent: true, opacity: .14, roughness: .05, side: THREE.DoubleSide });
@@ -28,10 +28,13 @@ export function busInterior({ rows = 5 } = {}) {
   g.add(B(.9, .012, L, matte('#2c2c2e'), 0, .007, 0));
   // walls: below the sill solid, window band above with pillars, then roof cove
   for (const s of [-1, 1]) {
-    g.add(B(.08, sillY, L, cream, s * (W / 2 - .04), sillY / 2, 0, .01));                       // lower panel
+    if (cab && s < 0) { const dz0 = L / 2 - cab + .25, dz1 = dz0 + 1.25, la = dz0 + L / 2, lb = L / 2 - dz1;   // door gap in the -x lower panel (the stairwell)
+      g.add(B(.08, sillY, la, cream, s * (W / 2 - .04), sillY / 2, -L / 2 + la / 2, .01)); g.add(B(.08, sillY, lb, cream, s * (W / 2 - .04), sillY / 2, L / 2 - lb / 2, .01)); }
+    else g.add(B(.08, sillY, L, cream, s * (W / 2 - .04), sillY / 2, 0, .01));                       // lower panel
     g.add(B(.1, .09, L, steel, s * (W / 2 - .05), sillY + .02, 0, .01));                        // sill rail
     const nWin = Math.round(L / 1.35);
-    for (let i = 0; i <= nWin; i++) g.add(B(.09, winH, .09, cream, s * (W / 2 - .045), sillY + winH / 2 + .04, -L / 2 + i * (L / nWin), .01));  // pillars (thick, never slivers)
+    const pil = pillar ? painted(pillar, .4) : cream;
+    for (let i = 0; i <= nWin; i++) g.add(B(.09, winH, .09, pil, s * (W / 2 - .045), sillY + winH / 2 + .04, -L / 2 + i * (L / nWin), .01));  // pillars (thick, never slivers)
     g.add(B(.02, winH, L, glassM, s * (W / 2 - .045), sillY + winH / 2 + .04, 0));              // one glass band
     g.add(B(.09, H - sillY - winH - .1, L, cream, s * (W / 2 - .045), (H + sillY + winH) / 2, 0, .01)); // above the windows
   }
@@ -44,7 +47,7 @@ export function busInterior({ rows = 5 } = {}) {
   g.add(B(W, H - sillY - winH - .1, .1, cream, 0, (H + sillY + winH) / 2, -L / 2 + .05, .01));
   for (const s of [-1, 1]) g.add(B(W / 2 - .55, winH, .1, cream, s * (W / 4 + .27), sillY + winH / 2 + .04, -L / 2 + .05, .01));
   g.add(B(1.0, winH, .02, glassM, 0, sillY + winH / 2 + .04, -L / 2 + .05));
-  g.add(B(W, H, .1, cream, 0, H / 2, L / 2 - .05, .01));   // front bulkhead behind the driver (we never shoot forward)
+  if (!cab) g.add(B(W, H, .1, cream, 0, H / 2, L / 2 - .05, .01));   // front bulkhead behind the driver (we never shoot forward)
   // benches: green vinyl high backs on steel legs, both sides, aisle in the middle
   const BW = 2.2;
   const seat = (x, z) => { const b = new THREE.Group();
@@ -57,7 +60,7 @@ export function busInterior({ rows = 5 } = {}) {
   const seats = [];
   for (let i = 0; i < rows; i++) { const z = -L / 2 + 1.6 + i * 1.55;
     for (const s of [-1, 1]) { const sx = s * (W / 2 - .1 - BW / 2); const b = seat(sx, z); g.add(b); seats.push({ x: sx, z, side: s, row: i, seatY: .69 }); } }   // backs at -z: everyone faces the front (+z)
-  g.userData = { W, L, H, seats, sillY };
+  g.userData = { W, L, H, seats, sillY, cab };
   return g;
 }
 
