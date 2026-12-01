@@ -44,3 +44,15 @@ studio, much simpler, and the renderer is the big difference.
 - Their STORY method differs from ours in 3 big ways: slower pace (150-180 vs 260 wpm), resolved arcs with a
   payoff instead of cliffhangers, and >1 min always. Worth testing on the main channel first.
 - Our decode-game finding (WHO WAS HE CLAPPING) is NOT in their course (their prompts are family-friendly). Keep it.
+
+## Visual read of the course videos (contact sheets of L02/12/13/14/15/17/22; videos + PDFs on Xavier's laptop:
+## Downloads/RedHoodRefs/course/videos (22 lessons, 1080p .ts) + PDFs; sheets/ there. Not committed.)
+- Their example renders are SIMPLER than ours: plain box characters with flat-colour clothes, drawn faces, simple
+  hair; low-poly town, bright green grass, saturated blue sky, high-key soft light (EEVEE + Standard view transform).
+- What they have that we lack: clean, bright, saturated, uncluttered frames; soft shadows/AO everywhere; characters
+  that read instantly by colour block (Dad blue, Mom red, Leo yellow, Ivy pink). Readability > detail.
+- What we have that they lack: real Roblox assets (hair, 3D clothes, faces), a lived-in town, more detailed sets.
+- So the second channel is not a quality upgrade by default; it's a different, cleaner look. The lesson for the main
+  channel: brighter, more saturated, colour-coded cast, less murk.
+
+## 12:42 Xavier: the innuendo/decode-game "may" be paused. Not decided.
