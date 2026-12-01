@@ -34,3 +34,25 @@
   PREMISE + a SHAREABLE MOMENT, decided before any frame renders.
 - Every future script gets judged on: transformation/sus edge present? what exact moment gets sent to a friend?
   predicted comment war? Then retention craft.
+
+## The winner's comments (219 pulled): WHY Clap ran
+Nearly every comment is the same game: decoding the unstated innuendo. The audience splits into five roles and
+each role writes its own comment:
+- Decoders: "Nahh bro clapping cheeks" (75 likes), "he was clapping her"
+- Deniers / plausible-deniability jokes: "the wind was pretty strong today", "What if they were clapping for a birthday?"
+- Moralizers: "Everyone get your minds out of the gutter", "im not dirty minded... IM NOT DIRTY MINDED"
+- Riffers (running joke formats): "Doc I hear it again...", "HUSS HUSS HUSS", "That's enough internet for today"
+- Lore-pokers (loophole questions): "Wait, how are babies born then?" (50 likes), "All parents are arrested" (38),
+  top comment "Ayo what do you mean bye that howd you get here" (101)
+One comment states the share mechanic in plain text: "im so sending this to the gc and my mom".
+
+## THE FORMULA (what 686K actually was)
+An "In this town X is banned" rule where X carries a loud UNSTATED double meaning, played totally straight by the
+video. The viewer decodes it alone, feels clever/guilty, then comments to perform their decoding and sends it to a
+friend to test THEM. Participation is the product; the story is the delivery vehicle.
+- Insinuate-never-state is not just a safety rule, it IS the growth engine. The one video that NAMED the sus out
+  loud (NO NUT NOVEMBER) got suppressed on TikTok and gave viewers nothing to decode: 343 views.
+- Gender Swap ran on the same engine with identity instead of innuendo (debate instead of decoding).
+- Lucky Me / Do-Overs had clean premises with nothing to decode or debate: 0-12 shares, jail.
+- Guardrails stay absolute: deniable on its face, never explicit, no kid characters near the sus, cast 18+. The
+  deniability is also what keeps it monetizable and un-suppressed.
