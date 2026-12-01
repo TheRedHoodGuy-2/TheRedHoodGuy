@@ -100,6 +100,24 @@ function skyDome(parent, top, mid, bottom) {
 const tileTex = (col, line, n = 1) => canvasTex(256, 256, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 6; g.strokeRect(0, 0, w, h); }, { repeat: [n, n] });
 function ground(K, w, d, x, z, color, y = 0, map) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), map ? new THREE.MeshStandardMaterial({ map, roughness: .9 }) : mat(color, { roughness: .95 })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; K.parent.add(m); return m; }
 
+// a real glass jar packed with peanuts (red lid, paper label) + the instanced spill of loose peanuts for the slap
+export function peanutJar() {
+  const jar = new THREE.Group(), PEA = new THREE.SphereGeometry(.022, 8, 6); PEA.scale(1, 1.75, 1);
+  const peaM = new THREE.MeshStandardMaterial({ color: '#d9a066', roughness: .75 });
+  { const k = kit(jar);
+    const glass = new THREE.MeshStandardMaterial({ color: '#e8f6ff', roughness: .05, metalness: 0, transparent: true, opacity: .28, depthWrite: false });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .22, 24, 1, true), glass); body.position.y = .11; body.renderOrder = 2; jar.add(body);
+    const bot = new THREE.Mesh(new THREE.CircleGeometry(.1, 24), glass); bot.rotation.x = Math.PI / 2; bot.position.y = .002; jar.add(bot);
+    const lid = k.cyl(.105, .105, .05, 0, .245, 0, '#d8342c', { seg: 24 }); lid.name = 'lid';
+    const inner = new THREE.InstancedMesh(PEA, peaM, 70); const q = new THREE.Object3D(); let rs = 7; const R = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 70; i++) { const r = .075 * Math.sqrt(R()), a = R() * 6.283; q.position.set(Math.cos(a) * r, .02 + (i / 70) * .19, Math.sin(a) * r); q.rotation.set(R() * 3, R() * 3, R() * 3); q.updateMatrix(); inner.setMatrixAt(i, q.matrix); }
+    inner.castShadow = true; jar.add(inner); jar.userData.inner = inner;
+    const lab = new THREE.Mesh(new THREE.CylinderGeometry(.102, .102, .085, 24, 1, true, -1.1, 2.2), new THREE.MeshStandardMaterial({ map: signTex('PEANUTS', { w: 512, h: 200, bg: '#fff4dc', fg: '#a0522d', border: '#a0522d', px: 120, radius: 10 }), roughness: .7 })); lab.position.y = .1; lab.rotation.y = Math.PI / 2 + Math.PI; jar.add(lab);
+  }
+  const spill = new THREE.InstancedMesh(PEA, peaM, 160); spill.castShadow = true; spill.visible = false;
+  return { jar, spill };
+}
+
 // ---------- MAIN STREET (+ the nut shop + the giant calendar) ----------
 function shop(K, x, w, h, col, name, o = {}) {
   const g = K.group(x, 0, -4), k = kit(g), trim = o.trim || '#ffffff';
@@ -166,20 +184,7 @@ export function mainStreet(root, o = {}) {
   const nut = S[2], boards = [];
   for (let i = 0; i < 4; i++) { const b = K.rb(nut.ww + .35, .27, .06, -2.1 + nut.wx, 2.15 - i * .42, -3.86, i % 2 ? '#c99a62' : '#b98852', { r: .02 }); b.rotation.z = (i % 2 ? -1 : 1) * .06; b.visible = false; boards.push(b); }
   // the peanut jar (scene 1 prop): separate so the scene can throw it
-  // a real glass jar packed with peanuts, red lid, paper label; + a spill of loose peanuts for the slap
-  const jar = new THREE.Group(), PEA = new THREE.SphereGeometry(.022, 8, 6); PEA.scale(1, 1.75, 1);
-  const peaM = new THREE.MeshStandardMaterial({ color: '#d9a066', roughness: .75 });
-  { const k = kit(jar);
-    const glass = new THREE.MeshStandardMaterial({ color: '#e8f6ff', roughness: .05, metalness: 0, transparent: true, opacity: .28, depthWrite: false });
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .22, 24, 1, true), glass); body.position.y = .11; body.renderOrder = 2; jar.add(body);
-    const bot = new THREE.Mesh(new THREE.CircleGeometry(.1, 24), glass); bot.rotation.x = Math.PI / 2; bot.position.y = .002; jar.add(bot);
-    const lid = k.cyl(.105, .105, .05, 0, .245, 0, '#d8342c', { seg: 24 }); lid.name = 'lid';
-    const inner = new THREE.InstancedMesh(PEA, peaM, 70); const q = new THREE.Object3D(); let rs = 7; const R = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 70; i++) { const r = .075 * Math.sqrt(R()), a = R() * 6.283; q.position.set(Math.cos(a) * r, .02 + (i / 70) * .19, Math.sin(a) * r); q.rotation.set(R() * 3, R() * 3, R() * 3); q.updateMatrix(); inner.setMatrixAt(i, q.matrix); }
-    inner.castShadow = true; jar.add(inner); jar.userData.inner = inner;
-    const lab = new THREE.Mesh(new THREE.CylinderGeometry(.102, .102, .085, 24, 1, true, -1.1, 2.2), new THREE.MeshStandardMaterial({ map: signTex('PEANUTS', { w: 512, h: 200, bg: '#fff4dc', fg: '#a0522d', border: '#a0522d', px: 120, radius: 10 }), roughness: .7 })); lab.position.y = .1; lab.rotation.y = Math.PI / 2 + Math.PI; jar.add(lab);
-  }
-  const spill = new THREE.InstancedMesh(PEA, peaM, 160); spill.castShadow = true; spill.visible = false; P.add(spill);
+  const { jar, spill } = peanutJar(); P.add(spill);
   P.add(jar); jar.visible = false;
   // back layer: houses + trees + hills beyond the roofline
   const bk = ['#e8d5b7', '#d4e4f7', '#f2d0d9', '#d9ecd0'];
