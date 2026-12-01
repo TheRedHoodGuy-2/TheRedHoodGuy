@@ -21,7 +21,21 @@ const res = await page.evaluate(([T0, T1, LIST]) => { globalThis.LIST = LIST;
       if (p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { notes.push(`${f}:offscreen(${p.x.toFixed(2)},${p.y.toFixed(2)})`); continue; }
       const top = head.clone().add(new THREE.Vector3(0, .3, 0)).project(cam), size = Math.abs(top.y - p.y) / 2;
       if (size < .03) notes.push(`${f}:tiny(${(size * 100).toFixed(1)}%)`);
-      const dir = head.clone().sub(cam.position), dist = dir.length(); rc.set(cam.position, dir.normalize()); rc.near = .05; rc.far = dist - .25; rc.near = .05;
+      // WHOLE-BODY check (2026-12-01): head, torso, hands, feet each raycast; report how much of the body is hidden
+      const P = a.a.rig.parts, pts = [['head', head]];
+      for (const [nm, part, off] of [['torso', P.torso, 0], ['handL', P.armL, -.55], ['handR', P.armR, -.55], ['feet', P.legL, -.55]])
+        if (part) { const v = part.getWorldPosition(new THREE.Vector3()); v.y += off * (a.a.root.scale?.x || 1); pts.push([nm, v]); }
+      const blockedPts = [];
+      for (const [nm, pt] of pts) {
+        const d2 = pt.clone().sub(cam.position), dd = d2.length(); rc.set(cam.position, d2.normalize()); rc.near = .05; rc.far = dd - .2;
+        const hit2 = rc.intersectObject(D.scene, true).find(h => vis(h.object) && h.object.isMesh && !inside(h.object, a.a.root) && (h.object.material?.opacity ?? 1) > .3);
+        if (hit2) blockedPts.push(nm);
+      }
+      // flag only what the shot SIZE promises to show: head/torso always; limbs only on full/wide shots
+      const limbsBlocked = blockedPts.filter(n => !['head', 'torso'].includes(n));
+      if (blockedPts.includes('head') || blockedPts.includes('torso') || (['wide', 'full'].includes(s.size) && limbsBlocked.length >= 2))
+        notes.push(`${f}:body-hidden(${blockedPts.join('+')})`);
+      const dir = head.clone().sub(cam.position), dist = dir.length(); rc.set(cam.position, dir.normalize()); rc.near = .05; rc.far = dist - .25;
       const hit = rc.intersectObject(D.scene, true).find(h => vis(h.object) && h.object.isMesh && !inside(h.object, a.a.root) && (h.object.material?.opacity ?? 1) > .3 && !h.object.material?.colorWrite === false);
       const self = rc.intersectObject(a.a.root, true).find(h => vis(h.object) && h.object.isMesh && !inside(h.object, a.a.rig.parts.head) && h.distance < dist - .3);
       if (self) notes.push(`${f}:self-block@${self.distance.toFixed(2)}`);
