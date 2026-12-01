@@ -359,3 +359,5 @@ sont go rendering for another hour ro , on a precheck vid
 - **2026-12-01 09:40** (2026-11-30_nut-ban.md): Okay, I have to see the video first in the low render format, in the review format, so I can like check it out. You get.
 
 - **2026-12-01 09:15** (2026-11-30_nut-ban.md): [09:15] Stop 13 review is terrible; we are far off the YouTube guys. Solidify everything up to the last good video (Nut Ban) - push it, update the skill, that state must keep working no matter what. From here on: experiments (hair, camera, sets, SFX, shots, skills/committee), one at a time on Fable 5, each perfect before the next, no hours-long solo runs. Also find out WHY reference analysis comes out trash and why videos ship with obvious defects (characters behind walls hair-only, bad posing/placement, bus model ass, sleeping kid shown over and over). Third overhaul.
+
+- **2026-12-01 10:23** (2026-11-30_nut-ban.md): [10:23, with screenshot of blurry plaid pants] I don't see it. Lines yes, but not sharper/high texture. Everything looks low quality. Maybe the glb or the lighting.
