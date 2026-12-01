@@ -635,3 +635,10 @@ defend every pixel of it, it does not get sent.
 - COMMITTEE/SKILL PIPELINE (EXPERIMENTAL, not built, awaits his approval of my design): stage specialists (script -> shots -> camera -> VFX -> 2D -> faces -> SFX -> models/props; audio dept later with fish.audio), each trained for retention in its own field, run as sequential stage gates. Must not raise token cost; if it does, scrap.
 - MATERIAL idea (experiment, later): detail normal maps on pulled assets - hair strand lines, fabric weave on clothing - keeping shapes/textures as pulled.
 - REMAKE 1 = "Stop 13" (viral source, 150 s): clone exactly with our models + our voice, side by side looks the same. Kids = scaled-down models. Keep source length for the experiment. Hook has a camera hit + SFX on frame 1 (verify in 30fps hook pass).
+
+## 2026-12-01 09:15 (Xavier, after the Stop 13 review): SOLIDIFY, THEN EXPERIMENTS
+- Stop 13 review = terrible. Verdict accepted. Everything up to the LAST GOOD VIDEO (Nut Ban, 2026-11-30) is PERFECT and is now frozen: git tag `solid-nutban-2026-11-30` + branch `solid` at b85d393. That state must keep working NO MATTER WHAT. Nut Ban camera grammar = the standard.
+- Everything after that tag (kitchen: scrapped; hoodie hybrids: dormant; Stop 13 scene/sets: experimental) is EXPERIMENT LAND. Experiments never touch the production path: new files or clearly-optional flags only; cast.json/engine edits must leave every pre-tag scene rendering identical.
+- Working mode from now: ONE experiment at a time, Xavier present, each proven perfect before the next. No hours-long solo runs that end in bullshit. Model: Fable 5.
+- Experiment list (his): hair/materials, camera, sets (bus model was ass), SFX, shots/retention skill packs, sky/water, the committee/skill pipeline.
+- STANDING PROBLEM TO SOLVE FIRST: why reference analysis does not transfer to output, and why videos ship with obvious defects (characters behind walls with only hair showing, bad posing/placement, dozer shown over and over in the open instead of the source's shot variety).

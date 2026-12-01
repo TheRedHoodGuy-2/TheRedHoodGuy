@@ -304,3 +304,6 @@ Next phase: 7 faces / face animation / lip sync.
   goes), library/music/ (regular track), library/brand/channel_avatar.jpg, research/caption_reference_2026-11-27.mp4.
   OPEN: vine boom SFX never received (ask for it). Subscribe character changes per video; pose stays selfie_wave_v1 until
   he sends a new pose + screenshot.
+
+## 2026-12-01: solid line drawn
+Solid = tag solid-nutban-2026-11-30 (b85d393). Stop 13 review rejected; everything after the tag is experimental. Next: diagnose analysis->output failure, then experiments one by one with Xavier.
