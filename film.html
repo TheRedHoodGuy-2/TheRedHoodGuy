@@ -37,8 +37,22 @@ window.tLoad = performance.now();
 // video mode: tools/render.mjs calls renderFrame(t) for each frame it still needs
 // a scene with a camera rig (engine/camera.js) gets dissolves: the outgoing shot is drawn too and blended in
 const mixCv = document.createElement('canvas'), mixCx = mixCv.getContext('2d');
+// EXPERIMENT (2026-12-01, opt-in only, off unless spec.bright is set): the "bright look" test after the BlockStory course.
+// Applied after the scene's own per-frame grade so it wins; production renders never set spec.bright.
+const BRIGHT = spec.bright ? Object.assign({ expMul: 1.18, contrast: 1.0, saturation: 1.22, tintAmt: 0, lift: [.035, .035, .04], gain: [1.02, 1.01, 1.0], grain: 0, ca: 0, bloom: .08, aperture: .4, black: 0 }, spec.bright === true ? {} : spec.bright) : null;
+const cleanOnce = { done: false };
+const cleanWorld = () => {   // the course look: neutral white light, strong soft fill, smooth (non-grainy) surfaces
+  if (!BRIGHT || !BRIGHT.clean) return;
+  scene.traverse(o => {
+    if (o.isDirectionalLight) { o.color.set('#ffffff'); if (!o.userData._b) { o.userData._b = o.intensity; } o.intensity = o.userData._b * .8; }
+    if (o.isHemisphereLight) { o.color.set('#e9f3ff'); o.groundColor.set('#cfc8bd'); if (!o.userData._b) o.userData._b = o.intensity; o.intensity = Math.max(1.6, o.userData._b * 2.4); }
+    if (!cleanOnce.done && o.isMesh) for (const m of [].concat(o.material || [])) { if (m.normalScale) m.normalScale.multiplyScalar(.15); if (m.bumpScale) m.bumpScale *= .15; }
+  });
+  cleanOnce.done = true;
+};
+const brighten = () => { cleanWorld(); if (!BRIGHT || !S.post) return; const P = S.post; P.exposure = (P.exposure || 1) * BRIGHT.expMul; for (const k of ['contrast', 'saturation', 'tintAmt', 'lift', 'gain', 'grain', 'ca', 'bloom', 'black']) P[k] = BRIGHT[k]; if (P.aperture) P.aperture *= BRIGHT.aperture; };
 window.renderFrame = t => {
-  const moved = S.update ? S.update(t) : false;
+  const moved = S.update ? S.update(t) : false; brighten();
   renderer.shadowMap.autoUpdate = false; if (moved || !window._shadowsDone) { renderer.shadowMap.needsUpdate = true; window._shadowsDone = true; }
   const info = S.rig ? S.rig.apply(S.camera, t) : null;
   if (info?.mix) {
