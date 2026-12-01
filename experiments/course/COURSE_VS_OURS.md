@@ -83,3 +83,8 @@ studio, much simpler, and the renderer is the big difference.
    shot). Cheap to adopt.
 2. Their "Standard" view transform + bright soft light is why their frames pop; our GRADE is deliberately darker.
 3. The arc + payoff + 150-180 wpm + >1 min is the biggest change on offer for the main channel.
+
+## 13:02 Full workflow doc written (Claude Docs artifact "The BlockStory Dojo Workflow, Step 0 to Upload",
+## https://claude.ai/artifact/Mb88mbfnJ62DFkES87Np7W): phases 0-14 with gates + if/then branches, master error table,
+## why their TikTok is steady vs YouTube spiky. Lesson videos remuxed to playable mp4 in Downloads/RedHoodRefs/course/mp4/.
+## Xavier: our look is dim/muddy vs their bright; wants that fixed.
