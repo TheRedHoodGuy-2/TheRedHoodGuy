@@ -3,7 +3,7 @@
 import { openPage, load } from './lib/browser.mjs';
 const { browser, page } = await openPage({ width: 120, height: 200 });
 await load(page, `film.html?spec=${encodeURIComponent(JSON.stringify({scene:process.argv[2]}))}`);
-const r = await page.evaluate(async ([SCENE, DUR]) => { const S = window.__S, A = S.dbg.A; const M = await import('/scenes/' + SCENE + '.js'); const cuts = M.SHOTS.map(s => s.t);
+const r = await page.evaluate(async ([SCENE, DUR]) => { const S = window.__S, A = S.dbg.A; const M = await import('/scenes/' + SCENE + '.js'); const cuts = (S.dbg.SH || M.SHOTS).map(s => s.t);
   const out = []; let prev = {};
   for (let f = 0; f < DUR * 30; f++) { const t = f / 30; S.update(t);
     for (const [n, a] of Object.entries(A)) { const v = a.a.root.visible, p = a.a.root.position.clone(), q = prev[n];
