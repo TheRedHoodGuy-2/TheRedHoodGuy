@@ -629,3 +629,9 @@ defend every pixel of it, it does not get sent.
 - Thinking of changing BACKGROUND MUSIC and VOICE (wants more engaging voice). Waits on him.
 - BOY CHARACTER: jagged edges on his hand with the 3D hoodie - inspect, show 2D-hoodie version, find+fit a different 3D hoodie (nothing clipping).
 - SFX TAXONOMY research: realistic (how film studios spot sounds), camera (whoosh conventions), comic relief (meme SFX placement). Research docs -> BRAIN.
+
+## 2026-12-01 06:32
+- CHARACTER: keep the ORIGINAL red hood guy exactly as he was (underlay reverted; hybrid/boy2d = dormant test entries only). He may build a replacement in Roblox himself later.
+- COMMITTEE/SKILL PIPELINE (EXPERIMENTAL, not built, awaits his approval of my design): stage specialists (script -> shots -> camera -> VFX -> 2D -> faces -> SFX -> models/props; audio dept later with fish.audio), each trained for retention in its own field, run as sequential stage gates. Must not raise token cost; if it does, scrap.
+- MATERIAL idea (experiment, later): detail normal maps on pulled assets - hair strand lines, fabric weave on clothing - keeping shapes/textures as pulled.
+- REMAKE 1 = "Stop 13" (viral source, 150 s): clone exactly with our models + our voice, side by side looks the same. Kids = scaled-down models. Keep source length for the experiment. Hook has a camera hit + SFX on frame 1 (verify in 30fps hook pass).
