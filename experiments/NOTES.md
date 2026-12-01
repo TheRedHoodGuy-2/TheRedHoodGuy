@@ -55,3 +55,10 @@ Overhaul PAUSED by Xavier (not scrapped) the moment its core completed and prove
 Reason: he bought a course from a successful creator; their workflow differs a lot from ours; possible channel
 remake. Plan: he sends all course videos; we study them FIRST, then decide what of the overhaul/pipeline survives.
 Nothing here graduates to the rulebook until thatstudy is done and he confirms.
+
+## 2026-12-01 12:06 two-channel plan (Xavier, not yet a rule)
+- SECOND CHANNEL: follows the course start to end, their way (Blender, characters + sets built by hand, no pulled models).
+- MAIN CHANNEL (theredhoodguy): keeps our engine (own R6 bases, textures, pulled Roblox models, our sets); adopts only
+  the course's story/method side.
+- Course material pull: via his own logged-in browser on his laptop, never a cookie pasted in chat (logs are pushed
+  to GitHub verbatim).
