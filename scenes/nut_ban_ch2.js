@@ -121,6 +121,17 @@ export async function build({ scene, opts = {} }) {
   const tashaGo = W2([[-2.2, -1.7], [-.75, .9]], 25.05, { T: .36, step: .68 });
   const cop1In = W2([[-2.9, -4.7], [-2.9, -3.3], [-2.5, -1.9]], 35.4, { T: .36, step: .7 }), cop2In = W2([[-2.9, -5.4], [-2.9, -3.4], [-1.5, -2.1]], 35.75, { T: .36, step: .7 });
   const rayRun = W2([[2.6, -1.0], [.9, -1.9], [0, -3.4]], 42.2, { T: .28, step: .8, style: { tilt: .05 } });
+  // the jar's flight after the slap + the peanut spill (closed form, seeded): each nut leaves the jar mouth between the hit
+  // and +.5 s with the jar's velocity plus a random spread, falls under gravity, lands, skids a little and stays
+  const HIT = 1.38, jarPath = t => { const k = seg(t, HIT, 2.2), h0 = V3(-1.75, 1.0, -.9), h1 = V3(-.9, .11, -.2); return V3(lin(h0.x, h1.x, k), lin(h0.y, h1.y, k) + 1.6 * k * (1 - k), lin(h0.z, h1.z, k)); };
+  const NUTS = (() => { let rs = 11; const R = () => (rs = (rs * 16807) % 2147483647) / 2147483647; return Array.from({ length: 160 }, (_, i) => { const tb = HIT + (i < 70 ? R() * .08 : R() * .5); const o = jarPath(tb), o2 = jarPath(tb + .02); const jv = o2.clone().sub(o).multiplyScalar(50 * .5); return { tb, o, v: V3(jv.x + (R() - .5) * 2.6, 1.0 + R() * 2.2, jv.z + (R() - .5) * 2.0), rot: [R() * 6, R() * 6, R() * 6], spin: 6 + R() * 14 }; }); })();
+  const q = new THREE.Object3D();
+  const spillAt = t => { const sp = W.ms.spill; sp.visible = t >= HIT; if (!sp.visible) return; let n = 0;
+    for (const u of NUTS) { if (t < u.tb) continue; const d = t - u.tb, g = 9.8, tl = (u.v.y + Math.sqrt(u.v.y * u.v.y + 2 * g * Math.max(0, u.o.y - .02))) / g;
+      if (d < tl) { q.position.set(u.o.x + u.v.x * d, u.o.y + u.v.y * d - .5 * g * d * d, u.o.z + u.v.z * d); q.rotation.set(u.rot[0] + u.spin * d, u.rot[1], u.rot[2] + u.spin * d); }
+      else { const e = d - tl, sk = .12 * (1 - Math.exp(-e * 6)); q.position.set(u.o.x + u.v.x * (tl + sk), .02, u.o.z + u.v.z * (tl + sk)); q.rotation.set(Math.PI / 2, u.rot[1], u.rot[2] + u.spin * tl); }
+      q.updateMatrix(); sp.setMatrixAt(n++, q.matrix); }
+    sp.count = n; sp.instanceMatrix.needsUpdate = true; };
   let calDrawn = -1, outMood = '', lastShot = -1;
   const cam = new THREE.PerspectiveCamera(40, (opts.w || 9) / (opts.h || 16), .15, 400);
   const S = { camera: cam, sun: L.sun, post: { exposure: 1.05, contrast: 1.03, saturation: 1.12, aperture: 0, bloom: .04, grain: 0, ca: 0, tintAmt: 0 }, dbg: { SH } };
@@ -130,7 +141,7 @@ export async function build({ scene, opts = {} }) {
     // place + mood
     for (const k in W) W[k].P.visible = k === sh.place;
     const mood = sh.night && t >= sh.night ? 'roomNight' : sh.mood; if (L.mood !== mood) L.set(mood, V3(0, 0, 0));
-    for (const a of Object.values(C)) a.root.visible = false; SQ.forEach(s => s.visible = false); W.ms.jar.visible = false; W.lr.plate.visible = false;
+    for (const a of Object.values(C)) a.root.visible = false; SQ.forEach(s => s.visible = false); W.ms.jar.visible = false; W.ms.spill.visible = false; W.lr.plate.visible = false;
     const show = a => (a.root.visible = true, a);
 
     if (sh.place === 'ms' && t < 7) {                                            // HOOK: the slap, the calendar, the jar
@@ -144,8 +155,10 @@ export async function build({ scene, opts = {} }) {
       // the jar: in the hand -> flies -> (shot 4) rolls to the cop's shoe
       const jar = W.ms.jar; jar.visible = true;
       if (t < hit) { const h = handW(pm, 'armL'); jar.position.set(h.x, h.y - .1, h.z); jar.rotation.set(0, 0, 0); }
-      else if (t < 2.6) { const k = seg(t, hit, 2.2), h0 = V3(-1.75, 1.0, -.9), h1 = V3(-.9, .11, -.2); jar.position.set(lin(h0.x, h1.x, k), lin(h0.y, h1.y, k) + 1.6 * k * (1 - k), lin(h0.z, h1.z, k)); jar.rotation.set(k * 9, 0, k * 6); }
+      else if (t < 2.6) { const p = jarPath(t); jar.position.copy(p); const k = seg(t, hit, 2.2); jar.rotation.set(k * 9, 0, k * 6); }
       else { const k = 1 - Math.pow(1 - seg(t, 4.48, 5.6), 2.2); jar.position.set(lin(-.95, -2.15, k), .11, lin(-.25, -.72, k)); jar.rotation.set(0, -.5, Math.PI / 2); jar.rotateY(0); jar.children.forEach(() => {}); jar.rotation.x = -k * 12; }
+      jar.getObjectByName('lid').visible = t < hit; jar.userData.inner.count = t < hit ? 70 : Math.max(14, Math.round(70 - 56 * seg(t, hit, hit + .5)));
+      spillAt(t);
       // the calendar: Xs fill as the words run (shot 3)
       const n = Math.round(30 * ss(seg(t, 2.8, 4.3))); if (n !== calDrawn) { calDrawn = n; const T = W.ms.calTex, u = T.userData; u.g.clearRect(0, 0, u.c.width, u.c.height); drawCalendar(u.g, u.c.width, u.c.height, { crossed: n }); T.needsUpdate = true; }
     }
