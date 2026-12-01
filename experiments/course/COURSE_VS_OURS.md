@@ -56,3 +56,30 @@ studio, much simpler, and the renderer is the big difference.
   channel: brighter, more saturated, colour-coded cast, less murk.
 
 ## 12:42 Xavier: the innuendo/decode-game "may" be paused. Not decided.
+
+## The 6 PDFs (read in full; files on Xavier's laptop, not committed)
+- SETUP: Claude Code on the user's own computer, Auto mode, Blender 5 (Apple chip) / 4.5 LTS; built-in graphics are
+  fine; 1-min video < 1 h on new machines, a few hours on old; studio folder outside OneDrive/iCloud sync.
+- SCRIPT TEMPLATE: worked example "Finn's shadow" = 203 words, 1:08-1:21; 9 rows: hook, 3 tour rows (3 places),
+  reason to care, but then, big moment, ending, optional question to camera. Write for the ear (one idea per line,
+  read aloud, out of breath = too long). No stage directions in the voice. Mark punchlines with a star for the shot plan.
+- VIDEO BRIEF: characters and places described ONCE, scenes use only names; one scene per place/action change;
+  camera NOT planned in the brief; "Added by the AI" section so the human can veto inventions.
+- CHECKLIST: test clip 4 checks (voice/mouth, characters vs refs, face light, camera not in a wall); full video 6
+  checks. KEY TECHNIQUE: on the contact sheet check CHECK BY CHECK, not shot by shot (first only the characters in
+  every picture, then only hands/objects, then only feet...). "You'll spot far more." Then a last watch with sound:
+  smooth movement, mouths, cuts on words, nothing missing or repeated. Then STOP polishing.
+- FIX-IT: screenshot + circle + number + timestamp; ONE message with all fixes; always say what must stay; ask for
+  before/after stills; never "start over"; recurring mistakes -> one rule in CLAUDE.md; long chats -> handover.md.
+- POSTING (checked Nov 19 2026): caption = hook; TikTok 5 tags (#roblox #robloxstories #simulation #robloxanimation
+  + topic); pinned question or poll; YT title = caption reworded, tags reordered + #funny #robloxshorts, category
+  Gaming, made for kids = NO (general audience keeps comments); IG caption in new words, 3-5 tags; same handle +
+  avatar everywhere; warm new accounts 1-2 days; no magic hour; never delete/reupload a slow video; no views after a
+  day -> check Studio post analytics / inbox / profile for restriction. TikTok rewards: 18+, 10k followers, 100k
+  views/30 days, personal account, supported country, videos > 1 min, 1k qualifying views per video.
+
+## What this means for us (my read)
+1. The check-by-check contact-sheet pass is the missing piece in OUR frame check (our blind C12 reviewed shot by
+   shot). Cheap to adopt.
+2. Their "Standard" view transform + bright soft light is why their frames pop; our GRADE is deliberately darker.
+3. The arc + payoff + 150-180 wpm + >1 min is the biggest change on offer for the main channel.
