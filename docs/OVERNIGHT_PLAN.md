@@ -84,3 +84,11 @@ ALL ITEMS DONE 2026-11-18 ~16:50 Lagos. Nothing left unticked.
 ## Parked for later steps (do NOT start tonight)
 Environment foundations 1-9 (STUDIO_LOG), camera foundations, animation research (Xavier runs it at max effort),
 character bank, faces / lip sync, captions, SFX bank, scripts, long form.
+
+## 2026-12-01 13:41 Nut Ban rebuild x2 (ch2 course method + ch1 ours). Cast v2 OK'd by Xavier before sleep.
+- [ ] ch2 worlds: 5 places from scratch (engine/course/sets2.js), 3 stills each -> topics/nut_ban_ch2/worlds/
+- [ ] shared shot plan table, same beats both channels -> topics/nut_ban_ch2/shots.md
+- [ ] ch2 test clip (first 10 s, lq) + 4 checks
+- [ ] ch2 full review render (lq) + 6 checks, contact sheet check by check
+- [ ] ch1 version with bright look, same beats, own camera
+- [ ] commit everything; push only log/ + topic (ongoing OK). No finals.
