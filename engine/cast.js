@@ -13,7 +13,7 @@ export async function specOf(key, { emo = 'neutral', face = true } = {}) {
   let fs; if (face && String(c.faceSet).startsWith('alti')) { await loadAlti(); fs = { faceSprite: { layers: altiLayers(emo), place: ALTI_PLACE } }; }
   else fs = face ? faceSpec(c.faceSet, emo, null, c.sex) : { face: false }; delete fs._classicIdx;
   return { res: 1024, skin: c.skin, sex: c.sex, hair: c.hair, accessories: (c.accessories || []).filter(i => ![11884330, 4197739997, 301820310].includes(i)), ...(c.hairTint ? { hairTint: c.hairTint } : {}),
-    shirt: c.shirtTex || `assets/roblox/${c.shirt}/texture.png`, pants: (K.pants ? `assets/roblox/${K.pants}/texture.png` : (c.pantsTex || `assets/roblox/${c.pants}/texture.png`)), ...fs, _wear: K.wear || [], _c: c };
+    shirt: c.shirtTex || `assets/roblox/${c.shirt}/texture.png`, pants: (c.pantsTex || (K.pants ? `assets/roblox/${K.pants}/texture.png` : `assets/roblox/${c.pants}/texture.png`)), ...fs, _wear: K.wear || [], _c: c };
 }
 export async function makeActor(key, o = {}) {
   const sp = await specOf(key, o), a = await makeR6(sp);
