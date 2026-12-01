@@ -355,3 +355,5 @@ next time dont make scripts that would be hard to animate, lms the new sscript n
 [05:52] (screenshot: sea + rainbow + pines town) Why can't we have water like that? Metaballs + transparent bluish texture? Plane with noise displacement? And that sky/clouds/trees/environment?
 
 - **2026-12-01 06:04** (2026-11-30_nut-ban.md): [06:04] Third trio image (alt mesh) = never again, everything is R6, it clipped the base body. Take the pocket + hood + rope from the first (3D) and put them on the flat red one with hands exposed - want to see something.
+
+- **2026-12-01 06:57** (2026-11-30_nut-ban.md): [06:57] Using Fish.audio advanced voice model: [emotion, emotion] square brackets before words (multiple comma-separated ok), <emotion>words</emotion> HTML-style spans (single emotion). Auto-tag gave only 4 tags on the whole script - not appropriate, Claude can direct emotion better. Also scared: this script is 3 minutes while all our videos are under 50s and still underperform.
