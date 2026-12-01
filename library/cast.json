@@ -15,7 +15,8 @@
    ]
   ],
   "faceSet": "alti:boy",
-  "note": "Old-main look (Xavier 2026-11-19 16:19): light skin #f0c09e, black spiky hair (18136340264), 3D Black Hoodie 91631221833009 in red (its own hood, down), jeans, AltiWyre face (library/alti_face.json)"
+  "note": "Old-main look (Xavier 2026-11-19 16:19): light skin #f0c09e, black spiky hair (18136340264), 3D Black Hoodie 91631221833009 in red (its own hood, down), jeans, AltiWyre face (library/alti_face.json)",
+  "shirtTex": "assets/misc/boy_sleeve_underlay.png"
  },
  "mia": {
   "base": "f005",
@@ -510,6 +511,19 @@
    ]
   ],
   "faceSet": "alti:boy",
-  "note": "Xavier 2026-11-30 05:33: the 11:59 crack is in his bedroom, on the bed, in boxers, holding a phone. Pants 5287642441 = heart-print boxers (tank top part hidden under the hoodie)."
+  "note": "Xavier 2026-11-30 05:33: the 11:59 crack is in his bedroom, on the bed, in boxers, holding a phone. Pants 5287642441 = heart-print boxers (tank top part hidden under the hoodie).",
+  "shirtTex": "assets/misc/boy_sleeve_underlay.png"
+ },
+ "boy2d": {
+  "base": "m005",
+  "name": "boy with the 2D red hoodie (hoodie test, 2026-12-01)",
+  "skin": "#f0c09e",
+  "hair": [
+   7067588586
+  ],
+  "shirt": 10540221408,
+  "pants": 139566330228696,
+  "wear": [],
+  "faceSet": "alti:boy"
  }
 }

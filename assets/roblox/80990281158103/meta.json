@@ -1,0 +1,55 @@
+{
+ "id": 80990281158103,
+ "class": "Accessory",
+ "name": "Accessory (Hoodie)",
+ "parts": [
+  {
+   "file": "model.glb",
+   "texture": "texture.png",
+   "meshVersion": "7.00",
+   "verts": 2284,
+   "tris": 4000,
+   "attachments": [
+    {
+     "name": "BodyFrontAttachment",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "layered": true,
+   "color": [
+    163,
+    162,
+    165
+   ],
+   "vertexColor": null,
+   "bounds": [
+    [
+     -1.452,
+     -1.238,
+     -0.474
+    ],
+    [
+     1.452,
+     1.238,
+     0.474
+    ]
+   ]
+  }
+ ],
+ "accessoryType": 0
+}
