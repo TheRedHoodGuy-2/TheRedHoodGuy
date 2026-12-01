@@ -1,0 +1,59 @@
+{
+ "id": 18108600450,
+ "class": "Accessory",
+ "name": "Accessory (Meshes/School BusAccessory)",
+ "parts": [
+  {
+   "file": "model.glb",
+   "texture": "texture.png",
+   "meshVersion": "4.01",
+   "verts": 11689,
+   "tris": 3935,
+   "attachments": [
+    {
+     "name": "WaistBackAttachment",
+     "pos": [
+      -0.0032129287719726562,
+      0.4408520460128784,
+      -0.04998779296875
+     ],
+     "rot": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "layered": false,
+   "color": [
+    163,
+    162,
+    165
+   ],
+   "vertexColor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bounds": [
+    [
+     -1.471,
+     -1.544,
+     -3.077
+    ],
+    [
+     1.471,
+     1.544,
+     3.077
+    ]
+   ]
+  }
+ ],
+ "accessoryType": 0
+}
