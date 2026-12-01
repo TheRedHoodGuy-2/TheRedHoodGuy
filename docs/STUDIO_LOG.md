@@ -307,3 +307,10 @@ Next phase: 7 faces / face animation / lip sync.
 
 ## 2026-12-01: solid line drawn
 Solid = tag solid-nutban-2026-11-30 (b85d393). Stop 13 review rejected; everything after the tag is experimental. Next: diagnose analysis->output failure, then experiments one by one with Xavier.
+
+## 2026-12-01 11:54: EVERYTHING PAUSED (Xavier bought a course)
+Xavier bought a course from a creator already printing views; their steps differ a lot from ours. Possible channel
+remake ahead. ALL work paused (overhaul experiment included), NOTHING scrapped. State: solid branch = b85d393
+(production truth, untouched); overhaul experiment complete and proven in experiments/pipeline/ (TEST_RECORD.md);
+rulebook (CLAUDE.md, DIRECTOR_NOTES) clean of experiment content. Next: he sends ALL the course videos; we learn
+first, tinker after. Do not resume the overhaul or any video until he says.

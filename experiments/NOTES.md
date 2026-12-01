@@ -49,3 +49,9 @@
 - DOWNLOADS: always via yt-dlp ON XAVIER'S LAPTOP (device_bash, python3 -m yt_dlp) into Downloads/RedHoodRefs/<topic>/.
   Never report a cloud download error to him; the cloud cannot download YouTube.
 
+
+## 2026-12-01 11:54 PAUSE
+Overhaul PAUSED by Xavier (not scrapped) the moment its core completed and proved out (see pipeline/TEST_RECORD.md).
+Reason: he bought a course from a successful creator; their workflow differs a lot from ours; possible channel
+remake. Plan: he sends all course videos; we study them FIRST, then decide what of the overhaul/pipeline survives.
+Nothing here graduates to the rulebook until thatstudy is done and he confirms.
