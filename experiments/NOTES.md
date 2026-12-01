@@ -70,3 +70,8 @@ Nothing here graduates to the rulebook until thatstudy is done and he confirms.
 - Hook note: a REAL jar filled with peanuts (not a plastic tub), and when it falls peanuts spread everywhere (done: glass
   jar, ~160 spilled peanuts that stay on the sidewalk).
 - Ch1 mirror: night beats kept in his bedroom (living room + entry are separate walled rooms in House A); same beats, same seconds.
+- 15:02 Xavier: "let channel 1 be looking like a mirror of channel 2, but with our own sets and everything... I prefer channel 2."
+  -> engine/course/nutban_play.js = the ONE script both channels run (shots, acting, props, camera); scenes/nut_ban_ch2.js =
+  course adapter, scenes/nut_ban_ch1m.js = our adapter (our cast + faces, our town anchors, room-kit living room in the ch2
+  layout). Porch cams overridden where house B differs (certs wall, Ray runs in through OUR door right behind him).
+- Trap found: film.html bright spec multiplies post.exposure every frame; a scene must reset post.exposure in update().
