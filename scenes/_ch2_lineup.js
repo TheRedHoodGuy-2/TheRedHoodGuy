@@ -12,6 +12,6 @@ export async function build({ scene, opts = {} }) {
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 6, bottom: -2, far: 40 }); scene.add(sun);
   scene.add(new THREE.HemisphereLight('#ffffff', '#cfd6dd', 1.8));
   const cam = new THREE.PerspectiveCamera(opts.fov || 22, (opts.w || 16) / (opts.h || 7), .1, 100);
-  const W = keys.length * gap + 2 + (opts.squirrels === false ? 0 : 1.6), back = opts.back ? -1 : 1, cx = opts.squirrels === false ? 0 : (gap + 1.0) / 2; cam.position.set(cx, 1.05, back * W * 1.45); cam.lookAt(cx, .95, 0);
+  const W = keys.length * gap + 2 + (opts.squirrels === false ? 0 : 1.6), back = opts.back ? -1 : 1, cx = opts.squirrels === false ? 0 : (gap + 1.0) / 2; const D = (opts.dist || W * 1.45), yaw = opts.yaw || 0, cy = opts.camY ?? 1.05; cam.position.set(cx + Math.sin(yaw) * D, cy, back * Math.cos(yaw) * D); cam.lookAt(cx, opts.lookY ?? .95, 0);
   return { camera: cam, sun, post: { exposure: 1.05, contrast: 1.02, saturation: 1.12, aperture: 0, bloom: 0, grain: 0, ca: 0 }, update: () => false };
 }
