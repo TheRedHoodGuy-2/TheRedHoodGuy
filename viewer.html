@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RedHood 3D Viewer</title>
+<style>
+  html,body{margin:0;height:100%;background:#14181f;color:#dfe5ee;font:13px/1.4 system-ui,sans-serif;overflow:hidden}
+  #c{display:block;width:100%;height:100%}
+  #hud{position:fixed;top:10px;left:10px;background:#0d1117cc;border:1px solid #2a3240;border-radius:10px;padding:10px 12px;max-width:260px;backdrop-filter:blur(6px)}
+  #hud h1{margin:0 0 6px;font-size:14px}
+  #hud label{display:flex;align-items:center;gap:8px;margin:4px 0}
+  #hud input[type=range]{flex:1}
+  #drop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#14181fee;z-index:9;flex-direction:column;gap:12px;text-align:center}
+  #drop.hide{display:none}
+  #drop .box{border:2px dashed #3b4656;border-radius:16px;padding:40px 60px}
+  #name{position:fixed;left:10px;bottom:10px;background:#0d1117cc;border:1px solid #2a3240;border-radius:8px;padding:6px 10px;max-width:70vw;display:none}
+  button,.pick{background:#223047;border:1px solid #3b4656;color:#dfe5ee;border-radius:8px;padding:6px 12px;cursor:pointer}
+  #hint{position:fixed;right:10px;bottom:10px;color:#8b93a3;font-size:12px;text-align:right}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="drop"><div class="box"><h2>RedHood 3D Viewer</h2><p>Drop a .glb / .gltf here<br>or</p><label class="pick">Choose file<input type="file" accept=".glb,.gltf" style="display:none" id="file"></label></div></div>
+<div id="hud">
+  <h1>RedHood 3D Viewer</h1>
+  <label>Sun <input type="range" id="az" min="0" max="360" value="35"></label>
+  <label>Height <input type="range" id="el" min="5" max="85" value="45"></label>
+  <label>Light <input type="range" id="ex" min="20" max="300" value="100"></label>
+  <label><input type="checkbox" id="bg"> Light background</label>
+  <label><input type="checkbox" id="grid" checked> Grid</label>
+  <button id="open">Open another file</button>
+</div>
+<div id="name"></div>
+<div id="hint">drag = orbit &nbsp; right-drag = pan &nbsp; wheel = zoom<br>click = show name &nbsp; double-click = fly to it</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const DARK = new THREE.Color('#1a2029'), LIGHT = new THREE.Color('#cfd6e0');
+scene.background = DARK;
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .5;
+
+const cam = new THREE.PerspectiveCamera(42, 1, .01, 500); cam.position.set(3, 2, 5);
+const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; controls.target.set(0, 1, 0);
+
+const sun = new THREE.DirectionalLight('#fff2dd', 3); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; scene.add(sun);
+const hemi = new THREE.HemisphereLight('#cfe0ff', '#584f44', 1.1); scene.add(hemi);
+const grid = new THREE.GridHelper(40, 40, 0x3a4454, 0x252c38); scene.add(grid);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: .3 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+let model = null, sunR = 20;
+function placeSun() {
+  const a = +document.getElementById('az').value * Math.PI / 180, e = +document.getElementById('el').value * Math.PI / 180;
+  sun.position.set(Math.cos(e) * Math.sin(a) * sunR, Math.sin(e) * sunR, Math.cos(e) * Math.cos(a) * sunR);
+  const d = sunR * 1.1; Object.assign(sun.shadow.camera, { left: -d, right: d, top: d, bottom: -d, far: sunR * 3 }); sun.shadow.camera.updateProjectionMatrix();
+}
+document.getElementById('az').oninput = placeSun;
+document.getElementById('el').oninput = placeSun;
+document.getElementById('ex').oninput = e => { renderer.toneMappingExposure = e.target.value / 100; };
+document.getElementById('bg').onchange = e => { scene.background = e.target.checked ? LIGHT : DARK; };
+document.getElementById('grid').onchange = e => { grid.visible = e.target.checked; };
+document.getElementById('open').onclick = () => document.getElementById('drop').classList.remove('hide');
+
+function frame(obj, pad = 1.35) {
+  const box = new THREE.Box3().setFromObject(obj); if (box.isEmpty()) return;
+  const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const r = Math.max(size.x, size.y, size.z) * .5 * pad, d = r / Math.tan(cam.fov * Math.PI / 360);
+  const dir = cam.position.clone().sub(controls.target).normalize();
+  controls.target.copy(c); cam.position.copy(c).add(dir.multiplyScalar(Math.max(d, .2))); controls.update();
+}
+
+const loader = new GLTFLoader();
+function show(gltf) {
+  if (model) scene.remove(model);
+  model = gltf.scene; scene.add(model);
+  model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  const box = new THREE.Box3().setFromObject(model); sunR = Math.max(12, box.getSize(new THREE.Vector3()).length());
+  placeSun(); frame(model);
+  document.getElementById('drop').classList.add('hide');
+}
+function loadFile(file) {
+  const rd = new FileReader();
+  rd.onload = () => loader.parse(rd.result, '', show, e => alert('Could not read that file: ' + e.message));
+  rd.readAsArrayBuffer(file);
+}
+document.getElementById('file').onchange = e => e.target.files[0] && loadFile(e.target.files[0]);
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+const src = new URLSearchParams(location.search).get('src');
+if (src) loader.load(src, show, undefined, () => {});
+
+// click = name, double-click = fly to it
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), nameEl = document.getElementById('name');
+function pick(e) {
+  if (!model) return null;
+  ptr.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ptr, cam);
+  const hit = ray.intersectObject(model, true)[0]; if (!hit) return null;
+  let o = hit.object; while (o.parent && o.parent !== model && !/ ORIG| DETAIL/.test(o.name)) o = o.parent;
+  return o;
+}
+let downAt = 0;
+canvas.addEventListener('pointerdown', () => downAt = Date.now());
+canvas.addEventListener('pointerup', e => {
+  if (Date.now() - downAt > 250) return;
+  const o = pick(e);
+  nameEl.style.display = o ? 'block' : 'none';
+  if (o) nameEl.textContent = o.name || '(unnamed)';
+});
+canvas.addEventListener('dblclick', e => { const o = pick(e); if (o) frame(o, 1.6); });
+
+window.__setCam = (p, t) => { cam.position.set(...p); controls.target.set(...t); controls.update(); };
+function resize() { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, cam); });
+</script></body></html>
