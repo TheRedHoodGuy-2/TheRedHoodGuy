@@ -45,7 +45,19 @@ function toNormal(hcv, strength = 1.6) {
   x.putImageData(out, 0, 0); return cv;
 }
 
-const ct = (cv, like) => { const t = new THREE.CanvasTexture(cv); if (like) { t.flipY = like.flipY; t.wrapS = like.wrapS; t.wrapT = like.wrapT; } t.anisotropy = 4; return t; };
+// unsharp mask: img + (img - blur) * amt, per channel. Returns a new sRGB canvas texture.
+export function sharpenMap(map, { amt = .85, blur = 1.5 } = {}) {
+  const img = map.image; if (!img) return map;
+  const w = img.width, h = img.height, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d');
+  x.filter = `blur(${blur}px)`; x.drawImage(img, 0, 0, w, h); const lo = x.getImageData(0, 0, w, h).data;
+  x.filter = 'none'; x.clearRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h), a = d.data;
+  for (let i = 0; i < a.length; i += 4) for (let c = 0; c < 3; c++) a[i + c] = Math.max(0, Math.min(255, a[i + c] + (a[i + c] - lo[i + c]) * amt));
+  x.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.flipY = map.flipY; t.wrapS = map.wrapS; t.wrapT = map.wrapT; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+const ct = (cv, like) => { const t = new THREE.CanvasTexture(cv); if (like) { t.flipY = like.flipY; t.wrapS = like.wrapS; t.wrapT = like.wrapT; } t.anisotropy = 8; return t; };
 
 // tiling weave tiles (256px): plain weave, knit chevrons, denim twill. Gray bump tiles.
 export function weaveTile(kind = 'plain') {
@@ -62,7 +74,7 @@ export function weaveTile(kind = 'plain') {
 }
 
 // compose a garment bump: its own folds (high-pass) + a weave tile repeated over the UV space
-function clothBump(img, kind, { tiles = 7, weaveAmt = .5, foldGain = 2.2 } = {}) {
+function clothBump(img, kind, { tiles = 7, weaveAmt = .65, foldGain = 2.2 } = {}) {
   const hp = highpass(img, { gain: foldGain }), w = hp.width, h = hp.height, x = hp.getContext('2d');
   const tile = weaveTile(kind); x.globalAlpha = weaveAmt; x.globalCompositeOperation = 'overlay';
   for (let j = 0; j < tiles; j++) for (let i = 0; i < tiles; i++) x.drawImage(tile, i * w / tiles, j * h / tiles, w / tiles, h / tiles);
@@ -75,8 +87,8 @@ export function hairDetail(mesh, { amt = 1 } = {}) {
   if (!mesh.isMesh) return; const m = mesh.material; if (!m?.map?.image) return;
   const img = m.map.image;
   const nm = new THREE.MeshPhysicalMaterial({
-    map: m.map, color: m.color?.clone?.() || 0xffffff, side: m.side,
-    normalMap: ct(toNormal(highpass(img, { gain: 2.6 }), 2.0), m.map), normalScale: new THREE.Vector2(.7 * amt, .7 * amt),
+    map: sharpenMap(m.map), color: m.color?.clone?.() || 0xffffff, side: m.side,
+    normalMap: ct(toNormal(highpass(img, { gain: 2.6 }), 2.0), m.map), normalScale: new THREE.Vector2(1.1 * amt, 1.1 * amt),
     roughnessMap: ct(lumaMap(img, { lo: .34, hi: .82 }), m.map), roughness: 1,
     clearcoat: .18 * amt, clearcoatRoughness: .55, metalness: 0,
     transparent: m.transparent, alphaTest: m.alphaTest, depthWrite: m.depthWrite,
@@ -89,7 +101,7 @@ export function garmentDetail(mesh, { kind = 'plain', amt = 1, tiles = 7 } = {})
   mesh.traverse?.(o => { if (o !== mesh && o.isMesh) garmentDetail(o, { kind, amt, tiles }); });
   if (!mesh.isMesh) return; const m = mesh.material; if (!m?.map?.image) return;
   const img = m.map.image;
-  m.normalMap = ct(toNormal(clothBump(img, kind, { tiles }), 1.6), m.map); m.normalScale = new THREE.Vector2(.65 * amt, .65 * amt);
+  m.map = sharpenMap(m.map); m.normalMap = ct(toNormal(clothBump(img, kind, { tiles }), 2.0), m.map); m.normalScale = new THREE.Vector2(1.0 * amt, 1.0 * amt);
   m.roughness = .92; m.metalness = 0; m.needsUpdate = true; return m;
 }
 
@@ -107,7 +119,7 @@ export function bodyDetail(api, { amt = 1, kind = 'plain' } = {}) {
     if (dr * dr + dg * dg + db * db < 2400) { b[i] = b[i + 1] = b[i + 2] = 128; }
   }
   x.putImageData(bd, 0, 0);
-  api.bodyMat.normalMap = ct(toNormal(bump, 1.4), map); api.bodyMat.normalScale = new THREE.Vector2(.5 * amt, .5 * amt); api.bodyMat.needsUpdate = true;
+  api.bodyMat.map = sharpenMap(map, { amt: .7 }); api.bodyMat.normalMap = ct(toNormal(bump, 1.8), map); api.bodyMat.normalScale = new THREE.Vector2(.85 * amt, .85 * amt); api.bodyMat.needsUpdate = true;
 }
 
 // one call for a whole actor: hair + accessories get hairDetail/garmentDetail by meta, body atlas gets bodyDetail

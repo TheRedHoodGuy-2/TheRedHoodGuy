@@ -84,7 +84,7 @@ export async function build({ scene, renderer, opts = {} }) {
   cam.position.set(...(V.camP || [6, 3.2, 5.5])); cam.lookAt(...(V.camL || [6, .9, -3]));
 
   window.EXPORT_GLB = async () => {
-    const bin = await new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 512 });
+    const bin = await new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 1024 });
     window.__GLB = new Uint8Array(bin); return window.__GLB.length;
   };
   window.GLB_CHUNK = (off, len) => {

@@ -83,7 +83,9 @@ const loader = new GLTFLoader();
 function show(gltf) {
   if (model) scene.remove(model);
   model = gltf.scene; scene.add(model);
-  model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+    for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) { const t = o.material?.[k]; if (t) { t.anisotropy = maxAniso; t.needsUpdate = true; } } } });
   const box = new THREE.Box3().setFromObject(model); sunR = Math.max(12, box.getSize(new THREE.Vector3()).length());
   placeSun(); frame(model);
   document.getElementById('drop').classList.add('hide');
