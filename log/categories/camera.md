@@ -285,3 +285,5 @@ hip side as butt EXAMPLE: myPose: { armL: { r: [-0.783, 0, 0.112] }, armR: { r: 
 - **2026-12-01 11:55** (2026-11-30_nut-ban.md): [auto] C12 blind frame-check verdict landed.
 
 - **2026-12-01 12:16** (2026-11-30_nut-ban.md): [12:16] fails the human check every time (Cloudflare on the course login in the built-in browser pane). Picked: Claude in Chrome.
+
+- **2026-12-01 13:12** (2026-11-30_nut-ban.md): [13:12] Wants comparison frames: our last video vs a brighter, less muddy look. Main channel: change only a few things; take the course's planning (brief, shots, scenes) and keep our models/pulling, camera motion and animation. Channel 2: follow the course to the letter, except no character sheet (build a character once, save the 3D model, reuse). Stay on Three.js (no new PC for 1-2 weeks); does their workflow work with Three.js? Then rebuild a video two ways (channel 2 full course method, and main channel). Answers: the video = Nut Ban, audio + background music only (no SFX); keep the old take (scripting studied later); channel 2 characters built from scratch, no sheet.
