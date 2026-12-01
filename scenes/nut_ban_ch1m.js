@@ -109,7 +109,7 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   // fur squirrels (ours) with a tiny red suitcase each
   const SQ = []; for (const s of [.95, 1.1, .85]) { const m = furify(await loadRbx(84607923944383, { scale: s }), { len: .024 * s }); const g = new THREE.Group(); g.add(m);
     const sc = new THREE.Mesh(new THREE.BoxGeometry(.17, .13, .05), F.M.paint('#c0392b')); sc.position.set(.2, .18, .1); g.add(sc); const hd = new THREE.Mesh(new THREE.BoxGeometry(.07, .03, .02), F.M.black()); hd.position.set(.2, .26, .1); g.add(hd);
-    g.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(g); SQ.push(g); }
+    g.scale.setScalar(1.35); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(g); SQ.push(g); }
   const flap = await (await fetch(new URL('../topics/nut_ban_ch2/flap.json', import.meta.url))).json();
   // hand props: hammer (keeper), cookie (Xavier), parented to the arm block (studs)
   const ham = NB.hammer(); ham.scale.multiplyScalar(1 / STUD); ham.position.set(0, -1.05, -.2); ham.rotation.x = -N / 2; C.shopkeeper.parts.armR.add(ham);
@@ -139,7 +139,8 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     lrDoor: r => { lrDoor.rotation.y = r; }, rpDoor: r => rdoor.set(r < -.01 ? -1.4 * Math.min(1, -r / 1.3) : 0), /* negative = our leaf swings INTO the house */ porchLight: () => {},
     // Ray's porch in our house B: Ray runs in through OUR door (right behind him), the certificates are on OUR front wing
     paths: { rayRun: [[2.6, -.95], [2.95, -1.05], [3.07, -2.3], [3.1, -5.0]] }, rayGoneZ: -4.2, deckLift: 0,
-    camFor: (i, sh) => { if (sh.place !== 'rp') return null; const T0 = sh.t0;
+    camFor: (i, sh) => { const T0 = sh.t0; if (sh.place === 'lr' && Math.abs(T0 - 28.63) < .01) return [[[.3, 1.6, 3.25], [.15, 1.0, -1.5]], [[.3, 1.6, 3.15], [.15, 1.0, -1.5]]];   // our room is 7 m deep: keep the wide inside it
+      if (sh.place !== 'rp') return null;
       if (Math.abs(T0 - 13.40) < .01) return [[[7.4, 2.0, 4.7], [7.4, 1.95, 2.0]], [[4.9, 2.0, 4.7], [4.9, 1.95, 2.0]]];      // our certificates wall
       if (Math.abs(T0 - 42.15) < .01) return [[[4.9, 1.7, 4.4], [2.9, 1.35, -1.4]], [[4.85, 1.7, 4.3], [2.95, 1.35, -1.5]]];   // Ray runs in through OUR door
       if (Math.abs(T0 - 43.09) < .01) return [[[3.3, 1.9, 1.9], [3.07, 1.5, -1.25]], [[3.7, 2.4, 4.9], [3.07, 1.5, -1.25]]];  // hold on the slammed door, pull back
@@ -147,7 +148,8 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     camera: (p, l, fov) => { cam.position.copy(p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(l); if (sky) sky.position.copy(p); },
   };
   const play = makePlay(X);
-  const update = t => { nowT = t; play.update(t); pink.visible = true; return true; };
+  const post = { exposure: 1.05, contrast: 1.05, saturation: 1.15, aperture: 0, bloom: .04, grain: 0, ca: 0, tintAmt: 0 };
+  const update = t => { nowT = t; post.exposure = 1.05; play.update(t); pink.visible = true; return true; };   // exposure reset every frame (the bright spec multiplies it per render)
   update(opts.t ?? 0);
-  return { camera: cam, sun: L.sun, post: { exposure: 1.05, contrast: 1.05, saturation: 1.15, aperture: 0, bloom: .04, grain: 0, ca: 0, tintAmt: 0 }, update, dbg: { AN, C, play: play.dbg, ground } };
+  return { camera: cam, sun: L.sun, post, update, dbg: { AN, C, play: play.dbg, ground } };
 }
