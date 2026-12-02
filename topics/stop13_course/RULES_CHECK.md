@@ -1,0 +1,7 @@
+# Stop 13 course test: rules check (filled AFTER Xavier caught v1 shipping without it; lesson logged)
+- CLIPSCAN: 567 spans at v1 -> 2 remaining, both worst-3 single frames in the 36s aisle run, verified hidden behind seats in stills. Everything else PASS at 24 fps.
+- Structural fixes that came out of it: 1.05 m seat pitch (8 rows), raised cushions (SEATY .86), lower thin backrests, floor-reaching leg dir [.02,-.66,.75], everyone sits on the cushion front edge, Jayden across the aisle one row back (two R6 torsos cannot share a 1.05 m bench; same-row opposite benches overlap arms in the aisle; two standing R6 kids need 1.4 m), driver seat raised + moved off the wall + dash pulled forward, smooth baseY ramp (the old >.3 test teleported bodies mid-blend).
+- popcheck: ghost/ruth vanish + sleeper/oldruth appear inside the off-screen bus; boy 1.5 m jump lands exactly on the 132.2 cut. All legitimate.
+- Frame check: 1 s contact sheets over all 150 s twice + ~60 full-size stills. Fixed: stale driver cams after the seat move, old Ruth face (base f012 had no sprite set -> f085 grey, same person aged), bedroom staging, door-open OTS, 60s kids two-shot, 97s Ruth framing, 123.4 seat cam, final crane, door leaves yellow + fold flat.
+- Lip sync: talk windows snapped to words.json timestamps (43.92 stop the bus, 85.3 then-I-just-won't, 146.92 everybody-on, etc).
+- motionstudy: still 2.2%, longest run 5 frames at 6 fps.

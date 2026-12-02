@@ -571,9 +571,9 @@
   "name": "Ruth, 8, since 1961 (Stop 13 course test)"
  },
  "c13_oldruth": {
-  "base": "f012",
-  "hairTint": "#cfcfcf",
-  "name": "old Ruth, the new driver (Stop 13 course test)"
+  "base": "f085",
+  "hairTint": "#d8d8d8",
+  "name": "old Ruth, the new driver = f085 aged (Stop 13 course test)"
  },
  "c13_ghost": {
   "base": "m025",

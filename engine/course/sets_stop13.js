@@ -10,7 +10,7 @@ const FONT = (px, w = 600) => `${w} ${px}px Fredoka2, Arial Rounded MT Bold, san
 function groundPlane(K, w, d, x, z, color, y = 0, map) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), map ? new THREE.MeshStandardMaterial({ map, roughness: .9 }) : mat(color, { roughness: .95 })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; K.parent.add(m); return m; }
 
 // ---------- THE BUS ----------
-export const BUS = { floor: .7, halfW: 1.25, front: -5.5, back: 5.5, door: { x: 1.25, z0: -4.75, z1: -3.75 }, rowZ: i => -2.75 + i * .86, seatX: .72, rows: 10, driver: [-.72, -4.35] };
+export const BUS = { floor: .7, halfW: 1.25, front: -5.5, back: 5.5, door: { x: 1.25, z0: -4.75, z1: -3.75 }, rowZ: i => -2.9 + i * 1.05, seatX: .72, rows: 8, driver: [-.52, -4.55] };
 export function bus() {
   const G = new THREE.Group(); G.name = 'bus'; const K = kit(G), Y = '#f6b81c', F = BUS.floor, H = 3.0;
   const glass = new THREE.MeshStandardMaterial({ color: '#bfe3f5', roughness: .05, metalness: .1, transparent: true, opacity: .22, depthWrite: false });
@@ -43,19 +43,19 @@ export function bus() {
   for (const s of sides) K.face(3.2, .42, s * 1.31, F + 1.95, 0, signTex('SCHOOL BUS', { w: 1024, h: 136, bg: Y, fg: '#1c1d21', border: null, px: 110, shadow: false }), { ry: s * Math.PI / 2 });
   // the door: two folding glass leaves (pivots at the outer edges), opening angle set by door(k) 0..1
   const leaves = []; const dz0 = BUS.door.z0, dz1 = BUS.door.z1;
-  for (const [z, dir] of [[dz0, 1], [dz1, -1]]) { const p = K.group(1.27, F, z); const kk = kit(p); kk.box(.05, 1.95, .5, 0, .98 + .3, dir * .25, '#1c1d21'); kk.box(.03, 1.6, .38, .0, 1.18, dir * .25, glass).castShadow = false; leaves.push({ p, dir }); }
-  const door = k => leaves.forEach(({ p, dir }) => { p.rotation.y = dir * k * 1.45; });
+  for (const [z, dir] of [[dz0, 1], [dz1, -1]]) { const p = K.group(1.27, F, z); const kk = kit(p); kk.box(.05, 1.95, .5, 0, .98 + .3, dir * .25, '#e8a420'); kk.box(.03, 1.6, .38, .0, 1.18, dir * .25, glass).castShadow = false; leaves.push({ p, dir }); }
+  const door = k => leaves.forEach(({ p, dir }) => { p.rotation.y = dir * k * 2.75; });
   for (let i = 0; i < 2; i++) K.rb(.7, .2, .9, .85, F - .3 - i * .22 + .1, -4.25, '#5a5f6b', { r: .02 });                          // door steps
   // seats: 10 rows each side, green vinyl, facing the front (-z)
   const seats = [];
   for (let i = 0; i < BUS.rows; i++) for (const s of sides) {
     const z = BUS.rowZ(i); if (s > 0 && z < -3.4) continue; const g = K.group(s * BUS.seatX, F, z), k = kit(g);
-    k.rb(.95, .16, .46, 0, .45, 0, '#3f8f4a', { r: .05 }); k.rb(.95, .62, .12, 0, .78, .24, '#3f8f4a', { r: .05 }); k.rb(.95, .05, .14, 0, 1.1, .24, '#357a3f', { r: .02 });
-    k.box(.06, .38, .06, -s * .38, .19, -.1, '#9aa0a8'); seats.push({ g, row: i, side: s });
+    k.rb(.95, .16, .46, 0, .56, 0, '#3f8f4a', { r: .05 }); k.rb(.95, .56, .08, 0, .85, .24, '#3f8f4a', { r: .05 }); k.rb(.95, .05, .1, 0, 1.15, .24, '#357a3f', { r: .02 });
+    k.box(.06, .5, .06, -s * .38, .25, -.1, '#9aa0a8'); seats.push({ g, row: i, side: s });
   }
   // driver: seat, wheel, dashboard, the gear stick
-  { const g = K.group(...[BUS.driver[0], F, BUS.driver[1]]), k = kit(g); k.rb(.6, .16, .5, 0, .48, 0, '#2a2d33', { r: .05 }); k.rb(.6, .75, .12, 0, .9, .26, '#2a2d33', { r: .05 }); }
-  K.rb(2.3, .7, .5, 0, F + .65, -5.2, '#2a2d33', { r: .06 });
+  { const g = K.group(...[BUS.driver[0], F, BUS.driver[1]]), k = kit(g); k.rb(.5, .1, .25, 0, .35, -.05, '#1c1d21', { r: .03 }); k.rb(.6, .16, .5, 0, .72, 0, '#2a2d33', { r: .05 }); k.rb(.6, .8, .12, 0, 1.25, .28, '#2a2d33', { r: .05 }); }
+  K.rb(2.3, .7, .3, 0, F + .65, -5.35, '#2a2d33', { r: .06 });
   const wheel = new THREE.Mesh(new THREE.TorusGeometry(.24, .035, 10, 28), mat('#1c1d21')); wheel.position.set(BUS.driver[0], F + 1.22, -4.85); wheel.rotation.x = -1.0; wheel.castShadow = true; G.add(wheel);
   K.cyl(.03, .03, .45, BUS.driver[0], F + 1.0, -4.95, '#1c1d21', { seg: 8 }).rotation.x = -1.0;
   // a dashboard clock (the countdown: Ten minutes, five minutes) facing the driver

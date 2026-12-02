@@ -20,34 +20,36 @@ function mixPose(A, B, k) { const o = {}; for (const n of ['armL', 'armR', 'legL
 const pf = (p, t) => typeof p === 'function' ? p(t) : p;
 
 // ---------------- POSES (avatar frame: +x = the character's LEFT, +z forward; limbs = directions; head = [yaw, pitch, roll]) ----------------
-const SEATY = .72, LEGS = { legL: [.06, -.3, .95], legR: [-.06, -.3, .95] };
+const SEATY = .86, LEGS = { legL: [.02, -.77, .64], legR: [-.02, -.77, .64] };
 const P = {
   stand: t => ({ armL: [.08, -1, .03 + .02 * Math.sin(t * 2)], armR: [-.08, -1, .03 + .02 * Math.sin(t * 2 + 1)], head: [.03 * Math.sin(t * .8), .02 * Math.sin(t * 1.2), 0], root: { rz: .01 * Math.sin(t * 1.1) } }),
-  seat: t => ({ ...LEGS, armL: [.2, -.75, .6], armR: [-.2, -.75, .6], head: [.04 * Math.sin(t * .7), .03 * Math.sin(t * 1.1), 0], root: { y: SEATY } }),
-  seatNod: t => ({ ...LEGS, armL: [.2, -.8, .55], armR: [-.2, -.8, .55], head: [0, .15 + .3 * ss((Math.sin(t * 2.6) + 1) / 2), .1], root: { y: SEATY, rx: .05 } }),
-  seatSleep: t => ({ ...LEGS, armL: [.15, -.85, .5], armR: [-.15, -.85, .5], head: [.15, .38 + .02 * Math.sin(t * 1.4), .38], root: { y: SEATY, rz: .06 } }),
-  seatJolt: { ...LEGS, armL: [.45, -.35, .65], armR: [-.45, -.35, .65], head: [0, -.15, 0], root: { y: SEATY + .03, rx: -.1 } },
-  pinch: { ...LEGS, armL: [.65, -.25, .55], armR: [-.2, -.75, .6], head: [.35, .1, 0], root: { y: SEATY } },
-  thumbs: { ...LEGS, armL: [.2, -.75, .6], armR: [-.25, .55, .75], head: [0, -.05, .08], root: { y: SEATY } },
-  wag: t => ({ ...LEGS, armL: [.2, -.75, .6], armR: [-.15 + .14 * Math.sin(t * 13), .7, .65], head: [.06 * Math.sin(t * 13), .02, 0], root: { y: SEATY } }),
-  seatAlone: t => ({ ...LEGS, armL: [.2, -.8, .55], armR: [-.2, -.8, .55], head: [0, .12 + .05 * Math.sin(t * 1.3), .05], root: { y: SEATY, rz: .02 } }),
+  seat0: t => ({ ...LEGS, armL: [.06, -.95, .25], armR: [-.06, -.95, .25], head: [.04 * Math.sin(t * .7), .03 * Math.sin(t * 1.1), 0], root: { y: SEATY } }),
+  seat: t => ({ ...LEGS, armL: [.06, -.95, .25], armR: [-.06, -.95, .25], head: [.04 * Math.sin(t * .7), .03 * Math.sin(t * 1.1), 0], root: { y: SEATY } }),
+  seatNod: t => ({ ...LEGS, armL: [.06, -.95, .25], armR: [-.06, -.95, .25], head: [0, .15 + .3 * ss((Math.sin(t * 2.6) + 1) / 2), .1], root: { y: SEATY, rx: .05 } }),
+  seatSleep: t => ({ ...LEGS, armL: [.15, -.85, .5], armR: [-.15, -.85, .5], head: [.15, .38 + .02 * Math.sin(t * 1.4), .38], root: { y: SEATY, rz: -.06 } }),
+  seatJolt: { legL: [.02, -.82, .56], legR: [-.02, -.82, .56], armL: [.12, -.6, .55], armR: [-.45, -.35, .65], head: [0, -.15, 0], root: { y: SEATY + .03, rx: -.1 } },
+  pinch: { ...LEGS, armL: [.55, -.2, .55], armR: [-.1, -.85, .4], head: [.55, .08, 0], root: { y: SEATY, rz: -.35 } },
+  thumbs: { ...LEGS, armL: [.06, -.95, .25], armR: [-.25, .6, -.35], head: [0, -.05, .08], root: { y: SEATY } },
+  wag: t => ({ ...LEGS, armL: [.06, -.95, .25], armR: [-.15 + .14 * Math.sin(t * 13), .7, -.3], head: [.06 * Math.sin(t * 13), .02, 0], root: { y: SEATY } }),
+  seatAlone: t => ({ ...LEGS, armL: [.06, -.95, .25], armR: [-.06, -.95, .25], head: [0, .12 + .05 * Math.sin(t * 1.3), .05], root: { y: SEATY, rz: .02 } }),
   eyesClose: t => ({ ...LEGS, armL: [.15, -.85, .5], armR: [-.15, -.85, .5], head: [.1, .3, .25], root: { y: SEATY, rz: .04 } }),
-  wake: { ...LEGS, armL: [.4, -.4, .65], armR: [-.4, -.4, .65], head: [.4, -.05, 0], root: { y: SEATY + .02, rx: -.08 } },
-  lookBack: { ...LEGS, armL: [.3, -.6, .55], armR: [-.6, -.2, .4], head: [-.9, 0, 0], root: { y: SEATY, ry: -.25 } },
-  drive: t => ({ legL: [.08, -.35, .93], legR: [-.08, -.35, .93], armL: [-.2, -.05, .98], armR: [.2, -.05, .98], head: [.03 * Math.sin(t * .5), .06, 0], root: { y: .75 } }),
-  oath: { legL: [.08, -.35, .93], legR: [-.08, -.35, .93], armL: [-.4, -.25, .88], armR: [-.25, .97, .05], head: [-.35, -.08, .1], root: { y: .75, ry: -.35 } },
-  ghostDrive: t => ({ legL: [.08, -.35, .93], legR: [-.08, -.35, .93], armL: [-.2, -.08, .98], armR: [.2, -.08, .98], head: [0, .22, 0], root: { y: .75 } }),
-  ghostTurn: { legL: [.08, -.35, .93], legR: [-.08, -.35, .93], armL: [-.3, -.1, .95], armR: [.1, -.4, .9], head: [-.25, .12, 0], root: { y: .75, ry: -2.2 } },
+  wake: { legL: [.02, -.82, .56], legR: [-.02, -.82, .56], armL: [.1, -.6, .55], armR: [-.4, -.4, .65], head: [.4, -.05, 0], root: { y: SEATY + .02, rx: -.08 } },
+  lookBack: { ...LEGS, armL: [.15, -.88, .28], armR: [-.22, -.8, .35], head: [-.9, 0, 0], root: { y: SEATY, ry: -.18 } },
+  drive: t => ({ legL: [.06, -.7, .71], legR: [-.06, -.7, .71], armL: [-.2, -.5, .72], armR: [.2, -.5, .72], head: [.03 * Math.sin(t * .5), .06, 0], root: { y: 1.1 } }),
+  oath: { legL: [.06, -.7, .71], legR: [-.06, -.7, .71], armL: [-.3, -.5, .7], armR: [-.25, .95, -.15], head: [-.35, -.08, .1], root: { y: 1.1, ry: -.35 } },
+  ghostDrive: t => ({ legL: [.06, -.7, .71], legR: [-.06, -.7, .71], armL: [-.2, -.5, .72], armR: [.2, -.5, .72], head: [0, .22, 0], root: { y: 1.1 } }),
+  ghostTurn: { legL: [.06, -.7, .71], legR: [-.06, -.7, .71], armL: [-.3, -.5, .7], armR: [.1, -.55, .72], head: [-1.05, .1, 0], root: { y: 1.1, ry: -.38 } },
   run: null,
   yell: { armL: [.3, -.85, -.35], armR: [-.3, -.85, -.35], head: [0, -.22, 0], root: { rx: .14 } },
   plead: { armL: [.35, -.2, .92], armR: [-.35, -.2, .92], head: [0, -.05, 0], root: { rx: .06 } },
   window: { armL: [.25, .35, .9], armR: [-.25, .35, .9], head: [0, -.05, 0], root: { rx: .05 } },
-  atDoor: t => ({ armL: [.55, -.4, .2], armR: [-.15, -.95, .1], head: [.05 * Math.sin(t * .9), .08, 0] }),
-  crossArms: { ...LEGS, armL: [-.55, -.25, .8], armR: [.55, -.32, .78], head: [.25, -.12, .08], root: { y: SEATY } },
+  atDoor: t => ({ armL: [.3, -.85, .22], armR: [-.15, -.95, .1], head: [.05 * Math.sin(t * .9), .08, 0] }),
+  crossArms: { ...LEGS, armL: [-.3, -.28, .92], armR: [.3, -.33, .9], head: [.25, -.12, .08], root: { y: SEATY } },
+  leanFwd: { legL: [.02, -.9, .4], legR: [-.02, -.9, .4], armL: [.15, -.8, .4], armR: [-.15, -.8, .4], head: [0, -.18, 0], root: { y: SEATY + .04, z: .3, rx: .22 } },
   standUp: { armL: [.2, -.9, .2], armR: [-.2, -.9, .2], head: [0, -.05, 0], root: { rx: .05 } },
   boyPoint: { armL: [.08, -1, .03], armR: [-.15, .1, .99], head: [-.15, .05, 0] },
   gaming: t => ({ legL: [.08, -.55, .83], legR: [-.08, -.55, .83], armL: [-.12, -.3, .95], armR: [.12, -.3, .95], head: [0, .05 + .02 * Math.sin(t * 9), .02 * Math.sin(t * 7)], root: { y: .1, rx: -.05 } }),
-  sickBed: t => ({ legL: [.06, .02, 1], legR: [-.06, .02, 1], armL: [.2, -.7, .6], armR: [-.05, .55, .82], head: [0, .1 + .03 * Math.sin(t * 2.2), .05], root: { y: .14 } }),
+  sickBed: t => ({ legL: [.06, .02, 1], legR: [-.06, .02, 1], armL: [.3, -.55, .6], armR: [-.3, -.4, .65], head: [0, .1 + .03 * Math.sin(t * 2.2), .05], root: { y: .14 } }),
   // Ruth
   ruthStand: t => ({ armL: [-.22, -.6, .76], armR: [.22, -.6, .76], head: [.04 * Math.sin(t * .9), .08, 0] }),
   whisper: { armL: [-.2, -.6, .75], armR: [-.05, .55, .83], head: [0, .05, -.06] },
@@ -55,18 +57,18 @@ const P = {
   pointIn: { armL: [-.2, -.6, .75], armR: [.1, .25, .97], head: [-.1, 0, 0] },
   headShake: t => ({ armL: [-.22, -.6, .76], armR: [.22, -.6, .76], head: [.32 * Math.sin(t * 9), .06, 0] }),
   ruthSad: t => ({ armL: [-.15, -.8, .55], armR: [.15, -.8, .55], head: [0, .28, .05 * Math.sin(t)], root: { rx: .04 } }),
-  ruthSeat: t => ({ ...LEGS, armL: [.18, -.75, .62], armR: [-.18, -.75, .62], head: [0, .05, 0], root: { y: SEATY - .05 } }),
+  ruthSeat: t => ({ ...LEGS, armL: [.18, -.75, .62], armR: [-.18, -.75, .62], head: [0, .05, 0], root: { y: SEATY } }),
   ruthShake: t => ({ ...LEGS, armL: [.18 + .02 * Math.sin(t * 40), -.75, .62], armR: [-.18 + .02 * Math.sin(t * 37), -.75, .62], head: [0, .18, 0], root: { y: SEATY - .05 } }),
-  pressGlass: t => ({ ...LEGS, armL: [.62, .45, .64], armR: [-.15, .45, .88], head: [0, -.05, .1], root: { y: SEATY - .05, ry: -.9 } }),
-  sob: t => ({ ...LEGS, armL: [.6, .4, .69], armR: [-.6, .4, .69], head: [0, .2, 0], root: { y: SEATY - .05, ry: -.9 } }),
+  pressGlass: t => ({ ...LEGS, armL: [.62, .45, .64], armR: [-.15, .45, .88], head: [0, -.05, .1], root: { y: SEATY, ry: -.9 } }),
+  sob: t => ({ ...LEGS, armL: [.6, .4, .69], armR: [-.6, .4, .69], head: [0, .2, 0], root: { y: SEATY, ry: -.9 } }),
   // kids at Stop 13
   porchSit: t => ({ legL: [.08, -.75, .65], legR: [-.08, -.75, .65], armL: [.25, -.8, .5], armR: [-.25, -.8, .5], head: [.04 * Math.sin(t * .6 + 1), .04, 0], root: { y: -.01 } }),
-  curbSit: t => ({ legL: [.1, -.45, .89], legR: [-.1, -.45, .89], armL: [.3, -.75, .58], armR: [-.3, -.75, .58], head: [.04 * Math.sin(t * .7), .05, 0], root: { y: -.36 } }),
+  curbSit: t => ({ legL: [.1, -.16, .98], legR: [-.1, -.16, .98], armL: [.16, -.8, .5], armR: [-.16, -.8, .5], head: [.04 * Math.sin(t * .7), .05, 0], root: { y: .18 } }),
   swingSit: t => ({ legL: [.06, -.85, .52], legR: [-.06, -.85, .52], armL: [.12, .85, -.05], armR: [-.12, .85, -.05], head: [0, .05, 0], root: { y: -.12 } }),
-  holdPack: t => ({ armL: [-.2, -.45, .87], armR: [.2, -.45, .87], head: [.03 * Math.sin(t * .8), .04, 0] }),
-  waveIn: t => ({ legL: [.08, -.35, .93], legR: [-.08, -.35, .93], armL: [-.2, -.1, .97], armR: [-.55, .55 + .15 * Math.sin(t * 9), .6], head: [0, -.05, .08], root: { y: .75, ry: -1.1 } }),
-  oldDrive: t => ({ legL: [.08, -.35, .93], legR: [-.08, -.35, .93], armL: [-.2, -.08, .98], armR: [.2, -.08, .98], head: [0, -.02, .08], root: { y: .75, ry: -.9 } }),
-  oldTurn: t => ({ legL: [.08, -.35, .93], legR: [-.08, -.35, .93], armL: [.25, -.85, .45], armR: [-.25, -.85, .45], head: [0, -.04, .05], root: { y: .75, ry: -1.0 } }),
+  holdPack: t => ({ armL: [-.12, -.6, .78], armR: [.12, -.6, .78], head: [.03 * Math.sin(t * .8), .04, 0] }),
+  waveIn: t => ({ legL: [.06, -.7, .71], legR: [-.06, -.7, .71], armL: [-.2, -.5, .72], armR: [-.55, .55 + .15 * Math.sin(t * 9), .6], head: [-.9, -.05, .08], root: { y: 1.1, ry: -.35 } }),
+  oldDrive: t => ({ legL: [.06, -.7, .71], legR: [-.06, -.7, .71], armL: [-.2, -.5, .72], armR: [.2, -.5, .72], head: [-.8, -.02, .08], root: { y: 1.1, ry: -.25 } }),
+  oldTurn: t => ({ legL: [.06, -.7, .71], legR: [-.06, -.7, .71], armL: [.04, -.85, .45], armR: [-.2, -.8, .5], head: [-.85, -.04, .05], root: { y: 1.1, ry: -.3 } }),
   momWait: t => ({ armL: [-.35, -.3, .88], armR: [.3, -.5, .8], head: [.15 * Math.sin(t * .5), .02, 0] }),
   momWave: t => ({ armL: [.08, -1, .03], armR: [-.4, .75 + .12 * Math.sin(t * 10), .45], head: [0, -.05, .1] }),
   standUpKid: t => ({ armL: [.15, -.9, .3], armR: [-.15, -.9, .3], head: [0, -.08, 0], root: { rx: .05 } }),
@@ -89,7 +91,7 @@ const SH = [
   S(12.50, 'town', { mood: 'evening', subj: 'pt', cam: [[[.4, .95, 2.6], [.4, .7, .7]], [[.35, .95, 2.2], [.4, .7, .7]]], fov: 40, pack: true }),
   S(14.10, 'town', { mood: 'evening', subj: 'pt', cam: [[[2.0, 1.3, 1.3], [-6, 1.6, 5.2]], [[2.0, 1.3, 1.3], [-2, 1.6, 5.2]]], fov: 44, pack: true }),
   S(15.20, 'bus', { mood: 'busDay', bd: 'town', subj: 'sleeper', size: 'cu', az: -40, move: 'push' }),
-  S(16.60, 'bus', { mood: 'busDay', bd: 'town', subj: 'pt', cam: [[[.95, 1.85, -5.05], [-.72, 2.05, -4.3]], [[.9, 1.85, -4.95], [-.72, 2.05, -4.3]]], fov: 62 }),
+  S(16.60, 'bus', { mood: 'busDay', bd: 'town', subj: 'pt', cam: [[[-.45, 2.6, -5.38], [-.52, 2.4, -4.5]], [[-.42, 2.58, -5.36], [-.52, 2.4, -4.5]]], fov: 56 }),
   S(18.50, 'town', { mood: 'evening', subj: 'mom2', size: 'ws', az: 10, move: 'still' }),
   S(20.10, 'bus', { mood: 'busDay', bd: 'town', subj: 'jayden', size: 'ms', az: 8, move: 'pull', aimOff: [-.24, 0, 0] }),
   S(21.40, 'bus', { mood: 'busDay', bd: 'town', subj: 'boy', size: 'ms', az: -25, move: 'push', aimOff: [.2, 0, 0] }),
@@ -101,25 +103,25 @@ const SH = [
   S(31.40, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[0, 2.0, -4.6], [0, 1.4, 4]], [[0, 2.0, -4.0], [0, 1.4, 4]]], fov: 50 }),
   S(32.80, 'bus', { mood: 'busNight', bd: 'night', subj: 'boy', size: 'mcu', az: -70, move: 'push' }),
   S(34.40, 'bus', { mood: 'busNight', bd: 'night', subj: 'boy', size: 'ms', az: 40, move: 'truckR' }),
-  S(36.20, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[.25, 2.05, -5.25], [0, 1.5, 1]], [[.2, 2.0, -5.2], [0, 1.6, -1]]], fov: 50 }),
+  S(36.20, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[.6, 2.1, -5.05], [-.1, 1.5, 1]], [[.55, 2.05, -5.0], [-.1, 1.6, -1]]], fov: 52 }),
   S(37.30, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[.25, 2.3, -2.6], [-.7, 1.9, -4.4]], [[.2, 2.3, -3.0], [-.7, 1.9, -4.4]]], fov: 44 }),
   S(38.30, 'bus', { mood: 'busNight', bd: 'night', subj: 'boy', size: 'cu', az: 10, move: 'punch' }),
-  S(39.40, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[.75, 2.05, -5.3], [-.72, 1.85, -4.35]], [[.7, 2.0, -5.25], [-.72, 1.85, -4.35]]], fov: 52 }),
-  S(40.80, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[-.45, 2.55, -5.38], [-.72, 2.0, -4.35]], [[-.5, 2.5, -5.36], [-.72, 2.0, -4.35]]], fov: 54 }),
-  S(42.10, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[-1.0, 2.35, -5.38], [-.72, 2.05, -4.35]], [[-1.02, 2.3, -5.36], [-.72, 2.05, -4.35]]], fov: 38 }),
+  S(39.40, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[.75, 2.05, -5.3], [-.52, 2.10, -4.5]], [[.7, 2.0, -5.25], [-.52, 2.10, -4.5]]], fov: 52 }),
+  S(40.80, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[-.45, 2.6, -5.38], [-.52, 2.45, -4.5]], [[-.5, 2.55, -5.36], [-.52, 2.45, -4.5]]], fov: 54 }),
+  S(42.10, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[-1.02, 2.5, -5.38], [-.52, 2.5, -4.5]], [[-1.04, 2.48, -5.36], [-.52, 2.5, -4.5]]], fov: 42 }),
   S(43.90, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', move: 'punch', cam: [[[.75, 1.45, -5.25], [0, 2.05, -3.4]], [[.6, 1.5, -4.85], [0, 2.1, -3.4]]], fov: 50, shake: [44.0, .04] }),
   S(45.20, 'bus', { mood: 'busNight', bd: 'night', subj: 'boy', size: 'cu', az: -15, move: 'push' }),
-  S(46.10, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[-1.0, 2.35, -5.38], [-.72, 2.0, -4.35]], [[-1.02, 2.32, -5.36], [-.72, 2.0, -4.35]]], fov: 48 }),
+  S(46.10, 'bus', { mood: 'busNight', bd: 'night', subj: 'pt', cam: [[[-1.0, 2.5, -5.38], [-.52, 2.45, -4.5]], [[-1.02, 2.48, -5.36], [-.52, 2.45, -4.5]]], fov: 48 }),
   S(47.70, 's13', { mood: 'night13', subj: 'pt', cam: [[[-6, 1.3, -1.0], [8, 1.8, 3.4]], [[-6.2, 1.3, -1.0], [1, 1.8, 3.4]]], fov: 46 }),
   S(48.80, 'bus', { mood: 'night13', host: 's13', subj: 'boy', size: 'ms', az: -140, move: 'push' }),
   S(50.90, 's13', { mood: 'night13', subj: 'pt', cam: [[[-.55, 1.6, 2.05], [-1.45, 2.45, 1.35]], [[-.6, 1.65, 2.0], [-1.45, 2.45, 1.35]]], fov: 62 }),
-  S(51.40, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[-.5, 2.0, -5.3], [1.25, 1.4, -4.0]], [[-.45, 2.0, -5.25], [1.25, 1.4, -4.0]]], fov: 56 }),
+  S(51.40, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[-.72, 2.55, -1.35], [1.2, .9, -4.3]], [[-.68, 2.52, -1.42], [1.2, .9, -4.3]]], fov: 52 }),
   S(52.60, 's13', { mood: 'night13', subj: 'pt', cam: [[[3.2, 2.5, 1.95], [-8, .8, -2.2]], [[2.6, 2.45, 1.95], [-8, .8, -2.6]]], fov: 56 }),
   S(54.30, 's13', { mood: 'night13', subj: 'pt', cam: [[[-2.0, 1.4, 1.95], [-2.0, 1.0, -.5]], [[3.0, 1.4, 1.95], [5.4, 1.2, -2.2]]], fov: 50 }),
   S(55.70, 's13', { mood: 'night13', subj: 'pt', cam: [[[-4.25, 1.8, 2.05], [-3, 1.2, -4]], [[-4.25, 2.9, 2.05], [-3, 1.0, -4]]], fov: 56 }),
   S(57.10, 's13', { mood: 'night13', subj: 'pt', cam: [[[-12.5, 1.4, 1.0], [-10.5, 1.0, -5.5]], [[-7.0, 1.2, 3.2], [-7.6, .6, 1.7]]], fov: 46 }),
   S(59.20, 's13', { mood: 'night13', subj: 'pt', cam: [[[9.8, 1.4, 1.6], [9.8, 1.1, -2.2]], [[9.8, 1.35, 1.3], [9.8, 1.1, -2.2]]], fov: 44 }),
-  S(60.00, 's13', { mood: 'night13', subj: 'pt', cam: [[[-2.0, 1.5, 1.25], [-2.5, 1.35, .2]], [[-2.7, 1.5, 1.25], [-2.5, 1.35, .2]]], fov: 50 }),
+  S(60.00, 's13', { mood: 'night13', subj: 'pt', cam: [[[-1.2, 1.6, 2.7], [-2.5, 1.45, .1]], [[-1.5, 1.6, 2.7], [-2.5, 1.45, .1]]], fov: 48 }),
   S(62.80, 's13', { mood: 'night13', subj: 'ruth', size: 'mcu', az: 0, move: 'push' }),
   S(65.30, 's13', { mood: 'night13', subj: 'pt', cam: [[[-4.25, 2.3, 2.05], [-3, 1.0, -3]], [[-4.25, 2.35, 2.02], [-3, 1.0, -3]]], fov: 58 }),
   S(68.00, 'bus', { mood: 'night13', host: 's13', subj: 'boy', size: 'mcu', az: 30, move: 'punch' }),
@@ -138,9 +140,9 @@ const SH = [
   S(92.90, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[0, 2.2, -2.2], [0, 1.2, 5]], [[0, 2.3, -1.9], [0, 1.1, 5]]], fov: 54 }),
   S(94.50, 'bus', { mood: 'night13', host: 's13', subj: 'boy', size: 'ms', az: 10, el: 'high', move: 'push' }),
   S(95.60, 's13', { mood: 'night13', subj: 'ruth', size: 'cu', az: 10, el: 'high', move: 'push' }),
-  S(97.00, 's13', { mood: 'night13', subj: 'ruth', size: 'mcu', az: -25, move: 'still' }),
-  S(100.70, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[.6, 2.15, -2.9], [-.72, 2.0, -4.35]], [[.55, 2.12, -3.05], [-.72, 2.0, -4.35]]], fov: 50 }),
-  S(102.40, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[.25, 1.85, -3.45], [-.72, 2.1, -4.35]], [[.2, 1.87, -3.55], [-.72, 2.1, -4.35]]], fov: 40 }),
+  S(97.00, 's13', { mood: 'night13', subj: 'ruth', size: 'ms', az: 15, move: 'still' }),
+  S(100.70, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[.75, 2.3, -3.0], [-.52, 2.4, -4.55]], [[.7, 2.28, -3.12], [-.52, 2.4, -4.55]]], fov: 40 }),
+  S(102.40, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[.3, 2.0, -3.45], [-.52, 2.45, -4.5]], [[.25, 2.02, -3.55], [-.52, 2.45, -4.5]]], fov: 38 }),
   S(105.00, 'bus', { mood: 'night13', host: 's13', subj: 'pt', cam: [[[-.1, 1.9, -1.9], [3, 1.2, 1]], [[-.25, 1.9, -1.5], [3, 1.2, 2]]], fov: 50 }),
   S(108.20, 's13', { mood: 'night13', subj: 'ruth', size: 'ms', az: 0, el: 'high', move: 'push' }),
   S(111.40, 'town', { mood: 'day', subj: 'mom', size: 'ms', az: 10, move: 'push' }),
@@ -155,7 +157,7 @@ const SH = [
   S(119.00, 's13', { mood: 'grayDawn', subj: 'ruth', size: 'mcu', az: 20, el: 'high', move: 'push' }),
   S(120.80, 'bus', { mood: 'grayDawn', host: 's13', subj: 'boy', size: 'mcu', az: 40, move: 'still' }),
   S(122.20, 'bus', { mood: 'grayDawn', host: 's13', subj: 'pt', cam: [[[-.6, 2.5, -3.75], [.72, 1.6, -2.78]], [[-.55, 2.48, -3.65], [.72, 1.6, -2.78]]], fov: 50 }),
-  S(123.00, 'bus', { mood: 'grayDawn', host: 's13', subj: 'pt', cam: [[[.72, 1.35, -3.5], [.72, 1.1, -2.65]], [[.72, 1.33, -3.4], [.72, 1.1, -2.65]]], fov: 40 }),
+  S(123.00, 'bus', { mood: 'grayDawn', host: 's13', subj: 'pt', cam: [[[.5, 2.05, -4.4], [.5, 2.05, -3.1]], [[.5, 2.03, -4.3], [.5, 2.05, -3.1]]], fov: 40 }),
   S(123.90, 's13', { mood: 'grayDawn', subj: 'pt', cam: [[[-3.2, .45, .2], [-4.25, .3, 1.55]], [[-3.25, .43, .3], [-4.25, .25, 1.55]]], fov: 44 }),
   S(124.90, 's13', { mood: 'grayDawn', subj: 'pt', cam: [[[-5.3, 1.0, -.5], [-4.25, 1.2, 2.15]], [[-5.25, .98, -.4], [-4.25, 1.2, 2.15]]], fov: 52 }),
   S(126.30, 's13', { mood: 'grayDawn', subj: 'pt', cam: [[[-4.25, 1.4, -.4], [-4.25, 1.3, 2.2]], [[-4.25, 1.4, -.2], [-4.25, 1.3, 2.2]]], fov: 46, shake: [126.6, .05] }),
@@ -169,14 +171,14 @@ const SH = [
   S(134.50, 's13', { mood: 'day', subj: 'boy', size: 'ws', az: 20, move: 'still', lapse: [134.5, 137.8] }),
   S(136.60, 's13', { mood: 'day', subj: 'boy', size: 'mcu', az: -15, move: 'push', lapse: [134.5, 137.8] }),
   S(137.80, 's13', { mood: 'day', subj: 'pt', cam: [[[-7, 1.4, -.5], [6, 1.8, 3.4]], [[-7.2, 1.4, -.5], [0, 1.8, 3.4]]], fov: 46, arrive2: true }),
-  S(139.20, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[.2, 2.2, -8.5], [-.72, 2.0, -4.35]], [[.15, 2.15, -8.2], [-.72, 2.0, -4.35]]], fov: 36 }),
+  S(139.20, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[.2, 2.2, -8.5], [-.52, 2.25, -4.5]], [[.15, 2.15, -8.2], [-.52, 2.25, -4.5]]], fov: 36 }),
   S(140.60, 's13', { mood: 'day', subj: 'pt', cam: [[[-4.25, 1.5, -.6], [-4.25, 1.6, 2.2]], [[-4.25, 1.5, -.3], [-4.25, 1.6, 2.2]]], fov: 48 }),
-  S(141.50, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[3.4, 1.7, -4.0], [-.4, 1.7, -4.3]], [[3.1, 1.72, -4.1], [-.4, 1.75, -4.3]]], fov: 40 }),
-  S(143.10, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[2.5, 1.75, -4.3], [-.72, 2.0, -4.35]], [[2.3, 1.76, -4.3], [-.72, 2.0, -4.35]]], fov: 24 }),
-  S(144.40, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[2.4, 1.85, -4.15], [-.62, 1.85, -4.25]], [[2.38, 1.85, -4.15], [-.62, 1.85, -4.25]]], fov: 18 }),
-  S(145.80, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[2.0, 2.0, -3.85], [-.72, 2.0, -4.35]], [[1.85, 2.0, -3.9], [-.72, 2.0, -4.35]]], fov: 28 }),
-  S(146.90, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[2.6, 1.75, -4.6], [-.6, 1.8, -4.35]], [[2.85, 1.75, -4.6], [-.6, 1.8, -4.35]]], fov: 36 }),
-  S(148.20, 's13', { mood: 'day', subj: 'pt', cam: [[[-5.8, 2.0, 1.95], [-4.0, 1.3, .6]], [[-5.9, 2.2, 1.95], [-4.0, 1.3, .6]]], fov: 60 }),
+  S(141.50, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[3.4, 1.8, -4.0], [-.3, 1.9, -4.45]], [[3.1, 1.82, -4.1], [-.3, 1.95, -4.45]]], fov: 40 }),
+  S(143.10, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[1.9, 2.05, -4.85], [-.52, 2.3, -4.55]], [[1.78, 2.05, -4.8], [-.52, 2.3, -4.55]]], fov: 34 }),
+  S(144.40, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[1.0, 2.0, -5.25], [-.45, 2.1, -4.45]], [[.96, 2.0, -5.23], [-.45, 2.1, -4.45]]], fov: 30 }),
+  S(145.80, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[1.3, 2.3, -5.15], [-.52, 2.45, -4.5]], [[1.2, 2.3, -5.1], [-.52, 2.45, -4.5]]], fov: 30 }),
+  S(146.90, 'bus', { mood: 'day', host: 's13', subj: 'pt', cam: [[[1.15, 2.05, -5.28], [-.52, 2.25, -4.45]], [[1.3, 2.05, -5.28], [-.52, 2.25, -4.45]]], fov: 42 }),
+  S(148.20, 's13', { mood: 'day', subj: 'pt', cam: [[[-2.0, 3.5, -3.5], [-4.25, 1.4, 2.1]], [[-2.6, 4.2, -3.0], [-4.25, 1.3, 2.1]]], fov: 54 }),
 ];
 SH.forEach((s, i) => s.t1 = SH[i + 1]?.t0 ?? DUR);
 export const SHOTS = SH;
@@ -216,89 +218,89 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const KEYS = {}; const K = (n, t, pl, at, ry, pose, o = {}) => (KEYS[n] ||= []).push({ t, pl, at, ry, pose, ...o });
   const FACES = {}; const F = (n, t, e) => (FACES[n] ||= []).push([t, e]);
   const TALK = []; const T = (n, a, b, e) => TALK.push([n, a, b, e]);
-  const seatPos = (row, side, spot = 0) => [side * (spot === 1 ? .95 : spot === -1 ? .48 : BUS.seatX), BUS.rowZ(row) - .03];   // spot 1 window, -1 aisle, 0 middle
+  const seatPos = (row, side, spot = 0) => spot === 1 ? [side * .5, BUS.rowZ(row) - .32] : spot === -1 ? [side * .44, BUS.rowZ(row) - .32] : [side * .5, BUS.rowZ(row) - .2];   // spot 1 window, -1 aisle, 0 middle
   // the bus ride, day (the rule + bus buddies)
-  K('boy', 0, 'bus', seatPos(5, -1, 1), PI, P.seatNod); K('boy', .72, 'bus', seatPos(5, -1, 1), PI, P.seatJolt, { dur: .12 }); K('boy', 1.2, 'bus', seatPos(5, -1, 1), PI, P.seat, { dur: .4 });
+  K('boy', 0, 'bus', seatPos(4, -1, 1), PI, P.seatNod); K('boy', .72, 'bus', seatPos(4, -1, 1), PI, P.seatJolt, { dur: .12 }); K('boy', 1.2, 'bus', seatPos(4, -1, 1), PI, P.seat, { dur: .4 });
   F('boy', 0, 'sleepy'); F('boy', .72, 'surprised'); F('boy', 1.3, 'neutral');
-  K('jayden', 0, 'bus', seatPos(5, -1, -1), PI, P.seat); K('jayden', .45, 'bus', seatPos(5, -1, -1), PI, P.pinch, { dur: .25 }); K('jayden', 1.2, 'bus', seatPos(5, -1, -1), PI, P.seat, { dur: .4 }); F('jayden', 0, 'smug'); F('jayden', 1.4, 'happy');
-  K('kidA', 0, 'bus', seatPos(3, 1, 1), PI, P.seat); F('kidA', 0, 'bored'); K('kidB', 0, 'bus', seatPos(7, 1, -1), PI, P.seat); F('kidB', 0, 'happy');
-  K('sleeper', 0, 'bus', seatPos(9, 1, 1), PI, P.seatSleep); F('sleeper', 0, 'sleepy');
+  K('jayden', 0, 'bus', seatPos(5, 1, -1), PI, P.seat); K('jayden', .45, 'bus', seatPos(5, 1, -1), PI, P.pinch, { dur: .25 }); K('jayden', 1.2, 'bus', seatPos(5, 1, -1), PI, P.seat, { dur: .4 }); F('jayden', 0, 'smug'); F('jayden', 1.4, 'happy');
+  K('kidA', 0, 'bus', seatPos(2, 1, 1), PI, P.seat); F('kidA', 0, 'bored'); K('kidB', 0, 'bus', seatPos(6, 1, -1), PI, P.seat0); F('kidB', 0, 'happy');
+  K('sleeper', 0, 'bus', seatPos(7, 1, 1), PI, P.seatSleep); F('sleeper', 0, 'sleepy');
   K('driver', 0, 'bus', BUS.driver, PI, P.drive); F('driver', 0, 'neutral'); K('driver', 16.9, 'bus', BUS.driver, PI, P.oath, { dur: .35 }); F('driver', 16.9, 'determined');
   // the hometown: kids at the stop (Everybody knows that), the bench, the mom at her door
-  K('kidA', 6.2, 'town', [-.4, 1.3], 0, P.stand); K('kidB', 6.2, 'town', [.5, 1.35], -.2, P.stand); K('sleeper', 6.2, 'town', [1.4, 1.25], -.3, P.stand);
+  K('kidA', 6.2, 'town', [-1.5, 1.3], .1, P.stand); K('kidB', 6.2, 'town', [0, 1.4], -.1, P.stand); K('sleeper', 6.2, 'town', [1.5, 1.2], -.3, P.stand);
   F('kidA', 6.2, 'happy'); F('kidB', 6.2, 'smug'); F('sleeper', 6.2, 'happy');
-  K('kidA', 7.0, 'bus', seatPos(3, 1, 1), PI, P.seat); K('kidB', 7.0, 'bus', seatPos(7, 1, -1), PI, P.seat); K('sleeper', 7.0, 'bus', seatPos(9, 1, 1), PI, P.seatSleep); F('sleeper', 7.0, 'sleepy');
-  K('mom2', 18.5, 'town', [10.5, -5.6], 0, P.momWait); F('mom2', 18.5, 'sad');
+  K('kidA', 7.0, 'bus', seatPos(2, 1, 1), PI, P.seat); K('kidB', 7.0, 'bus', seatPos(6, 1, -1), PI, P.seat0); K('sleeper', 7.0, 'bus', seatPos(7, 1, 1), PI, P.seatSleep); F('sleeper', 7.0, 'sleepy');
+  K('mom2', 18.5, 'town', [10.5, -5.6], 0, P.momWait, { y: .4 }); F('mom2', 18.5, 'sad');
   // bus buddies + the pinch + no sleeping ever
-  K('boy', 20.1, 'bus', seatPos(5, -1, 1), PI, P.seat); F('boy', 20.1, 'happy');
-  K('jayden', 20.1, 'bus', seatPos(5, -1, -1), PI, P.thumbs, { dur: .3 }); F('jayden', 20.1, 'happy');
-  K('boy', 21.4, 'bus', seatPos(5, -1, 1), PI, P.seatNod); F('boy', 21.4, 'sleepy'); K('boy', 22.75, 'bus', seatPos(5, -1, 1), PI, P.seatJolt, { dur: .12 }); F('boy', 22.75, 'surprised'); K('boy', 23.3, 'bus', seatPos(5, -1, 1), PI, P.seat, { dur: .4 }); F('boy', 23.6, 'nervous');
-  K('jayden', 21.4, 'bus', seatPos(5, -1, -1), PI, P.seat, { dur: .3 }); K('jayden', 22.4, 'bus', seatPos(5, -1, -1), PI, P.pinch, { dur: .3 }); F('jayden', 22.4, 'smug');
-  K('jayden', 24.0, 'bus', seatPos(5, -1, -1), PI, P.wag, { dur: .2 }); F('jayden', 24.0, 'determined');
+  K('boy', 20.1, 'bus', seatPos(4, -1, 1), PI, P.seat); F('boy', 20.1, 'happy');
+  K('jayden', 20.1, 'bus', seatPos(5, 1, -1), PI, P.thumbs, { dur: .3 }); F('jayden', 20.1, 'happy');
+  K('boy', 21.4, 'bus', seatPos(4, -1, 1), PI, P.seatNod); F('boy', 21.4, 'sleepy'); K('boy', 22.75, 'bus', seatPos(4, -1, 1), PI, P.seatJolt, { dur: .12 }); F('boy', 22.75, 'surprised'); K('boy', 23.3, 'bus', seatPos(4, -1, 1), PI, P.seat, { dur: .4 }); F('boy', 23.6, 'nervous');
+  K('jayden', 21.4, 'bus', seatPos(5, 1, -1), PI, P.seat, { dur: .3 }); K('jayden', 22.4, 'bus', seatPos(5, 1, -1), PI, P.pinch, { dur: .3 }); F('jayden', 22.4, 'smug');
+  K('jayden', 24.0, 'bus', seatPos(5, 1, -1), PI, P.wag, { dur: .2 }); F('jayden', 24.0, 'determined');
   // last Tuesday: Jayden home sick; the boy up all night gaming
-  K('jayden', 24.9, 'room', [-1.4, -2.0], 0, P.sickBed, { y: .5 }); F('jayden', 24.9, 'sad'); K('boy', 26.9, 'room', [-.78, -1.25], 1.4, P.gaming, { y: .66 }); F('boy', 26.9, 'excited');
+  K('jayden', 24.9, 'room', [-1.4, -2.0], 0, P.sickBed, { y: .5 }); K('jayden', 26.9, null, null); F('jayden', 24.9, 'sad'); K('boy', 26.9, 'room', [-1.1, -.85], 1.1, P.gaming, { y: .24 }); F('boy', 26.9, 'excited');
   // the warm bus, eyes close, wakes to an empty dark bus
-  K('boy', 28.6, 'bus', seatPos(5, -1, 1), PI, P.seatAlone); F('boy', 28.6, 'sleepy'); K('boy', 29.9, 'bus', seatPos(5, -1, 1), PI, P.eyesClose, { dur: .8 }); F('boy', 30.4, 'sleepy');
-  K('boy', 31.6, 'bus', seatPos(5, -1, 1), PI, P.wake, { dur: .15 }); F('boy', 31.6, 'surprised'); K('boy', 32.9, 'bus', seatPos(5, -1, 1), PI, P.lookBack, { dur: .3 }); F('boy', 32.9, 'nervous');
+  K('boy', 28.6, 'bus', seatPos(4, -1, 1), PI, P.seatAlone); F('boy', 28.6, 'sleepy'); K('boy', 29.9, 'bus', seatPos(4, -1, 1), PI, P.eyesClose, { dur: .8 }); F('boy', 30.4, 'sleepy');
+  K('boy', 31.6, 'bus', seatPos(4, -1, 1), PI, P.wake, { dur: .15 }); F('boy', 31.6, 'surprised'); K('boy', 32.9, 'bus', seatPos(4, -1, 1), PI, P.lookBack, { dur: .3 }); F('boy', 32.9, 'nervous');
   K('kidA', 31.4, null, null); K('kidB', 31.4, null, null); K('sleeper', 31.4, null, null); K('driver', 31.4, null, null); K('jayden', 31.4, null, null);
   K('ghost', 31.4, 'bus', BUS.driver, PI, P.ghostDrive); F('ghost', 31.4, 'neutral');
   // he runs to the front; it is not the same guy; stop the bus
-  K('boy', 36.2, 'bus', [-.95, BUS.rowZ(5)], PI, null, { walk: { path: [[-.95, BUS.rowZ(5) - .05], [-.1, BUS.rowZ(5) - .35], [0, -3.4]], T: .27, step: .95, arm: 1.7, lift: .14, style: { lean: .2, tilt: .06 } } });
-  K('boy', 37.25, 'bus', [0, -3.4], PI, P.stand); F('boy', 37.3, 'suspicious'); F('boy', 38.3, 'scared');
-  K('boy', 43.9, 'bus', [0, -3.4], PI, P.yell, { dur: .15 }); F('boy', 43.9, 'angry'); T('boy', 43.9, 44.5, 'angry'); K('boy', 45.2, 'bus', [0, -3.4], PI, P.plead, { dur: .25 }); F('boy', 45.2, 'nervous'); T('boy', 45.2, 45.95, 'nervous');
-  T('ghost', 46.1, 47.5, 'neutral');
+  K('boy', 36.2, 'bus', [-.82, BUS.rowZ(4)], PI, null, { walk: { path: [[-.58, BUS.rowZ(4) - .2], [0, BUS.rowZ(4) - .7], [0, -3.4]], T: .27, step: .95, arm: .3, lift: .14, arms: [[.1, .85, -.42], [-.1, .83, -.45]], style: { lean: .18, tilt: .04 } } });
+  K('boy', 37.25, 'bus', [0, -3.4], PI, P.stand, { dur: .25 }); F('boy', 37.3, 'suspicious'); F('boy', 38.3, 'scared');
+  K('boy', 43.85, 'bus', [0, -3.4], PI, P.yell, { y: .03, dur: .15 }); F('boy', 43.9, 'angry'); T('boy', 43.92, 44.72, 'angry'); K('boy', 45.2, 'bus', [0, -3.4], PI, P.plead, { y: .03, dur: .25 }); F('boy', 45.2, 'nervous'); T('boy', 45.22, 46.12, 'nervous');
+  T('ghost', 46.1, 47.7, 'neutral');
   // the sign; the doors hiss open; the street
-  K('boy', 48.6, 'bus', [.9, -3.0], PI / 2, P.window); F('boy', 48.6, 'scared');
-  K('boy', 51.4, 'bus', [.5, -3.55], PI / 2 + .35, P.atDoor); F('boy', 51.4, 'nervous');
+  K('boy', 48.6, 'bus', [.9, -3.44], PI / 2, P.window); F('boy', 48.6, 'scared');
+  K('boy', 51.4, 'bus', [-.1, -3.05], PI / 2 + .35, P.atDoor); F('boy', 51.4, 'nervous');
   // the kids of Stop 13 (in s13 from 52.6): porches, curbs, swings, standing with backpacks
   const porch = (i, dx) => [-17.5 + i * 7 + dx, -5.25];
   K('k70', 52.6, 's13', porch(2, .8), 0, P.porchSit, { y: S13.porchY }); K('k90b', 52.6, 's13', porch(2, -.8), 0, P.porchSit, { y: S13.porchY });
   K('kP1', 52.6, 's13', porch(3, -.8), 0, P.porchSit, { y: S13.porchY }); K('kP2', 52.6, 's13', porch(3, .8), 0, P.porchSit, { y: S13.porchY });
-  K('kC1', 52.6, 's13', [-6.4, 1.72], 0, P.curbSit, { y: .15 }); K('kC2', 52.6, 's13', [-7.6, 1.72], 0, P.curbSit, { y: .15 });
+  K('kC1', 52.6, 's13', [-6.4, .8], 0, P.curbSit, { y: .15 }); K('kC2', 52.6, 's13', [-7.95, .8], 0, P.curbSit, { y: .15 });
   K('kS1', 52.6, 's13', [9.8 - 1.25, -2.2], 0, P.swingSit, { y: .6, swing: 0 }); K('kS2', 52.6, 's13', [9.8 + 1.25, -2.2], 0, P.swingSit, { y: .6, swing: 2 });
-  K('kB1', 52.6, 's13', [-6.2, .7], .15, P.holdPack); K('kB2', 52.6, 's13', [-1.1, .8], -.2, P.holdPack); K('kB3', 52.6, 's13', [1.8, .7], -.35, P.holdPack); K('kB4', 52.6, 's13', [4.6, .65], -.4, P.holdPack);
-  K('k70b', 52.6, 's13', [-9.0, .7], .3, P.holdPack); K('k90', 52.6, 's13', [-8.4, .2], .2, P.holdPack);
+  K('kB1', 52.6, 's13', [-5.25, .5], -.1, P.holdPack); K('kB2', 52.6, 's13', [-1.1, .8], -.2, P.holdPack); K('kB3', 52.6, 's13', [1.8, .7], -.35, P.holdPack); K('kB4', 52.6, 's13', [4.6, .65], -.4, P.holdPack);
+  K('k70b', 52.6, 's13', [-9.35, .7], .3, P.holdPack); K('k90', 52.6, 's13', [-7.55, -.3], .35, P.holdPack);
   for (const k of ['k70', 'k90b', 'kP1', 'kP2', 'kC1', 'kC2', 'kS1', 'kS2', 'kB1', 'kB2', 'kB3', 'kB4', 'k70b', 'k90']) F(k, 52.6, ['bored', 'sad', 'neutral', 'thinking'][k.length % 4]);
   F('k70', 60.0, 'bored'); F('k90', 60.0, 'sad');
   // the 70s kid + the 90s kid side by side for 'old clothes' (60.0)
-  K('k70', 59.9, 's13', [-2.9, .0], .15, P.stand); K('k90', 59.9, 's13', [-2.1, .05], -.15, P.holdPack); K('k70', 62.8, 's13', porch(2, .8), 0, P.porchSit, { y: S13.porchY }); K('k90', 62.8, 's13', [-8.4, .2], .2, P.holdPack);
+  K('k70', 59.9, 's13', [-2.95, .0], .15, P.stand); K('k90', 59.9, 's13', [-1.55, .1], -.15, P.holdPack); K('k70', 62.8, 's13', porch(2, .8), 0, P.porchSit, { y: S13.porchY }); K('k90', 62.8, 's13', [-7.55, -.3], .35, P.holdPack);
   // Ruth at the bus door
   K('ruth', 52.6, 's13', [-4.25, -.3], 0, P.ruthStand); F('ruth', 52.6, 'sad');
   K('ruth', 68.4, 's13', [-4.25, -.3], 0, P.whisper, { dur: .25 }); T('ruth', 68.4, 68.95, 'nervous'); F('ruth', 68.4, 'nervous');
   K('ruth', 69.4, 's13', [-4.25, -.3], 0, P.ruthStand, { dur: .3 }); T('ruth', 72.3, 74.8, 'sad'); F('ruth', 72.3, 'sad');
-  K('boy', 68.0, 'bus', [.5, -3.55], PI / 2 + .35, P.atDoor); F('boy', 68.0, 'surprised'); T('boy', 75.0, 75.7, 'confused'); F('boy', 75.0, 'confused');
-  T('ruth', 76.6, 77.05, 'sad'); T('ruth', 78.1, 79.25, 'sad'); F('ruth', 79.3, 'sad'); F('boy', 79.4, 'sad');
+  K('boy', 68.0, 'bus', [.5, -3.55], PI / 2 + .35, P.atDoor); F('boy', 68.0, 'surprised'); T('boy', 75.0, 75.85, 'confused'); F('boy', 75.0, 'confused');
+  T('ruth', 76.45, 77.4, 'sad'); T('ruth', 78.1, 78.72, 'sad'); F('ruth', 79.3, 'sad'); F('boy', 79.4, 'sad');
   T('ruth', 80.3, 82.3, 'sad'); T('ruth', 83.2, 85.0, 'sad');
-  K('boy', 85.3, 'bus', seatPos(0, 1, 0), PI, P.crossArms, { dur: .25 }); F('boy', 85.3, 'determined'); T('boy', 85.3, 86.05, 'determined');
+  K('boy', 85.13, 'bus', seatPos(0, 1, 0), PI, P.crossArms, { y: .03, dur: .1 }); F('boy', 85.3, 'determined'); T('boy', 85.3, 86.16, 'determined');
   K('ruth', 86.2, 's13', [-4.25, -.3], 0, P.headShake, { dur: .15 }); F('ruth', 86.2, 'sad');
   K('ruth', 87.0, 's13', [-4.25, -.3], 0, P.ruthStand, { dur: .25 }); T('ruth', 87.1, 88.5, 'sad'); T('ruth', 88.9, 91.5, 'sad');
   K('ruth', 90.6, 's13', [-4.25, -.3], 0, P.oneFinger, { dur: .3 }); K('ruth', 91.8, 's13', [-4.25, -.3], 0, P.pointIn, { dur: .3 });
-  K('boy', 92.0, 'bus', seatPos(0, 1, 0), PI, P.lookBack, { dur: .3 }); F('boy', 92.9, 'scared');
-  K('boy', 94.5, 'bus', seatPos(0, 1, 0), PI, P.seat, { dur: .3 }); F('boy', 94.6, 'nervous');
-  K('ruth', 95.6, 's13', [-4.25, -.3], 0, P.ruthSad, { dur: .4 }); T('ruth', 95.7, 96.1, 'sad'); T('ruth', 97.1, 100.5, 'sad'); F('ruth', 97.0, 'crying');
+  K('boy', 92.0, 'bus', seatPos(0, 1, 0), PI, P.lookBack, { y: .03, dur: .3 }); F('boy', 92.9, 'scared');
+  K('boy', 94.5, 'bus', seatPos(0, 1, 0), PI, P.seat0, { y: .03, dur: .3 }); F('boy', 94.6, 'nervous');
+  K('ruth', 95.6, 's13', [-4.25, -.3], 0, P.ruthSad, { dur: .4 }); T('ruth', 95.7, 96.36, 'sad'); T('ruth', 97.1, 100.5, 'sad'); F('ruth', 97.0, 'crying');
   K('ghost', 100.8, 'bus', BUS.driver, PI, P.ghostTurn, { dur: .9 }); T('ghost', 102.6, 104.9, 'neutral');
-  K('boy', 105.0, 'bus', seatPos(0, 1, 0), PI, { ...P.lookBack, head: [-1.3, .05, 0], root: { y: SEATY, ry: -.6 } }, { dur: .4 }); F('boy', 105.0, 'sad');
+  K('boy', 105.0, 'bus', seatPos(0, 1, 0), PI, { ...P.lookBack, armR: [-.22, -.8, .35], head: [-1.25, .05, 0], root: { y: SEATY, ry: -.3 } }, { y: .03, dur: .4 }); F('boy', 105.0, 'sad');
   K('ruth', 108.2, 's13', [-4.25, -.3], 0, P.ruthStand, { dur: .3 }); F('ruth', 108.2, 'sad');
-  K('mom', 111.4, 'town', [10.5, -5.6], 0, P.momWave); F('mom', 111.4, 'happy');
-  F('boy', 115.7, 'determined'); K('boy', 115.7, 'bus', seatPos(0, 1, 0), PI, P.seat, { dur: .2 });
-  K('boy', 116.55, 'bus', [.35, BUS.rowZ(0) - .45], PI / 2 + .4, P.standUp, { dur: .35, glide: .3 }); T('boy', 117.1, 117.6, 'determined');
+  K('mom2', 20.0, null, null); K('mom', 111.4, 'town', [10.5, -5.6], 0, P.momWave, { y: .4 }); F('mom', 111.4, 'happy');
+  F('boy', 115.7, 'determined'); K('boy', 115.7, 'bus', seatPos(0, 1, 0), PI, P.seat0, { y: .03, dur: .2 });
+  K('boy', 116.32, 'bus', seatPos(0, 1, 0), PI, P.leanFwd, { dur: .18 }); K('boy', 116.55, 'bus', [.62, BUS.rowZ(0) - .52], PI / 2 + .4, { armL: [.15, .45, -.72], armR: [-.15, .4, -.74], legL: [.02, -.98, .12], legR: [-.02, -.98, .12], head: [0, -.1, 0], root: { y: .35, rx: .08 } }, { y: .2, dur: .5, glide: .18 }); K('boy', 116.95, 'bus', [.62, BUS.rowZ(0) - .9], PI / 2 + .4, P.stand, { dur: .3, glide: .3 }); T('boy', 117.1, 117.6, 'determined');
   F('ruth', 117.8, 'shocked'); T('ruth', 119.1, 120.6, 'scared'); F('ruth', 119.1, 'scared');
-  K('boy', 120.8, 'bus', [.5, -3.9], PI / 2 + .6, P.stand); F('boy', 120.8, 'happy'); T('boy', 120.9, 121.9, 'happy');
+  K('boy', 120.8, 'bus', [.95, -4.2], PI / 2, P.stand, { glide: .4 }); F('boy', 120.8, 'happy'); T('boy', 120.9, 121.9, 'happy');
   // Ruth takes the seat; he steps off; the doors slam; the bus goes; she cries at the window
-  K('ruth', 122.2, 'bus', seatPos(0, 1, 0), PI, P.ruthSeat); F('ruth', 122.2, 'nervous'); K('ruth', 123.0, 'bus', seatPos(0, 1, 0), PI, P.ruthShake);
-  K('boy', 123.9, 's13', [-4.25, 1.55], PI, P.stand); F('boy', 123.9, 'nervous');
-  K('ruth', 127.3, 'bus', seatPos(0, 1, 1), PI, P.pressGlass); F('ruth', 127.3, 'crying');
-  K('ruth', 129.8, 'bus', seatPos(0, 1, 1), PI, P.sob); F('ruth', 129.8, 'crying');
+  K('ruth', 122.2, 'bus', seatPos(0, 1, 0), PI, P.ruthSeat, { y: .2 }); F('ruth', 122.2, 'nervous'); K('ruth', 123.0, 'bus', seatPos(0, 1, 0), PI, P.ruthShake, { y: .2 });
+  K('boy', 123.9, 's13', [-4.6, 1.15], PI, P.stand); F('boy', 123.9, 'nervous');
+  K('ruth', 127.3, 'bus', seatPos(0, 1, 1), PI, P.pressGlass, { y: .2 }); F('ruth', 127.3, 'crying');
+  K('ruth', 129.8, 'bus', seatPos(0, 1, 1), PI, P.sob, { y: .2 }); F('ruth', 129.8, 'crying');
   K('ruth', 131.3, null, null); K('ghost', 131.3, null, null);
   // he sits on the curb with the others, waits; time doesn't work right
-  K('boy', 132.2, 's13', [-3.2, 1.72], 0, P.curbSit, { y: .15 }); F('boy', 132.2, 'sad'); F('boy', 134.0, 'bored'); F('boy', 136.6, 'sad');
+  K('boy', 132.2, 's13', [-3.2, .8], 0, P.curbSit, { y: .15 }); F('boy', 132.2, 'sad'); F('boy', 134.0, 'bored'); F('boy', 136.6, 'sad');
   // the bus comes back: a new kid asleep in the back, old Ruth at the wheel
-  K('sleeper', 137.8, 'bus', seatPos(9, 1, 1), PI, P.seatSleep); F('sleeper', 137.8, 'sleepy');
+  K('sleeper', 137.8, 'bus', seatPos(7, 1, 1), PI, P.seatSleep); F('sleeper', 137.8, 'sleepy');
   K('oldruth', 137.8, 'bus', BUS.driver, PI, P.oldDrive); F('oldruth', 137.8, 'happy'); F('oldruth', 145.8, 'laugh');
-  K('oldruth', 143.9, 'bus', BUS.driver, PI, P.oldTurn, { dur: .35 }); K('oldruth', 146.9, 'bus', BUS.driver, PI, P.waveIn, { dur: .3 }); T('oldruth', 146.9, 147.45, 'happy'); T('oldruth', 148.2, 149.8, 'happy');
-  K('boy', 147.6, 's13', [-3.2, 1.6], PI, P.standUpKid, { y: .15, dur: .4 }); F('boy', 147.6, 'happy');
+  K('oldruth', 143.9, 'bus', BUS.driver, PI, P.oldTurn, { dur: .35 }); K('oldruth', 146.9, 'bus', BUS.driver, PI, P.waveIn, { dur: .3 }); T('oldruth', 146.92, 147.76, 'happy'); T('oldruth', 148.2, 149.8, 'happy');
+  K('boy', 147.6, 's13', [-3.55, 1.05], PI, P.standUpKid, { dur: .4 }); F('boy', 147.6, 'happy');
   for (const [k, d] of [['kC1', .1], ['kC2', .25], ['kB1', .05], ['kB2', .15], ['kB3', .3], ['kB4', .2], ['k70b', .35], ['k90', .1]]) F(k, 146.0 + d, 'happy');
-  for (const [k, at] of [['kC1', [-6.4, 1.5]], ['kC2', [-7.6, 1.5]]]) K(k, 148.3, 's13', at, PI * .9, P.standUpKid, { y: .15, dur: .4 });
+  for (const [k, at] of [['kC1', [-6.4, 1.1]], ['kC2', [-7.95, 1.1]]]) K(k, 148.3, 's13', at, PI * .9, P.standUpKid, { dur: .4 });
   for (const n in KEYS) KEYS[n].sort((a, b) => a.t - b.t);
   // walks
   const WP = new Map(); const walkOf = k => { if (!WP.has(k)) WP.set(k, walkPlan({ path: k.walk.path, t0: k.t, step: k.walk.step || .62, T: k.walk.T || .42, arm: k.walk.arm || .85, lift: k.walk.lift || .075, style: k.walk.style || {} })); return WP.get(k); };
@@ -349,12 +351,12 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
       const ks = KEYS[n]; a.root.visible = false; if (!ks) continue; let i = -1; for (let j = 0; j < ks.length; j++) if (ks[j].t <= t) i = j; if (i < 0) continue; const k = ks[i]; if (!k.pl) continue;
       const par = PL[k.pl]; if (a.root.parent !== par) par.add(a.root);
       let pose;
-      if (k.walk) { const wp = walkOf(k), wk = wp.at(t); pose = { ...wk.pose, root: { ...wk.pose.root, x: wk.x + (wk.pose.root.x || 0), y: (k.pl === 'bus' ? BUS.floor : 0) + (wk.pose.root.y || 0), z: wk.z + (wk.pose.root.z || 0), ry: wk.heading + (wk.pose.root.ry || 0) } }; a.rig.pose(pose); }
+      if (k.walk) { const wp = walkOf(k), wk = wp.at(t); if (k.walk.arms) { wk.pose.armL = k.walk.arms[0]; wk.pose.armR = k.walk.arms[1]; } pose = { ...wk.pose, root: { ...wk.pose.root, x: wk.x + (wk.pose.root.x || 0), y: (k.pl === 'bus' ? BUS.floor : 0) + (wk.pose.root.y || 0), z: wk.z + (wk.pose.root.z || 0), ry: wk.heading + (wk.pose.root.ry || 0) } }; a.rig.pose(pose); }
       else {
         const prev = ks[i - 1] && ks[i - 1].pl === k.pl && ks[i - 1].pose ? ks[i - 1] : null; const kk = k.dur ? ss((t - k.t) / k.dur) : 1;
         const cur = pf(k.pose, t); pose = prev && kk < 1 ? mixPose(pf(prev.pose, t), cur, kk) : cur;
         let [x, z] = k.at; if (k.glide && prev && prev.at) { const g = ss((t - k.t) / k.glide); x = lin(prev.at[0], x, g); z = lin(prev.at[1], z, g); }
-        const baseY = (k.pl === 'bus' ? BUS.floor : 0) + (k.y || 0) - (k.pl === 'bus' && (pose.root?.y ?? 0) > .3 ? BUS.floor : 0);
+        const baseY = (k.pl === 'bus' ? BUS.floor : 0) + (k.y || 0) - (k.pl === 'bus' ? BUS.floor * cl(((pose.root?.y ?? 0) - .1) / .7) : 0);
         a.rig.pose({ ...pose, root: { ...(pose.root || {}), x, y: baseY + (pose.root?.y || 0), z, ry: (k.ry || 0) + (pose.root?.ry || 0) } });
         if (k.swing != null) { const s = W13.swings[k.swing]; a.root.position.z += 1.9 * Math.sin(s.rotation.x); a.root.position.y += 1.9 * (1 - Math.cos(s.rotation.x)); }
       }
@@ -392,5 +394,5 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
     return true;
   };
   update(opts.t ?? 0);
-  return { camera: cam, sun: L.sun, post, update, dbg: { SH, C, B } };
+  return { camera: cam, sun: L.sun, post, update, dur: DUR, dbg: { SH, C, B, A: Object.fromEntries(Object.entries(C).map(([k, a]) => [k, { a }])), town: W13.P, holds: [] } };
 }
