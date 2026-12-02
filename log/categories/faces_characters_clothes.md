@@ -266,3 +266,5 @@ next time dont make scripts that would be hard to animate, lms the new sscript n
 - **2026-12-01 13:33** (2026-11-30_nut-ban.md): [13:33] Make the skirt. Tasha's skirt looks like shorts: make it a lot shorter or create an actual skirt. The hair is very very bad; their videos' hair has a better structure. Terrible job on hair.
 
 - **2026-12-02 07:39** (2026-11-30_nut-ban.md): [07:39] Take everything the course gave us and use that; the only things we add are our clothing textures, our hairs, accessories and the face. Is that possible? Try it, let me see.
+
+- **2026-12-02 10:45** (2026-11-30_nut-ban.md): Xavier (09:22): What happened to looking at the frames? So many things wrong: frames, placement, faces, lip sync, boy clipping through the bus, old Ruth face is trash, floating above the bed playing games. Go look at the frames. Never make these mistakes again.
