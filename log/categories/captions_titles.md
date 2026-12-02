@@ -147,3 +147,5 @@ but ours look low qual ash
 - **2026-12-01 12:29** (2026-11-30_nut-ban.md): [12:29] Course email link never arrives, password forgotten; the only working session is in Edge; doesn't know how to move cookies to Chrome.
 
 - **2026-12-01 13:25** (2026-11-30_nut-ban.md): [13:25] Build. Same shot plan for both, like watching the same video mirrored in two styles. Shared across both: the planning (brief, shots, scenes, stills). Main channel keeps our models, camera motion, animation. Channel 2 follows the course to the letter. Asked me to help him put it into words. Answers: ch1 look = bright test look; mirror = same beats, own camera.
+
+- **2026-12-02 07:39** (2026-11-30_nut-ban.md): [07:39] Take everything the course gave us and use that; the only things we add are our clothing textures, our hairs, accessories and the face. Is that possible? Try it, let me see.
