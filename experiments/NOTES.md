@@ -75,3 +75,10 @@ Nothing here graduates to the rulebook until thatstudy is done and he confirms.
   course adapter, scenes/nut_ban_ch1m.js = our adapter (our cast + faces, our town anchors, room-kit living room in the ch2
   layout). Porch cams overridden where house B differs (certs wall, Ray runs in through OUR door right behind him).
 - Trap found: film.html bright spec multiplies post.exposure every frame; a scene must reset post.exposure in update().
+
+## 2026-12-02 08:24 Xavier: old repo/workflow on INDEFINITE PAUSE (not thrown away). From now on follow everything the course
+says, beginning to end. Asked for the list of what Nut Ban final (nut_ban_ch2o) kept from our workflow: engine/renderer,
+R6 rig + poses, footlocked walk/run, cast.json looks, sprite faces + emotion mouths + blinks, audio flap lip sync, posing
+principles + props in hand, in-shot camera motion (never parks), his own voice, regular music + ducking + loudnorm, captions
+v2, finalize settings, stills-first + contact-sheet checks + low-res review, logging/GitHub. NOT followed from the course yet:
+Blender EEVEE, ElevenLabs, ChatGPT reference sheets (he said skip), course captions/music/sound lesson, covers, posting.
