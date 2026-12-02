@@ -4,14 +4,14 @@ Raw: every Xavier message and every Claude reply, verbatim, per session in log/s
 Categories: every Xavier message filed by topic (one message can sit in several).
 
 ## Categories
-- log/categories/camera.md (86 notes)
+- log/categories/camera.md (87 notes)
 - log/categories/captions_titles.md (56 notes)
-- log/categories/faces_characters_clothes.md (79 notes)
+- log/categories/faces_characters_clothes.md (80 notes)
 - log/categories/posing_animation.md (110 notes)
-- log/categories/script_story.md (87 notes)
-- log/categories/sound_music.md (119 notes)
-- log/categories/workflow_rules.md (105 notes)
-- log/categories/world_lighting.md (50 notes)
+- log/categories/script_story.md (88 notes)
+- log/categories/sound_music.md (120 notes)
+- log/categories/workflow_rules.md (106 notes)
+- log/categories/world_lighting.md (51 notes)
 
 ## Sessions
 - log/sessions/2026-11-16_fresh-start.md

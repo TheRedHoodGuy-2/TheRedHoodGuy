@@ -303,3 +303,5 @@ hip side as butt EXAMPLE: myPose: { armL: { r: [-0.783, 0, 0.112] }, armR: { r: 
 - **2026-12-02 08:27** (2026-11-30_nut-ban.md): [08:27] Likes what was kept. Noticed the shots of the original Nut Ban are different from the current one. Was that influenced by the course? Did the course say something about picking shots or switching? Tell me what happened.
 
 - **2026-12-02 10:45** (2026-11-30_nut-ban.md): Xavier (09:22): What happened to looking at the frames? So many things wrong: frames, placement, faces, lip sync, boy clipping through the bus, old Ruth face is trash, floating above the bed playing games. Go look at the frames. Never make these mistakes again.
+
+- **2026-12-02 11:20** (2026-11-30_nut-ban.md): Xavier (10:40): Are you following the course? Script says houses, mailboxes, swings - show each of them, cut on the script. Faces broke: eyes never close, the driver's mouth never moves. Cameras miss subjects, subjects cut off, people blocking the lens. Did you look at every single frame before the review? Answer first. Shorten the cut length. Stop being boring.
