@@ -114,7 +114,7 @@ export function peanutJar() {
     inner.castShadow = true; jar.add(inner); jar.userData.inner = inner;
     const lab = new THREE.Mesh(new THREE.CylinderGeometry(.102, .102, .085, 24, 1, true, -1.1, 2.2), new THREE.MeshStandardMaterial({ map: signTex('PEANUTS', { w: 512, h: 200, bg: '#fff4dc', fg: '#a0522d', border: '#a0522d', px: 120, radius: 10 }), roughness: .7 })); lab.position.y = .1; lab.rotation.y = Math.PI / 2 + Math.PI; jar.add(lab);
   }
-  const spill = new THREE.InstancedMesh(PEA, peaM, 160); spill.castShadow = true; spill.visible = false;
+  const spill = new THREE.InstancedMesh(PEA, peaM, 160); spill.castShadow = true; spill.visible = false; spill.frustumCulled = false;   // bounds are measured once (at the burst): never cull, or the landed nuts vanish in later shots
   return { jar, spill };
 }
 
@@ -341,6 +341,12 @@ export function drawOutside(g, w, h, mood = 'evening', siren = 0) {
   g.fillStyle = mood === 'night' ? '#1e2a1e' : '#5fb84a'; g.fillRect(0, h * .85, w, h * .15);
   if (siren) { g.fillStyle = siren > 0 ? 'rgba(255,40,40,.45)' : 'rgba(40,90,255,.45)'; g.fillRect(0, 0, w, h); }
 }
+// k: 0 = day, .5 = evening, 1 = night (cross-fades the painted street)
+export function drawOutsideK(g, w, h, k, siren = 0) {
+  const [a, b, u] = k < .5 ? ['day', 'evening', k / .5] : ['evening', 'night', (k - .5) / .5];
+  drawOutside(g, w, h, a, 0); if (u > 0) { g.save(); g.globalAlpha = u; drawOutside(g, w, h, b, 0); g.restore(); }
+  if (siren) { g.fillStyle = siren > 0 ? 'rgba(255,40,40,.45)' : 'rgba(40,90,255,.45)'; g.fillRect(0, 0, w, h); }
+}
 export function cookiePlate() {
   const g = new THREE.Group(), k = kit(g);
   k.cyl(.26, .2, .04, 0, .02, 0, '#ffffff', { seg: 28 });
@@ -365,17 +371,30 @@ export function makeLights(scene) {
     evening:  { sun: ['#ffc48a', 2.1, [-10, 7, 9]], hemi: ['#ffd8c2', '#8a7a9a', 1.6], fill: .7, sky: 'evening', fog: '#f2b48a' },
     roomDay:  { sun: ['#fff1dc', 1.2, [4, 9, 8]], hemi: ['#fff6ea', '#d8b994', 2.0], fill: .7, sky: 'day', fog: null, lamp: 0 },
     roomEve:  { sun: ['#ffd2a8', 1.0, [4, 9, 8]], hemi: ['#ffe9d6', '#c9a07a', 1.9], fill: .75, sky: 'evening', fog: null, lamp: .6 },
-    roomNight:{ sun: ['#b9c4ff', .55, [4, 9, 8]], hemi: ['#ffe2c4', '#7a6a8a', 1.55], fill: .8, sky: 'night', fog: null, lamp: 2.2 },
+    roomNight:{ sun: ['#9fb0ff', .3, [4, 9, 8]], hemi: ['#d9c8e8', '#5a4a6a', 1.05], fill: .55, sky: 'night', fog: null, lamp: 3.2 },
   };
   let cur = null;
+  for (const k in S) { S[k].material.transparent = true; S[k].renderOrder = -10; }
+  const cA = new THREE.Color(), cB = new THREE.Color();
+  // blend: k 0 = roomDay, .5 = roomEve, 1 = roomNight (every light colour, intensity, sun angle and the sky cross-fade)
+  const blend = (k, at = new THREE.Vector3()) => {
+    const [ma, mb, u] = k < .5 ? [M.roomDay, M.roomEve, k / .5] : [M.roomEve, M.roomNight, (k - .5) / .5]; cur = 'blend';
+    const L2 = (x, y) => x + (y - x) * u;
+    sun.color.copy(cA.set(ma.sun[0]).lerp(cB.set(mb.sun[0]), u)); sun.intensity = L2(ma.sun[1], mb.sun[1]);
+    sun.position.set(at.x + L2(ma.sun[2][0], mb.sun[2][0]), at.y + L2(ma.sun[2][1], mb.sun[2][1]) - 3 * Math.sin(Math.PI * Math.min(1, k * 1.4)), at.z + L2(ma.sun[2][2], mb.sun[2][2])); sun.target.position.copy(at);
+    hemi.color.copy(cA.set(ma.hemi[0]).lerp(cB.set(mb.hemi[0]), u)); hemi.groundColor.copy(cA.set(ma.hemi[1]).lerp(cB.set(mb.hemi[1]), u)); hemi.intensity = L2(ma.hemi[2], mb.hemi[2]);
+    fill.intensity = L2(ma.fill, mb.fill); fill.position.set(at.x - 6, at.y + 4, at.z + 10); fill.target.position.copy(at); lamp.intensity = L2(ma.lamp || 0, mb.lamp || 0);
+    for (const q in S) { S[q].visible = q === ma.sky || q === mb.sky; S[q].material.opacity = q === mb.sky ? u : q === ma.sky ? 1 : 0; S[q].renderOrder = q === mb.sky ? -9 : -10; }
+    scene.fog = null;
+  };
   const set = (mood, at = new THREE.Vector3()) => {
     const m = M[mood]; cur = mood;
     sun.color.set(m.sun[0]); sun.intensity = m.sun[1]; sun.position.set(at.x + m.sun[2][0], at.y + m.sun[2][1], at.z + m.sun[2][2]); sun.target.position.copy(at);
     hemi.color.set(m.hemi[0]); hemi.groundColor.set(m.hemi[1]); hemi.intensity = m.hemi[2];
     fill.intensity = m.fill; fill.position.set(at.x - 6, at.y + 4, at.z + 10); fill.target.position.copy(at);
     lamp.intensity = m.lamp || 0;
-    for (const k in S) S[k].visible = k === m.sky;
+    for (const k in S) { S[k].visible = k === m.sky; S[k].material.opacity = 1; }
     scene.fog = m.fog ? new THREE.Fog(m.fog, 70, 260) : null;
   };
-  return { sun, hemi, fill, lamp, set, get mood() { return cur; } };
+  return { sun, hemi, fill, lamp, set, blend, get mood() { return cur; } };
 }

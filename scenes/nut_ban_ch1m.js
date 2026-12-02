@@ -16,7 +16,7 @@ import * as F from '../engine/designs/furniture.js';
 import * as NB from '../engine/sets/nut_ban_set.js';
 import { AI_PLACE, EMOTIONS } from '../engine/faceset.js';
 import { STUD } from '../engine/r6.js';
-import { loadFonts, signTex, peanutJar, cookiePlate, makeLights, drawOutside, canvasTex } from '../engine/course/sets2.js';
+import { loadFonts, signTex, peanutJar, cookiePlate, makeLights, drawOutside, drawOutsideK, canvasTex } from '../engine/course/sets2.js';
 import { makePlay, SH, DUR as D } from '../engine/course/nutban_play.js';
 export const DUR = D, SHOTS = SH;
 const N = Math.PI;
@@ -128,12 +128,12 @@ export async function build({ scene, W: w, H: h, opts = {} }) {
   const X = {
     C, SQ, flap, cookie, jar, spill, boards, plate, plateOnTable: [-.2, tableTop + .01, .75],
     anchor: k => AN[k],
-    setPlace: (k, mood, t) => { nowT = t; R.root.visible = k === 'lr'; if (L.mood !== mood) L.set(mood, AN[k].position.clone()); else if (L._at !== k) L.set(mood, AN[k].position.clone()); L._at = k; },
+    setPlace: (k, mood, t, dusk) => { nowT = t; R.root.visible = k === 'lr'; if (dusk != null) { L.blend(dusk, AN[k].position.clone()); L._at = null; } else if (L.mood !== mood || L._at !== k) { L.set(mood, AN[k].position.clone()); L._at = k; } },
     face: (a, expr) => faceSet(a, expr, 0), talk: (a, expr, st) => faceSet(a, expr, st),
     y: (pl, x, z, y) => pl === 'lr' ? y : (() => { const p = toW(pl, x, z); return ground(p.x, p.z); })(),
     calendar: n => bigCal.userData.setDay(Math.min(31, n + 1), 'NOVEMBER'),
     clock: (hh, mm, t) => { const h12 = ((hh + 11) % 12) + 1, late = hh < 12 && hh < 6; clock.userData.setTime(h12, Math.floor(mm), t * 1.3, late ? 'DEC 1' : 'NOV 30', hh >= 12 ? 'PM' : 'AM'); },
-    outside: (night, siren) => { const u = outT.userData; drawOutside(u.g, u.c.width, u.c.height, night ? 'night' : 'evening', siren); outT.needsUpdate = true; },
+    outside: (night, siren) => { const u = outT.userData; drawOutsideK(u.g, u.c.width, u.c.height, +night, siren); outT.needsUpdate = true; },
     sirens: (r, b) => { sirenR.intensity = r; sirenB.intensity = b; },
     lamp: night => { L.lamp.position.copy(AN.lr.localToWorld(new THREE.Vector3(3.2, 2.0, -2.3))); },
     lrDoor: r => { lrDoor.rotation.y = r; }, rpDoor: r => rdoor.set(r < -.01 ? -1.4 * Math.min(1, -r / 1.3) : 0), /* negative = our leaf swings INTO the house */ porchLight: () => {},

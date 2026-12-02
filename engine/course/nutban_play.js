@@ -71,15 +71,15 @@ const SH = [
   { t0: 13.40, place: 'rp', mood: 'day', cam: [[[-1.9, 2.25, -.5], [-1.9, 2.25, -3]], [[.6, 2.25, -.5], [.6, 2.25, -3]]], fov: 40 },
   { t0: 14.55, place: 'rp', mood: 'day', cam: [[[5.3, 1.55, 3.4], [2.6, 1.2, .05]], [[5.2, 1.55, 3.25], [2.6, 1.2, .05]]], fov: 40 },
   { t0: 16.00, place: 'rp', mood: 'day', cam: [[[3.45, 1.95, .95], [2.6, 1.85, -.7]], [[3.3, 1.92, .6], [2.6, 1.85, -.7]]], fov: 38, who: 'uncleRay' },
-  { t0: 17.35, place: 'lr', mood: 'roomEve', cam: [[[.4, 1.0, 2.0], [.2, .82, -.4]], [[.32, 1.0, 1.8], [.2, .82, -.4]]], fov: 40, who: 'xavier' },
-  { t0: 18.43, place: 'lr', mood: 'roomEve', cam: [[[-.55, 2.1, -1.5], [-.55, 2.1, -3.5]], [[-.55, 2.1, -1.8], [-.55, 2.1, -3.5]]], fov: 40 },
-  { t0: 19.60, place: 'lr', mood: 'roomEve', cam: [[[.7, 1.25, 2.5], [.2, .8, -.4]], [[.5, 1.2, 2.0], [.2, .8, -.4]]], fov: 40, who: 'xavier' },
-  { t0: 21.15, place: 'lr', mood: 'roomEve', cam: [[[1.4, 1.35, 1.5], [-2.6, 1.25, -3.4]], [[1.35, 1.35, 1.35], [-2.6, 1.25, -3.4]]], fov: 44 },
-  { t0: 22.25, place: 'lr', mood: 'roomEve', cam: [[[-2.35, 1.5, -.9], [-2.9, 1.35, -3.85]], [[-2.45, 1.5, -1.25], [-2.9, 1.35, -3.85]]], fov: 40, who: 'tasha' },
-  { t0: 23.65, place: 'lr', mood: 'roomEve', cam: [[[-1.0, 1.0, 1.4], [.2, .85, -.4]], [[-.85, 1.0, 1.15], [.2, .85, -.4]]], fov: 40, who: 'xavier' },
-  { t0: 25.45, place: 'lr', mood: 'roomEve', track: 'tasha', fov: 42 },
-  { t0: 26.40, place: 'lr', mood: 'roomEve', cam: [[[.85, 1.5, 3.0], [-.6, 1.25, .85]], [[.75, 1.48, 2.8], [-.6, 1.25, .85]]], fov: 40, who: 'tasha' },
-  { t0: 28.63, place: 'lr', mood: 'roomEve', night: 29.6, cam: [[[.3, 1.6, 4.6], [.15, 1.0, -1.5]], [[.3, 1.6, 4.5], [.15, 1.0, -1.5]]], fov: 44 },
+  { t0: 17.35, place: 'lr', mood: 'roomDay', cam: [[[.4, 1.0, 2.0], [.2, .82, -.4]], [[.32, 1.0, 1.8], [.2, .82, -.4]]], fov: 40, who: 'xavier' },
+  { t0: 18.43, place: 'lr', mood: 'roomDay', cam: [[[-.55, 2.1, -1.5], [-.55, 2.1, -3.5]], [[-.55, 2.1, -1.8], [-.55, 2.1, -3.5]]], fov: 40 },
+  { t0: 19.60, place: 'lr', mood: 'roomDay', cam: [[[.7, 1.25, 2.5], [.2, .8, -.4]], [[.5, 1.2, 2.0], [.2, .8, -.4]]], fov: 40, who: 'xavier' },
+  { t0: 21.15, place: 'lr', mood: 'roomDay', cam: [[[1.4, 1.35, 1.5], [-2.6, 1.25, -3.4]], [[1.35, 1.35, 1.35], [-2.6, 1.25, -3.4]]], fov: 44 },
+  { t0: 22.25, place: 'lr', mood: 'roomDay', cam: [[[-2.35, 1.5, -.9], [-2.9, 1.35, -3.85]], [[-2.45, 1.5, -1.25], [-2.9, 1.35, -3.85]]], fov: 40, who: 'tasha' },
+  { t0: 23.65, place: 'lr', mood: 'roomDay', cam: [[[-1.0, 1.0, 1.4], [.2, .85, -.4]], [[-.85, 1.0, 1.15], [.2, .85, -.4]]], fov: 40, who: 'xavier' },
+  { t0: 25.45, place: 'lr', mood: 'roomDay', track: 'tasha', fov: 42 },
+  { t0: 26.40, place: 'lr', mood: 'roomDay', cam: [[[.85, 1.5, 3.0], [-.6, 1.25, .85]], [[.75, 1.48, 2.8], [-.6, 1.25, .85]]], fov: 40, who: 'tasha' },
+  { t0: 28.63, place: 'lr', mood: 'roomDay', dusk: [28.7, 30.45], cam: [[[.3, 1.6, 4.6], [.15, 1.0, -1.5]], [[.3, 1.6, 4.5], [.15, 1.0, -1.5]]], fov: 44 },
   { t0: 30.53, place: 'lr', mood: 'roomNight', cam: [[[1.0, 2.35, -1.45], [1.0, 2.35, -3.5]], [[1.0, 2.35, -1.95], [1.0, 2.35, -3.5]]], fov: 38 },
   { t0: 32.31, place: 'lr', mood: 'roomNight', cam: [[[.5, 1.08, 1.75], [.2, .9, -.4]], [[.42, 1.08, 1.5], [.2, .9, -.4]]], fov: 38, who: 'xavier' },
   { t0: 33.29, place: 'lr', mood: 'roomNight', cam: [[[1.35, 1.3, 2.3], [.15, .9, -.4]], [[1.45, 1.32, 2.45], [.15, .9, -.4]]], fov: 42, shake: [33.35, .02, 1.4], who: 'xavier' },
@@ -110,20 +110,22 @@ export function makePlay(X) {
   const pose = (a, p, x, y, z, ry) => { a.rig.pose(at(p, x, X.y(PL, x, z, y), z, ry)); };
   const PATH = (n, d) => X.paths?.[n] || d;
   // walks
-  const W2 = (path, t0, o = {}) => walkPlan({ path, t0, step: o.step || .62, T: o.T || .42, style: o.style || {} });
+  const W2 = (path, t0, o = {}) => walkPlan({ path, t0, step: o.step || .62, T: o.T || .42, style: o.style || {}, ...(o.arm ? { arm: o.arm } : {}), ...(o.lift ? { lift: o.lift } : {}) });
   const walkPose = (a, wp, t, arms) => { const w = wp.at(t), p = { ...w.pose, root: { ...w.pose.root, x: w.x + (w.pose.root.x || 0), y: (w.pose.root.y || 0) + X.y(PL, w.x, w.z, 0), z: w.z + (w.pose.root.z || 0), ry: w.heading + (w.pose.root.ry || 0) } }; if (arms) Object.assign(p, arms); a.rig.pose(p); return w; };
   const copWalk = W2(PATH('copWalk', [[-3.8, -.75], [-2.4, -1.0]]), -.05, { T: .4 });
   const diz1 = W2([[.3, -2.7], [-2.3, .3]], 9.3, { T: .5, step: .5, style: { tilt: .09 } }), diz2 = W2([[1.3, -3.3], [-1.3, -.2]], 9.45, { T: .52, step: .5, style: { tilt: .09 } });
   const tashaIn = W2(PATH('tashaIn', [[-2.9, -3.85], [-2.75, -2.6], [-2.2, -1.7]]), 23.75, { T: .4 });
   const tashaGo = W2(PATH('tashaGo', [[-2.2, -1.7], [-.75, .9]]), 25.05, { T: .36, step: .68 });
-  const cop1In = W2([[-2.9, -4.7], [-2.9, -3.3], [-2.5, -1.9]], 35.4, { T: .36, step: .7 }), cop2In = W2([[-2.9, -5.4], [-2.9, -3.4], [-1.5, -2.1]], 35.75, { T: .36, step: .7 });
-  const rayRun = W2(PATH('rayRun', [[2.6, -1.0], [.9, -1.9], [0, -3.4]]), 42.2, { T: .28, step: .8, style: { tilt: .05 } });
+  const cop1In = W2([[-2.9, -4.05], [-2.9, -3.3], [-2.5, -1.9]], 35.72, { T: .36, step: .7 }), cop2In = W2([[-2.9, -5.4], [-2.9, -3.4], [-1.5, -2.1]], 35.95, { T: .36, step: .7 });
+  const rayRun = W2(PATH('rayRun', [[2.6, -1.0], [.9, -1.9], [0, -3.4]]), 42.2, { T: .27, step: 1.05, arm: 1.9, lift: .16, style: { lean: .24, tilt: .07, twist: .1 } });
+  const KICK = { wind: { armL: [.55, -.5, .3], armR: [-.55, -.5, .3], legL: [0, -1, -.05], legR: [0, -.55, -.83], head: [0, .05, 0], root: { rx: .08 } },
+    hit: { armL: [.65, -.2, -.4], armR: [-.65, -.2, -.4], legL: [0, -1, -.12], legR: [0, .22, .97], head: [0, .12, 0], root: { rx: -.2 } } };
   // the jar's flight after the slap + the peanut spill (closed form, seeded): each nut leaves the jar mouth between the hit
   // and +.5 s with the jar's velocity plus a random spread, falls under gravity, lands, skids a little and stays
-  const HIT = 1.38, jarPath = t => { const k = seg(t, HIT, 2.2), h0 = V3(-1.75, 1.0, -.9), h1 = V3(-.9, .11, -.2); return V3(lin(h0.x, h1.x, k), lin(h0.y, h1.y, k) + 1.6 * k * (1 - k), lin(h0.z, h1.z, k)); };
-  const NUTS = (() => { let rs = 11; const R = () => (rs = (rs * 16807) % 2147483647) / 2147483647; return Array.from({ length: 160 }, (_, i) => { const tb = HIT + (i < 70 ? R() * .08 : R() * .5); const o = jarPath(tb), o2 = jarPath(tb + .02); const jv = o2.clone().sub(o).multiplyScalar(50 * .5); return { tb, o, v: V3(jv.x + (R() - .5) * 2.6, 1.0 + R() * 2.2, jv.z + (R() - .5) * 2.0), rot: [R() * 6, R() * 6, R() * 6], spin: 6 + R() * 14 }; }); })();
+  let H0 = null; const HIT = 1.38, jarPath = t => { const k = seg(t, HIT, 2.2), h0 = H0 || V3(-1.75, 1.0, -.9), h1 = V3(-.9, .11, -.2); return V3(lin(h0.x, h1.x, k), lin(h0.y, h1.y, k) + 1.6 * k * (1 - k), lin(h0.z, h1.z, k)); };
+  let NUTS = null; const mkNuts = () => (() => { let rs = 11; const R = () => (rs = (rs * 16807) % 2147483647) / 2147483647; return Array.from({ length: 160 }, (_, i) => { const tb = HIT + (i < 70 ? R() * .08 : R() * .5); const o = jarPath(tb), o2 = jarPath(tb + .02); const jv = o2.clone().sub(o).multiplyScalar(50 * .5); return { tb, o, v: V3(jv.x + (R() - .5) * 2.6, 1.0 + R() * 2.2, jv.z + (R() - .5) * 2.0), rot: [R() * 6, R() * 6, R() * 6], spin: 6 + R() * 14 }; }); })();
   const q = new THREE.Object3D();
-  const spillAt = t => { const sp = X.spill; sp.visible = t >= HIT; if (!sp.visible) return; let n = 0;
+  const spillAt = t => { const sp = X.spill; sp.visible = t >= HIT; if (!sp.visible) return; if (!NUTS) NUTS = mkNuts(); let n = 0;
     for (const u of NUTS) { if (t < u.tb) continue; const d = t - u.tb, g = 9.8, tl = (u.v.y + Math.sqrt(u.v.y * u.v.y + 2 * g * Math.max(0, u.o.y - .02))) / g;
       if (d < tl) { q.position.set(u.o.x + u.v.x * d, u.o.y + u.v.y * d - .5 * g * d * d, u.o.z + u.v.z * d); q.rotation.set(u.rot[0] + u.spin * d, u.rot[1], u.rot[2] + u.spin * d); }
       else { const e = d - tl, sk = .12 * (1 - Math.exp(-e * 6)); q.position.set(u.o.x + u.v.x * (tl + sk), .02, u.o.z + u.v.z * (tl + sk)); q.rotation.set(Math.PI / 2, u.rot[1], u.rot[2] + u.spin * tl); }
@@ -134,7 +136,7 @@ export function makePlay(X) {
   const update = t => {
     const si = Math.max(0, SH.findIndex((s, i) => t >= s.t0 && t < s.t1) >= 0 ? SH.findIndex(s => t >= s.t0 && t < s.t1) : SH.length - 1), sh = SH[si];
     // place + mood
-    const mood = sh.night && t >= sh.night ? 'roomNight' : sh.mood; PL = sh.place; X.setPlace(sh.place, mood, t); const AN = X.anchor(sh.place);
+    const dusk = sh.dusk ? ss(seg(t, sh.dusk[0], sh.dusk[1])) : (sh.mood === 'roomNight' ? 1 : 0), mood = sh.dusk ? (dusk < .5 ? 'roomDay' : 'roomNight') : sh.mood; PL = sh.place; X.setPlace(sh.place, mood, t, sh.dusk ? dusk : null); const AN = X.anchor(sh.place);
     const own = o => { if (o.parent !== AN) AN.add(o); return o; };
     for (const a of Object.values(C)) a.root.visible = false; SQ.forEach(s => s.visible = false); X.jar.visible = false; X.spill.visible = false; X.plate.visible = false;
     const show = a => (own(a.root), a.root.visible = true, a);
@@ -149,6 +151,8 @@ export function makePlay(X) {
       else { const k = ss(seg(t, hit, hit + .35)); pose(cp, mixPose(P.copSlap, P.copPoint, ss(seg(t, 4.5, 5.2)) * .0 + k * .3), -2.4, 0, -1.0, 1.05); face(cp, 'stern'); }
       // the jar: in the hand -> flies -> (shot 4) rolls to the cop's shoe
       const jar = own(X.jar); own(X.spill); jar.visible = true;
+      if (!H0) { pose(pm, mixPose(P.snack, P.breathe(hit), .2), -1.6, 0, -1.3, .3); const h = AN.worldToLocal(handW(pm, 'armL')); H0 = V3(h.x, h.y - .1, h.z);   // the jar's take-off = the hand at the slap
+        if (t >= hit) pose(pm, mixPose(P.snackOops, P.shock, ss(seg(t, hit + .1, hit + .5))), -1.6, 0, -1.3, .3 + .35 * ss(seg(t, hit, hit + .3))); else pose(pm, mixPose(P.snack, P.breathe(t), .2), -1.6, 0, -1.3, .3); }
       if (t < hit) { const h = handW(pm, 'armL'); jar.position.set(h.x, h.y - .1, h.z); jar.rotation.set(0, 0, 0); }
       else if (t < 2.6) { const p = jarPath(t); jar.position.copy(p); const k = seg(t, hit, 2.2); jar.rotation.set(k * 9, 0, k * 6); }
       else { const k = 1 - Math.pow(1 - seg(t, 4.48, 5.6), 2.2); jar.position.set(lin(-.95, -2.15, k), .11, lin(-.25, -.72, k)); jar.rotation.set(0, -.5, Math.PI / 2); jar.rotateY(0); jar.children.forEach(() => {}); jar.rotation.x = -k * 12; }
@@ -178,13 +182,13 @@ export function makePlay(X) {
     if (sh.place === 'lr') {                                                     // the living room
       const x = show(C.xavier), X0 = [.2, 0, -.4];
       // clock + window + calendar state
-      const night = mood === 'roomNight';
+      const night = mood === 'roomNight', nk = sh.place === 'lr' ? (sh.dusk ? dusk : night ? 1 : 0) : 0;
       let hh = 6, mm = 0; if (t >= 30.53) { const k = ss(seg(t, 30.6, 31.7)); const tot = lin(21 * 60 + 40, 23 * 60 + 59, k); hh = Math.floor(tot / 60); mm = tot % 60; }
       if (t >= 36.9) mm = 0, hh = 0; else if (t >= 32) { hh = 23; mm = 59; } if (t >= 28.63 && t < 30.53) { const tot = lin(18 * 60, 21 * 60 + 40, seg(t, 28.63, 30.5)); hh = Math.floor(tot / 60); mm = tot % 60; }
       X.clock(hh, mm, t);
-      const siren = t >= 33.35 && t < 40.87 ? (Math.floor(t * 6) % 2 ? 1 : -1) : 0, om = (night ? 'night' : 'evening') + siren;
-      if (om !== outMood) { outMood = om; X.outside(night, siren); }
-      X.sirens(siren > 0 ? 22 : siren < 0 ? 2 : 0, siren < 0 ? 22 : siren > 0 ? 2 : 0); X.lamp(night);
+      const siren = t >= 33.35 && t < 40.87 ? (Math.floor(t * 6) % 2 ? 1 : -1) : 0, om = Math.round(nk * 40) + ':' + siren;
+      if (om !== outMood) { outMood = om; X.outside(nk, siren); }
+      X.sirens(siren > 0 ? 22 : siren < 0 ? 2 : 0, siren < 0 ? 22 : siren > 0 ? 2 : 0); X.lamp(nk);
       // the door: Tasha opens it (21.3), it shuts behind her (24.6); the cops kick it in (35.33)
       let dr = 0; if (t >= 21.2 && t < 25) dr = -1.35 * ss(seg(t, 21.2, 21.75)) * (1 - ss(seg(t, 24.4, 24.9)));
       if (t >= 35.15) { const k = seg(t, 35.3, 35.42); dr = t < 35.3 ? .03 * Math.sin(t * 90) : -1.55 * k + (t > 35.42 ? .12 * Math.sin((t - 35.42) * 14) * Math.exp(-(t - 35.42) * 5) : 0); }
@@ -213,9 +217,10 @@ export function makePlay(X) {
       else { plate.position.set(...X.plateOnTable); plate.rotation.y = 0; }
       X.plate.userData.cookies[4].visible = t < 32.45;
       // the cops
-      if (t >= 35.3) {
+      if (t >= 35.05) {
         const c1 = show(C.cop1), c2 = show(C.cop2);
-        if (t < 36.3) walkPose(c1, cop1In, t, { armL: [.1, -1, .05], armR: [-.1, -1, .05] });
+        if (t < 35.72) { const kw = ss(seg(t, 35.05, 35.24)), kh = ss(seg(t, 35.24, 35.32)), kd = ss(seg(t, 35.55, 35.72)); pose(c1, mixPose(mixPose(mixPose(P.stand, KICK.wind, kw), KICK.hit, kh), P.stand, kd), -2.9, 0, -4.05, 0); }
+        else if (t < 36.3) walkPose(c1, cop1In, t, { armL: [.1, -1, .05], armR: [-.1, -1, .05] });
         else if (t < 37.43) { const k = ss(seg(t, 36.25, 36.7)); pose(c1, { ...P.stand, head: [0, -.15 * k, 0] }, -2.5, 0, -1.9, lin(.55, 1.95, k)); }
         else { const k = ss(seg(t, 37.5, 37.85)) * (1 - ss(seg(t, 38.6, 39.1))); pose(c1, mixPose(P.stand, P.shrug, k), -2.5, 0, -1.9, lin(1.95, .7, ss(seg(t, 37.3, 37.6)))); }
         if (t < 36.7) walkPose(c2, cop2In, t, { armL: [.1, -1, .05], armR: [-.1, -1, .05] });
@@ -226,7 +231,7 @@ export function makePlay(X) {
     if (sh.place === 'rp' && t >= 40) {                                          // Ray cries, runs inside, slams the door
       const r = C.uncleRay;
       if (t < 42.2) { show(r); pose(r, mixPose(P.sob, P.breathe(t * 3), .15), 2.6, .55, -1.0, 0); r.root.position.y += .02 * Math.abs(Math.sin(t * 9)); face(r, 'sob'); }
-      else if (t < 43.1) { own(r.root); const w = walkPose(r, rayRun, t, { armL: [.15, .5, .85], armR: [-.15, .5, .85] }); r.root.position.y += X.deckLift ?? .55; face(r, 'sob'); r.root.visible = w.z > (X.rayGoneZ ?? -3.05); }
+      else if (t < 43.1) { own(r.root); const w = walkPose(r, rayRun, t); r.root.position.y += X.deckLift ?? .55; face(r, 'sob'); r.root.visible = w.z > (X.rayGoneZ ?? -3.05); }
       X.rpDoor(t < 43.25 ? -1.3 : -1.3 * (1 - ss(seg(t, 43.25, 43.42))) + (t > 43.42 ? .05 * Math.sin((t - 43.42) * 30) * Math.exp(-(t - 43.42) * 8) : 0)); X.porchLight(true);
     } else if (sh.place === 'rp') { X.rpDoor(0); X.porchLight(false); }
 

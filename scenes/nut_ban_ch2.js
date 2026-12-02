@@ -2,7 +2,7 @@
 // The script itself (shots, acting, props, camera) lives in engine/course/nutban_play.js and is SHARED with the channel 1
 // mirror (scenes/nut_ban_ch1m.js); this file is only the channel 2 adapter: course sets, course cast, course faces + light.
 import * as THREE from 'three';
-import { loadFonts, mainStreet, townLimit, rayPorch, livingRoom, makeLights, drawCalendar, drawOutside } from '../engine/course/sets2.js';
+import { loadFonts, mainStreet, townLimit, rayPorch, livingRoom, makeLights, drawCalendar, drawOutside, drawOutsideK } from '../engine/course/sets2.js';
 import { makeChar2, squirrel } from '../engine/course/cast2.js';
 import { STUD } from '../engine/r6.js';
 import { makePlay, SH, DUR as D } from '../engine/course/nutban_play.js';
@@ -23,14 +23,14 @@ export async function build({ scene, opts = {} }) {
   const X = {
     C, SQ, flap, cookie, jar: W.ms.jar, spill: W.ms.spill, boards: W.ms.boards, plate: W.lr.plate, plateOnTable: [-.2, .49, .75],
     anchor: k => W[k].P,
-    setPlace: (k, mood) => { for (const q in W) W[q].P.visible = q === k; if (L.mood !== mood) L.set(mood, new THREE.Vector3()); },
+    setPlace: (k, mood, t, dusk) => { for (const q in W) W[q].P.visible = q === k; if (dusk != null) L.blend(dusk, new THREE.Vector3()); else if (L.mood !== mood) L.set(mood, new THREE.Vector3()); },
     face, talk: (a, expr, st) => face(a, st === 2 ? expr + '+vA' : st === 1 ? expr + '+vE' : expr),
     y: (pl, x, z, y) => y,
     calendar: n => { const T = W.ms.calTex, u = T.userData; u.g.clearRect(0, 0, u.c.width, u.c.height); drawCalendar(u.g, u.c.width, u.c.height, { crossed: n }); T.needsUpdate = true; },
     clock: (hh, mm) => W.lr.setClock(hh, mm),
-    outside: (night, siren) => { const T = W.lr.outside, u = T.userData; drawOutside(u.g, u.c.width, u.c.height, night ? 'night' : 'evening', siren); T.needsUpdate = true; },
+    outside: (night, siren) => { const T = W.lr.outside, u = T.userData; drawOutsideK(u.g, u.c.width, u.c.height, +night, siren); T.needsUpdate = true; },
     sirens: (r, b) => { W.lr.sirenR.intensity = r; W.lr.sirenB.intensity = b; },
-    lamp: night => { W.lr.lampShade.material.emissiveIntensity = night ? 1 : .3; L.lamp.position.set(3.5, 1.8, -2.4); },
+    lamp: night => { W.lr.lampShade.material.emissiveIntensity = .2 + .8 * night; L.lamp.position.set(3.5, 1.8, -2.4); },
     lrDoor: r => { W.lr.door.rotation.y = r; }, rpDoor: r => { W.rp.door.rotation.y = r; }, porchLight: on => { W.rp.porchLight.material.emissiveIntensity = on ? 1 : 0; },
     camera: (p, l, fov) => { cam.position.copy(p); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(l); },
   };
