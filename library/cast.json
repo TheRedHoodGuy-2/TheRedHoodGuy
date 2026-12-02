@@ -564,5 +564,32 @@
  "s13_doormom": {
   "base": "f008",
   "name": "a mom waiting at a door that never opens"
+ },
+ "c13_ruth": {
+  "base": "f085",
+  "pants": 85926546050440,
+  "name": "Ruth, 8, since 1961 (Stop 13 course test)"
+ },
+ "c13_oldruth": {
+  "base": "f012",
+  "hairTint": "#cfcfcf",
+  "name": "old Ruth, the new driver (Stop 13 course test)"
+ },
+ "c13_ghost": {
+  "base": "m025",
+  "skin": "#ece6dc",
+  "name": "the Stop 13 driver: pale, old uniform (Stop 13 course test)"
+ },
+ "c13_driver": {
+  "base": "m036",
+  "name": "the regular bus driver (Stop 13 course test)"
+ },
+ "c13_sleeper": {
+  "base": "m065",
+  "name": "the kid who falls asleep in the back (Stop 13 course test)"
+ },
+ "c13_mom2": {
+  "base": "f060",
+  "name": "a mom waiting at the front door (Stop 13 course test)"
  }
 }

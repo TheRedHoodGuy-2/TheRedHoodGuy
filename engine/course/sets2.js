@@ -365,10 +365,15 @@ export function makeLights(scene) {
   const fill = new THREE.DirectionalLight('#ffffff', .6); scene.add(fill, fill.target);
   const lamp = new THREE.PointLight('#ffd9a0', 0, 9, 1.4); lamp.castShadow = false; scene.add(lamp);
   const skies = new THREE.Group(); scene.add(skies);
-  const S = { day: skyDome(skies, '#5aaef0', '#9fd3f7', '#e9f6ff'), evening: skyDome(skies, '#4b3f8f', '#e98a6a', '#ffd29a'), night: skyDome(skies, '#0b1230', '#1a2550', '#2a3466') };
+  const S = { day: skyDome(skies, '#5aaef0', '#9fd3f7', '#e9f6ff'), evening: skyDome(skies, '#4b3f8f', '#e98a6a', '#ffd29a'), night: skyDome(skies, '#0b1230', '#1a2550', '#2a3466'), gray: skyDome(skies, '#4a5068', '#8a8c9c', '#c9c0bc'), sunrise: skyDome(skies, '#4a6aa8', '#f2a679', '#ffd9a0') };
   const M = {
     day:      { sun: ['#fff6e8', 2.5, [8, 14, 9]], hemi: ['#dff0ff', '#d8d2bf', 1.75], fill: .55, sky: 'day', fog: '#cfe9fb' },
     evening:  { sun: ['#ffc48a', 2.1, [-10, 7, 9]], hemi: ['#ffd8c2', '#8a7a9a', 1.6], fill: .7, sky: 'evening', fog: '#f2b48a' },
+    night13:  { sun: ['#a9bbff', 1.0, [-6, 14, 8]], hemi: ['#8f9fdf', '#3a4058', 1.7], fill: .8, sky: 'night', fog: '#141c38', lamp: 0 },
+    grayDawn: { sun: ['#c8cad8', .8, [-12, 6, 6]], hemi: ['#b8bccb', '#5a5f6a', 1.4], fill: .6, sky: 'gray', fog: '#8a8c9c', lamp: 0 },
+    sunrise:  { sun: ['#ffb27a', 2.3, [-14, 4, 6]], hemi: ['#ffe0cc', '#7a6a6a', 1.6], fill: .65, sky: 'sunrise', fog: '#f2c09a', lamp: 0 },
+    busDay:   { sun: ['#fff1dc', 2.0, [6, 10, 4]], hemi: ['#eef6ff', '#c9b994', 1.9], fill: .7, sky: 'day', fog: null, lamp: 0 },
+    busNight: { sun: ['#7f90d8', .5, [6, 10, 4]], hemi: ['#9aa6d8', '#4a4560', 1.6], fill: .7, sky: 'night', fog: null, lamp: 0 },
     roomDay:  { sun: ['#fff1dc', 1.2, [4, 9, 8]], hemi: ['#fff6ea', '#d8b994', 2.0], fill: .7, sky: 'day', fog: null, lamp: 0 },
     roomEve:  { sun: ['#ffd2a8', 1.0, [4, 9, 8]], hemi: ['#ffe9d6', '#c9a07a', 1.9], fill: .75, sky: 'evening', fog: null, lamp: .6 },
     roomNight:{ sun: ['#9fb0ff', .3, [4, 9, 8]], hemi: ['#d9c8e8', '#5a4a6a', 1.05], fill: .55, sky: 'night', fog: null, lamp: 3.2 },
