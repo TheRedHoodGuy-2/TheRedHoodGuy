@@ -299,3 +299,5 @@ hip side as butt EXAMPLE: myPose: { armL: { r: [-0.783, 0, 0.112] }, armR: { r: 
 - **2026-12-02 08:24** (2026-11-30_nut-ban.md): [08:24] Previous repo: don't throw it away, indefinite pause; everything we used to do is on indefinite pause. From now on follow everything the course says, beginning to end, every single thing. What we're not throwing away: see how this video was made, our animation, our camera smoothness. List everything you kept from our own workflow in this video.
 
 - **2026-12-02 08:27** (2026-11-30_nut-ban.md): [08:27] Likes what was kept. Noticed the shots of the original Nut Ban are different from the current one. Was that influenced by the course? Did the course say something about picking shots or switching? What happened?
+
+- **2026-12-02 08:27** (2026-11-30_nut-ban.md): [08:27] Likes what was kept. Noticed the shots of the original Nut Ban are different from the current one. Was that influenced by the course? Did the course say something about picking shots or switching? Tell me what happened.
